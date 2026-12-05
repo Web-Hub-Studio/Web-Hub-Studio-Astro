@@ -1,0 +1,9 @@
+{
+  "nav": {
+    "home": "Početna",
+    "services": "Usluge",
+    "projects": "Projekti",
+    "blog": "Blog",
+    "contact": "Kontakt"
+  }
+}

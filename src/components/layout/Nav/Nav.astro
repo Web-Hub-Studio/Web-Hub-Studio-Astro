@@ -1,5 +1,10 @@
 ---
 import "./Nav.css";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getLang, getTranslations } from "@/i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const t = getTranslations(lang).common.nav;
 ---
 
 <script>
@@ -17,10 +22,10 @@ import "./Nav.css";
       <a href="/">Logo</a>
     </div>
     <ul class="nav-links" role="list">
-      <li><a href="/services">Services</a></li>
-      <li><a href="/projects">Projects</a></li>
-      <li><a href="/blog">Blog</a></li>
-      <li><a href="/contact">Contact</a></li>
+      <li><a href={getRelativeLocaleUrl(lang, "/services")}>{t.services}</a></li>
+      <li><a href={getRelativeLocaleUrl(lang, "/projects")}>{t.projects}</a></li>
+      <li><a href={getRelativeLocaleUrl(lang, "/blog")}>{t.blog}</a></li>
+      <li><a href={getRelativeLocaleUrl(lang, "/contact")}>{t.contact}</a></li>
     </ul>
   </div>
 </nav>

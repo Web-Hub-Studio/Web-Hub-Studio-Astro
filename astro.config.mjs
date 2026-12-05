@@ -3,6 +3,19 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://webhubstudio.com',
+  trailingSlash: 'never',
+  build: {
+    format: 'file',
+  },
+  i18n: {
+    locales: ['en', 'sr'],
+    defaultLocale: 'en',
+    routing: {
+      prefixDefaultLocale: true,
+      redirectToDefaultLocale: true,
+    },
+  },
   fonts: [
     {
       // Body text

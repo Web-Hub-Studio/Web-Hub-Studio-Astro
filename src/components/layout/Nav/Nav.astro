@@ -1,0 +1,26 @@
+---
+import "./Nav.css";
+---
+
+<script>
+  const nav = document.getElementById("mainNav");
+  const onScroll = () => {
+    nav?.classList.toggle("is-scrolled", window.scrollY > 0);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+<nav id="mainNav" class="main-nav">
+  <div class="container nav-container">
+    <div>
+      <a href="/">Logo</a>
+    </div>
+    <ul class="nav-links" role="list">
+      <li><a href="/services">Services</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>

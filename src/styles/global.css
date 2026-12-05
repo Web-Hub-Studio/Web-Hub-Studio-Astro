@@ -1,0 +1,28 @@
+@layer reset, base, components, utilities;
+
+@import "./reset.css";
+@import "./variables.css" layer(base);
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    line-height: calc(1em + 0.5rem);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+
+@layer utilities {
+  .container {
+    inline-size: min(80%, 1500px);
+    margin-inline: auto;
+  }
+}

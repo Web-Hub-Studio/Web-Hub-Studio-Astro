@@ -1,0 +1,21 @@
+---
+import "@/styles/global.css";
+import { Font } from "astro:assets";
+import Nav from "@/components/layout/Nav/Nav.astro";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Hub Studio</title>
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-space-grotesk" />
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

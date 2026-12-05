@@ -1,0 +1,36 @@
+@layer components {
+  .main-nav {
+    transition: background-color 0.3s ease-in-out, block-size 0.3s ease-in-out;
+    background-color: var(--color-nav-bg);
+    position: fixed;
+    inset-inline: 0;
+    inset-block-start: 0;
+    z-index: 1000;
+    font-size: var(--fs-xl);
+    height: 7rem;
+    text-transform: uppercase;
+    color: var(--color-nav-text);
+    font-weight: var(--fw-semibold);
+    &.is-scrolled {
+        background-color: var(--color-nav-bg-scrolled);
+        block-size: 5rem;
+        font-size: var(--fs-lg);
+    }
+
+    .nav-container {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        margin-inline: auto;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+    }
+}}

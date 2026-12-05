@@ -1,0 +1,101 @@
+/*  ====================================
+    Web Hub Studio - Modern CSS Reset
+    Based on Josh Comeau's and Andy Bell's resets.
+*/
+@layer reset {
+  /* Include padding and border in the element's size */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Remove default margins; spacing is set explicitly */
+  * {
+    margin: 0;
+  }
+
+  /* Stop mobile browsers from inflating font sizes in landscape */
+  html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+
+  body {
+    min-block-size: 100svh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Media never overflows its container and keeps its aspect ratio */
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  img,
+  video {
+    block-size: auto;
+  }
+
+  /* Form controls use the page font instead of the browser default */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  /* Long words wrap instead of overflowing */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  /* Better line breaks: no orphans in text, balanced headings */
+  p {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  /* Lists marked as role="list" have no bullets or indent (nav, cards) */
+  ul[role="list"],
+  ol[role="list"] {
+    list-style: none;
+    padding: 0;
+  }
+
+  /* Anchor targets are not hidden under the fixed nav */
+  :target {
+    scroll-margin-block: 5ex;
+  }
+
+  /* Respect the user's "reduce motion" system setting */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

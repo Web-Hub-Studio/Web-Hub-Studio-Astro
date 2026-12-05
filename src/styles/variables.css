@@ -1,0 +1,22 @@
+/*  ====================================
+    Web Hub Studio - Frontend Variables
+*/
+:root {
+  /* Colors */
+  --color-nav-bg: transparent;
+  --color-nav-bg-scrolled: #083344;
+  --color-nav-bg-mobile: #11182799;
+  --color-nav-text: #f1f5f9;
+
+  /* Typography */
+  /* Typography: families (fonts are loaded by the Astro Fonts API) */
+  --font-body: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+
+  /* Typography: sizes */
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+
+  /* Typography: weights */
+  --fw-semibold: 600;
+}

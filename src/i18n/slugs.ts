@@ -3,6 +3,10 @@ import type { Lang } from "./ui";
 // One entry per page: its URL slug in each language. Empty slug = locale home.
 export const slugs = {
   home: { en: "", sr: "" },
+  services: { en: "services", sr: "usluge" },
+  projects: { en: "projects", sr: "projekti" },
+  blog: { en: "blog", sr: "blog" },
+  contact: { en: "contact", sr: "kontakt" },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type PageId = keyof typeof slugs;

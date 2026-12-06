@@ -4,6 +4,7 @@ import { Font } from "astro:assets";
 import Nav from "@/components/layout/Nav/Nav.astro";
 import { getLang } from "@/i18n/utils";
 import type { PageId } from "@/i18n/slugs";
+import Footer from "@/components/layout/Footer/Footer.astro";
 interface Props {
   pageId: PageId;
 }
@@ -26,8 +27,9 @@ const { pageId } = Astro.props;
   </head>
   <body>
     <Nav pageId={pageId} />
-    <main>
+    <main class="main-content">
       <slot />
     </main>
+    <Footer pageId={pageId} />
   </body>
 </html>

@@ -26,4 +26,9 @@
     inline-size: min(80%, 1500px);
     margin-inline: auto;
   }
+  .main-content {
+    background-color: #232c41;
+    padding-block: 10rem;
+    color: var(--color-nav-text);
+  }
 }

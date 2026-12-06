@@ -1,6 +1,5 @@
 ---
 import "./Nav.css";
-import { getRelativeLocaleUrl } from "astro:i18n";
 import { getLang, getTranslations } from "@/i18n/utils";
 import { Image } from "astro:assets";
 import canadaFlag from "@/assets/images/flags/canada.webp";
@@ -56,16 +55,16 @@ const switchLang =
     </div>
     <ul class="nav-links" role="list">
       <li>
-        <a href={getRelativeLocaleUrl(lang, "/services")}>{t.services}</a>
+        <a href={getPath("services", lang)}>{t.services}</a>
       </li>
       <li>
-        <a href={getRelativeLocaleUrl(lang, "/projects")}>{t.projects}</a>
+        <a href={getPath("projects", lang)}>{t.projects}</a>
       </li>
       <li>
-        <a href={getRelativeLocaleUrl(lang, "/blog")}>{t.blog}</a>
+        <a href={getPath("blog", lang)}>{t.blog}</a>
       </li>
       <li>
-        <a href={getRelativeLocaleUrl(lang, "/contact")}>{t.contact}</a>
+        <a href={getPath("contact", lang)}>{t.contact}</a>
       </li>
     </ul>
     <a

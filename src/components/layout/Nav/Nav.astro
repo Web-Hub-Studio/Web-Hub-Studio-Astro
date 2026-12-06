@@ -5,14 +5,15 @@ import { getLang, getTranslations } from "@/i18n/utils";
 import { Image } from "astro:assets";
 import canadaFlag from "@/assets/images/flags/canada.webp";
 import serbiaFlag from "@/assets/images/flags/serbia.webp";
+import WhsLogo from "@/assets/images/logos/WebHubStudioLogoText-light.png";
 
 const lang = getLang(Astro.currentLocale);
 const t = getTranslations(lang).common.nav;
 
-const switchLang = lang === "en" 
-? {lang: "sr", hreflang: "sr-RS", label: "Srpski", flag: serbiaFlag}
-: {lang: "en", hreflang: "en-US", label: "English", flag: canadaFlag};
-
+const switchLang =
+  lang === "en"
+    ? { lang: "sr", hreflang: "sr-RS", label: "Srpski", flag: serbiaFlag }
+    : { lang: "en", hreflang: "en-US", label: "English", flag: canadaFlag };
 ---
 
 <script>
@@ -27,21 +28,43 @@ const switchLang = lang === "en"
 <nav id="mainNav" class="main-nav">
   <div class="container nav-container">
     <div>
-      <a href="/">Logo</a>
+      <a href="/">
+        <Image
+          src={WhsLogo}
+          alt="Web Hub Studio"
+          width={208}
+          densities={[2]}
+          loading="eager"
+        />
+      </a>
     </div>
     <ul class="nav-links" role="list">
-      <li><a href={getRelativeLocaleUrl(lang, "/services")}>{t.services}</a></li>
-      <li><a href={getRelativeLocaleUrl(lang, "/projects")}>{t.projects}</a></li>
-      <li><a href={getRelativeLocaleUrl(lang, "/blog")}>{t.blog}</a></li>
-      <li><a href={getRelativeLocaleUrl(lang, "/contact")}>{t.contact}</a></li>
+      <li>
+        <a href={getRelativeLocaleUrl(lang, "/services")}>{t.services}</a>
+      </li>
+      <li>
+        <a href={getRelativeLocaleUrl(lang, "/projects")}>{t.projects}</a>
+      </li>
+      <li>
+        <a href={getRelativeLocaleUrl(lang, "/blog")}>{t.blog}</a>
+      </li>
+      <li>
+        <a href={getRelativeLocaleUrl(lang, "/contact")}>{t.contact}</a>
+      </li>
     </ul>
-    <a 
+    <a
       href={getRelativeLocaleUrl(switchLang.lang)}
       class="lang-switch"
       hreflang={switchLang.hreflang}
       lang={switchLang.lang}
-      >
-      <Image src={switchLang.flag} alt={switchLang.label} width={28} height={28} loading="eager"/>
+    >
+      <Image
+        src={switchLang.flag}
+        alt={switchLang.label}
+        width={28}
+        height={28}
+        loading="eager"
+      />
     </a>
   </div>
 </nav>

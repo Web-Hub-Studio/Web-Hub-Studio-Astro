@@ -5,15 +5,31 @@ import { getLang, getTranslations } from "@/i18n/utils";
 import { Image } from "astro:assets";
 import canadaFlag from "@/assets/images/flags/canada.webp";
 import serbiaFlag from "@/assets/images/flags/serbia.webp";
-import WhsLogo from "@/assets/images/logos/WebHubStudioLogoText-light.png";
+import WhsLogo from "@/assets/images/logos/web-hub-studio-logo-light.png";
+import { getPath, type PageId } from "@/i18n/slugs";
+
+interface Props {
+  pageId: PageId;
+}
 
 const lang = getLang(Astro.currentLocale);
 const t = getTranslations(lang).common.nav;
+const { pageId } = Astro.props;
 
 const switchLang =
   lang === "en"
-    ? { lang: "sr", hreflang: "sr-RS", label: "Srpski", flag: serbiaFlag }
-    : { lang: "en", hreflang: "en-US", label: "English", flag: canadaFlag };
+    ? ({
+        lang: "sr",
+        hreflang: "sr-RS",
+        label: "Srpski",
+        flag: serbiaFlag,
+      } as const)
+    : ({
+        lang: "en",
+        hreflang: "en",
+        label: "English",
+        flag: canadaFlag,
+      } as const);
 ---
 
 <script>
@@ -28,7 +44,7 @@ const switchLang =
 <nav id="mainNav" class="main-nav">
   <div class="container nav-container">
     <div>
-      <a href="/">
+      <a href={getPath("home", lang)}>
         <Image
           src={WhsLogo}
           alt="Web Hub Studio"
@@ -53,7 +69,7 @@ const switchLang =
       </li>
     </ul>
     <a
-      href={getRelativeLocaleUrl(switchLang.lang)}
+      href={getPath(pageId, switchLang.lang)}
       class="lang-switch"
       hreflang={switchLang.hreflang}
       lang={switchLang.lang}

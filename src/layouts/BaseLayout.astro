@@ -2,9 +2,15 @@
 import "@/styles/global.css";
 import { Font } from "astro:assets";
 import Nav from "@/components/layout/Nav/Nav.astro";
+import { getLang } from "@/i18n/utils";
+import type { PageId } from "@/i18n/slugs";
+interface Props {
+  pageId: PageId;
+}
 
-const locale = Astro.currentLocale ?? "en";
+const locale = getLang(Astro.currentLocale);
 const htmlLang = locale === "sr" ? "sr-RS" : "en";
+const { pageId } = Astro.props;
 ---
 
 <html lang={htmlLang}>
@@ -19,7 +25,7 @@ const htmlLang = locale === "sr" ? "sr-RS" : "en";
     <Font cssVariable="--font-space-grotesk" />
   </head>
   <body>
-    <Nav />
+    <Nav pageId={pageId} />
     <main>
       <slot />
     </main>

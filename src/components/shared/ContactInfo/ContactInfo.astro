@@ -1,0 +1,26 @@
+---
+import "./ContactInfo.css";
+import { getLang } from "@/i18n/utils";
+import { site } from "@/data/site";
+import PhoneIcon from "@/assets/icons/phone.svg";
+import HomeIcon from "@/assets/icons/home.svg";
+import EmailIcon from "@/assets/icons/email.svg";
+
+const lang = getLang(Astro.currentLocale);
+const location = site.location[lang];
+---
+
+<address class="contact-info">
+  <a href={site.phone.href}>
+    <PhoneIcon aria-hidden="true" />
+    {site.phone.display}
+  </a>
+  <a href={location.mapUrl} target="_blank" rel="noopener noreferrer">
+    <HomeIcon aria-hidden="true" />
+    {location.label}
+  </a>
+  <a href={`mailto:${site.email}`}>
+    <EmailIcon aria-hidden="true" class="icon-lg" />
+    {site.email}
+  </a>
+</address>

@@ -25,7 +25,7 @@
 
     .nav-links {
         display: flex;
-        gap: 2rem;
+        gap: var(--space-8);
         margin-inline: auto;
 
         a {

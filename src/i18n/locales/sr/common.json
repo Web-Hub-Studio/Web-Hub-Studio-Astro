@@ -5,5 +5,9 @@
     "projects": "Projekti",
     "blog": "Blog",
     "contact": "Kontakt"
+  },
+  "footer": {
+    "slogan": "Hvala što ste nas posetili!",
+    "rights": "Sva prava zadržana"
   }
 }

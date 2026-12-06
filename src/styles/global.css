@@ -7,7 +7,6 @@
   body {
     font-family: var(--font-body);
     line-height: calc(1em + 0.5rem);
-    height: 120vh;
   }
 
   h1,
@@ -28,7 +27,7 @@
   }
   .main-content {
     background-color: #232c41;
-    padding-block: 10rem;
+    padding-block: 15rem;
     color: var(--color-nav-text);
   }
 }

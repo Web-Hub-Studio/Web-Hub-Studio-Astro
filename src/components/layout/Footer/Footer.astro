@@ -1,5 +1,59 @@
+---
+import "./Footer.css";
+import { Image } from "astro:assets";
+import { getLang, getTranslations } from "@/i18n/utils";
+import { site } from "@/data/site";
+import ContactInfo from "@/components/shared/ContactInfo/ContactInfo.astro";
+import WhsLogo from "@/assets/images/logos/web-hub-studio-logo-light.png";
+import FacebookIcon from "@/assets/icons/facebook.svg";
+import InstagramIcon from "@/assets/icons/instagram.svg";
+import LinkedinIcon from "@/assets/icons/linkedin.svg";
 
+const lang = getLang(Astro.currentLocale);
+const t = getTranslations(lang).common.footer;
+
+const socialLinks = [
+  { label: "Facebook", url: site.social.facebook, Icon: FacebookIcon },
+  { label: "Instagram", url: site.social.instagram, Icon: InstagramIcon },
+  { label: "LinkedIn", url: site.social.linkedin, Icon: LinkedinIcon },
+];
+
+// Static site: the year is set at build time and updates on the next deploy.
+const year = new Date().getFullYear();
+---
 
 <footer class="main-footer">
- <h1>Footer</h1>
+  <h2>{t.slogan}</h2>
+
+  <ul class="social-links" role="list">
+    {
+      socialLinks.map(({ label, url, Icon }) => (
+        <li>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+          >
+            <Icon aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <ContactInfo />
+
+  <Image
+    src={WhsLogo}
+    alt={site.name}
+    width={256}
+    densities={[2]}
+    class="footer-logo"
+  />
+
+  <p class="copyright">
+    Copyright &copy; {year} <span class="brand"> {site.name} </span>
+    {t.rights}
+  </p>
 </footer>

@@ -1,0 +1,22 @@
+{
+  "home": {
+    "title": "Burlington Web Design & Development | Web Hub Studio",
+    "description": "Professional web design and development for Burlington, Oakville, Mississauga & Hamilton businesses. Modern, fast websites built to convert. Free consultation."
+  },
+  "services": {
+    "title": "Web Design, Development & SEO Services Burlington | Web Hub Studio",
+    "description": "Web Hub Studio provides web design, website development, SEO optimization, and web hosting services. We deliver solutions that help your business grow online."
+  },
+  "projects": {
+    "title": "Our Projects | Portfolio & References | Web Hub Studio Burlington, Canada",
+    "description": "Explore our portfolio of successful projects at Web Hub Studio. We deliver custom web design and development using HTML, CSS, JavaScript, TypeScript, React, Angular, Node.js, and WordPress, focusing on both functionality and aesthetics."
+  },
+  "blog": {
+    "title": "Blog | Web Design, Development, SEO & Hosting Articles | Web Hub Studio Burlington, Canada",
+    "description": "Explore the Web Hub Studio blog, expert articles on web design, development, SEO, digital marketing, and online business growth. Stay updated with the latest industry insights."
+  },
+  "contact": {
+    "title": "Contact | Web Hub Studio, Web Design & Development in Burlington, Canada",
+    "description": "Get in touch with Web Hub Studio to discuss your next web project. We provide custom web solutions using HTML, CSS, JavaScript, React, Angular, Node.js, and WordPress. Contact us today! Serving clients across Canada and English-speaking regions."
+  }
+}

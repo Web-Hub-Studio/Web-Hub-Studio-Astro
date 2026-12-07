@@ -1,0 +1,22 @@
+{
+  "home": {
+    "title": "Profesionalni Web Dizajn i Izrada Sajtova | Web Hub Studio Čačak, Kraljevo, Srbija",
+    "description": "Web Hub Studio nudi profesionalni web dizajn, izradu sajtova, SEO optimizaciju i web hosting za firme u Čačku, Kraljevu i Gornjem Milanovcu. Kreiramo moderne i brze sajtove koji donose rezultate vašem biznisu."
+  },
+  "services": {
+    "title": "Usluge Web Dizajna, Izrade Sajtova, Hostinga i SEO optimizacija | Web Hub Studio Čačak, Srbija",
+    "description": "Web Hub Studio nudi web dizajn, izradu sajtova, SEO optimizaciju i web hosting. Pružamo usluge koje pomažu vašem biznisu da raste online."
+  },
+  "projects": {
+    "title": "Naši Projekti | Portfolio i Reference | Web Hub Studio Čačak, Srbija",
+    "description": "Pogledajte naš portfolio uspešnih projekata u Web Hub Studio. Nudimo prilagođeni web dizajn i razvoj koristeći HTML, CSS, JavaScript, TypeScript, React, Angular, Node.js i WordPress, sa fokusom na funkcionalnost i estetiku."
+  },
+  "blog": {
+    "title": "Blog | Članci o izradi web sajtova, web dizajnu, SEO-u i hostingu | Web Hub Studio Čačak, Srbija",
+    "description": "Pročitajte stručne članke Web Hub Studija o web dizajnu, razvoju, SEO optimizaciji, digitalnom marketingu i unapređenju online poslovanja. Budite u toku sa najnovijim industrijskim trendovima."
+  },
+  "contact": {
+    "title": "Kontakt | Web Hub Studio, Web dizajn i izrada sajtova, Čačak Srbija",
+    "description": "Stupite u kontakt sa Web Hub Studio i razgovarajte o svom sledećem web projektu. Nudimo prilagođena web rešenja koristeći HTML, CSS, JavaScript, React, Angular, Node.js i WordPress. Kontaktirajte nas danas! Radimo sa klijentima iz Srbije, uključujući Beograd, Novi Sad, Niš i Čačak."
+  }
+}

@@ -1,36 +1,150 @@
 @layer components {
   .main-nav {
-    transition: background-color 0.3s ease-in-out, block-size 0.3s ease-in-out;
+    transition:
+      background-color var(--duration-base) ease-in-out,
+      block-size var(--duration-base) ease-in-out;
     background-color: var(--color-nav-bg);
     position: fixed;
     inset-inline: 0;
     inset-block-start: 0;
     z-index: 1000;
     font-size: var(--fs-xl);
-    height: 7rem;
+    block-size: var(--nav-height);
     text-transform: uppercase;
     color: var(--color-nav-text);
     font-weight: var(--fw-semibold);
-    &.is-scrolled {
-        background-color: var(--color-nav-bg-scrolled);
-        block-size: 5rem;
-        font-size: var(--fs-lg);
+    &.is-scrolled,
+    &:has(.nav-links:popover-open) {
+      background-color: var(--color-nav-bg-scrolled);
+      block-size: var(--nav-height-compact);
+      font-size: var(--fs-lg);
     }
 
     .nav-container {
-        display: flex;
-        align-items: center;
-        height: 100%;
+      display: flex;
+      align-items: center;
+      block-size: 100%;
+
+      .nav-logo {
+        inline-size: clamp(10.5rem, 43vw, 13rem);
+        img {
+          inline-size: 100%;
+          block-size: auto;
+        }
+      }
+    }
+
+    .menu-toggle {
+      /* remove default button look */
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      cursor: pointer;
+      margin-inline-start: var(--space-4); /* space from the flag */
+
+      svg {
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+      }
+
+      .icon-close {
+        display: none;
+      }
+
+      @media (min-width: 1024px) {
+        /* lg */
+        display: none; /* desktop has the links, no button */
+      }
+    }
+
+    &:has(.nav-links:popover-open) {
+      .icon-open {
+        display: none;
+      }
+      .icon-close {
+        display: block;
+      }
     }
 
     .nav-links {
+      /* phone: full-width panel under the nav (overrides popover defaults) */
+      inset: var(--nav-height-compact) 0 auto; /* top: under the nav, sides 0, bottom auto */
+      margin: 0;
+      inline-size: 100%;
+      block-size: calc(
+        100dvh - var(--nav-height-compact)
+      ); /* rest of the screen */
+      border: 0;
+      padding: var(--space-2) var(--space-5);
+      background-color: var(--color-nav-bg-scrolled);
+      color: inherit;
+      flex-direction: column; /* also during the closing animation */
+      /* closed state = where the closing animation ends */
+      translate: 0 -1rem; /* slightly above its place */
+      opacity: 0;
+      transition:
+        translate var(--duration-base) ease-in-out,
+        opacity var(--duration-base) ease-in-out,
+        display var(--duration-base) allow-discrete,
+        overlay var(--duration-base) allow-discrete;
+
+      &:popover-open {
         display: flex;
+        translate: 0 0;
+        opacity: 1;
+
+        @starting-style {
+          /* where the opening animation starts */
+          translate: 0 -1rem;
+          opacity: 0;
+        }
+      }
+
+      li {
+        padding-block: var(--space-5);
+        border-block-end: 1px solid var(--color-nav-divider);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        transition: color var(--duration-fast) linear;
+        &:hover {
+          color: var(--color-nav-link-hover);
+        }
+        &[aria-current="page"] {
+          color: var(--color-nav-link-active);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        /* lg */
+        display: flex;
+        flex-direction: row;
+        position: static; /* back into the nav row, not fixed on screen */
+        inset: auto; /* cancels inset: 0 */
+        inline-size: auto;
+        block-size: auto;
+        border: 0;
+        padding: 0;
+        background: none;
+        color: inherit; /* popover sets black text — take the nav's color */
+        overflow: visible;
         gap: var(--space-8);
         margin-inline: auto;
-
-        a {
-            color: inherit;
-            text-decoration: none;
+        translate: none;
+        opacity: 1;
+        transition: none;
+        li {
+          padding-block: 0;
+          border: 0;
         }
+      }
     }
-}}
+  }
+
+  /* lock page scroll while the mobile menu is open */
+  body:has(.nav-links:popover-open) {
+    overflow: hidden;
+  }
+}

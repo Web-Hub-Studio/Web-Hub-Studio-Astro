@@ -52,7 +52,7 @@
       margin: var(--space-10) auto;
 
       /* sm */
-      @media (min-width: 640px) {
+      @media (min-width: 640px) { /* sm */
         inline-size: 16rem;
       }
     }
@@ -68,12 +68,12 @@
       }
 
       /* xxs */
-      @media (min-width: 380px) {
+      @media (min-width: 380px) { /* xxs */
         font-size: var(--fs-sm);
       }
 
       /* xs */
-      @media (min-width: 490px) {
+      @media (min-width: 490px) { /* xs */
         font-size: var(--fs-lg);
       }
     }

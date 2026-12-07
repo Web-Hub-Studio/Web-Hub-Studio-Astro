@@ -12,8 +12,13 @@
   }
 
   main {
-  flex: 1;
-}
+    flex: 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
 
   h1,
   h2,
@@ -25,11 +30,15 @@
   }
 }
 
-
 @layer utilities {
   .container {
-    inline-size: min(80%, 1500px);
+    inline-size: min(100% - 2rem, 1500px);
     margin-inline: auto;
+
+    @media (min-width: 1024px) {
+      /* lg */
+      inline-size: min(80%, 1500px);
+    }
   }
   .main-content {
     background-color: #232c41;

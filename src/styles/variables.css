@@ -15,8 +15,10 @@
   /* Components: what each part uses */
   --color-nav-bg: transparent;
   --color-nav-bg-scrolled: var(--color-surface-dark);
-  --color-nav-bg-mobile: #11182799;
   --color-nav-text: var(--color-text-light);
+  --color-nav-link-hover: #99f6e4; /* old teal-200 */
+  --color-nav-link-active: var(--color-primary);
+  --color-nav-divider: #94a3b826;
   --color-footer-bg: var(--color-surface-dark);
   --color-footer-text: var(--color-text-light);
 
@@ -52,6 +54,11 @@
   --space-16: 4rem;
   --space-20: 5rem;
 
+   /* Sizes: fixed dimensions of layout parts */
+  --nav-height: 7rem;
+  --nav-height-compact: 5rem;
+
   /* Motion */
   --duration-fast: 200ms;
+  --duration-base: 300ms;
 }

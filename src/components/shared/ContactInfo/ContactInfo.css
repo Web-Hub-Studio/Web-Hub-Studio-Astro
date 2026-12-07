@@ -35,7 +35,7 @@
     }
 
     /* xs */
-    @media (min-width: 490px) {
+    @media (min-width: 490px) { /* xs */
       flex-direction: row;
       justify-content: space-around;
       align-items: end;

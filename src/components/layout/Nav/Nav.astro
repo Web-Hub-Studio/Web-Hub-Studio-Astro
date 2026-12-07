@@ -1,11 +1,13 @@
 ---
 import "./Nav.css";
 import { getLang, getTranslations } from "@/i18n/utils";
+import { getPath, type PageId } from "@/i18n/slugs";
 import { Image } from "astro:assets";
 import canadaFlag from "@/assets/images/flags/canada.webp";
 import serbiaFlag from "@/assets/images/flags/serbia.webp";
 import WhsLogo from "@/assets/images/logos/web-hub-studio-logo-light.png";
-import { getPath, type PageId } from "@/i18n/slugs";
+import MenuIcon from "@/assets/icons/menu.svg";
+import CloseIcon from "@/assets/icons/close.svg";
 
 interface Props {
   pageId: PageId;
@@ -29,6 +31,13 @@ const switchLang =
         label: "English",
         flag: canadaFlag,
       } as const);
+
+const navLinks = [
+  "services",
+  "projects",
+  "blog",
+  "contact",
+] as const satisfies readonly PageId[];
 ---
 
 <script>
@@ -42,7 +51,7 @@ const switchLang =
 
 <nav id="mainNav" class="main-nav">
   <div class="container nav-container">
-    <div>
+    <div class="nav-logo">
       <a href={getPath("home", lang)}>
         <Image
           src={WhsLogo}
@@ -53,19 +62,17 @@ const switchLang =
         />
       </a>
     </div>
-    <ul class="nav-links" role="list">
-      <li>
-        <a href={getPath("services", lang)}>{t.services}</a>
-      </li>
-      <li>
-        <a href={getPath("projects", lang)}>{t.projects}</a>
-      </li>
-      <li>
-        <a href={getPath("blog", lang)}>{t.blog}</a>
-      </li>
-      <li>
-        <a href={getPath("contact", lang)}>{t.contact}</a>
-      </li>
+    <ul id="navMenu" class="nav-links" role="list" popover>
+      {navLinks.map((id) => (
+        <li>
+          <a
+            href={getPath(id, lang)}
+            aria-current={id === pageId ? "page" : undefined}
+          >
+            {t[id]}
+          </a>
+        </li>
+      ))}
     </ul>
     <a
       href={getPath(pageId, switchLang.lang)}
@@ -81,5 +88,14 @@ const switchLang =
         loading="eager"
       />
     </a>
+    <button
+      type="button"
+      class="menu-toggle"
+      popovertarget="navMenu"
+      aria-label={t.menu}
+    >
+      <MenuIcon class="icon-open" aria-hidden="true" />
+      <CloseIcon class="icon-close" aria-hidden="true" />
+    </button>
   </div>
 </nav>

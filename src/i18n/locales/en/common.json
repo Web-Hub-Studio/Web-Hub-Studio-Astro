@@ -4,7 +4,8 @@
     "services": "Services",
     "projects": "Projects",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menu": "Menu"
   },
   "footer": {
     "slogan": "Thanks for visiting!",

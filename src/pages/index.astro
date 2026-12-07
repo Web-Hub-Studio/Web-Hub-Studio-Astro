@@ -1,4 +1,23 @@
 ---
-// Required by i18n (prefixDefaultLocale: true).
-// Astro turns this page into a redirect to /en (redirectToDefaultLocale).
+// Root URL "/" — required by i18n (prefixDefaultLocale: true).
+// Production: .htaccess answers "/" first (Accept-Language → 302 to /sr or /en).
+// This page is only the fallback (Netlify preview, local preview).
+//
+// Why plain HTML and not redirectToDefaultLocale / Astro.redirect():
+// in Astro 7 static builds both left "/" empty (white screen) or skipped it
+// with a 404, so the meta-refresh redirect is written by hand.
 ---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0;url=/en" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://webhubstudio.com/en" />
+    <title>Web Hub Studio</title>
+  </head>
+  <body>
+    <a href="/en">Web Hub Studio</a>
+  </body>
+</html>

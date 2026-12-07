@@ -34,6 +34,15 @@
       }
     }
 
+    .lang-switch {
+      margin-inline-start: auto; /* phone: push flag + button to the right */
+
+      @media (min-width: 1024px) {
+        /* lg */
+        margin-inline-start: 0; /* desktop: links already center themselves */
+      }
+    }
+
     .menu-toggle {
       /* remove default button look */
       background: none;
@@ -42,10 +51,15 @@
       color: inherit;
       cursor: pointer;
       margin-inline-start: var(--space-4); /* space from the flag */
+      display: grid;
+      place-items: center; /* icon centered in the button */
+      min-inline-size: 2.75rem; /* 44px touch target, even when the icon shrinks */
+      min-block-size: 2.75rem;
 
       svg {
-        inline-size: 2.5rem;
-        block-size: 2.5rem;
+        /* 2.5rem (40px) max, starts shrinking below ~444px, 2rem (32px) min */
+        inline-size: clamp(2rem, 9vw, 2.5rem);
+        block-size: clamp(2rem, 9vw, 2.5rem);
       }
 
       .icon-close {

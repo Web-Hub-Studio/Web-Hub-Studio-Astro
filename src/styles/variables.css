@@ -32,6 +32,13 @@
   --color-page-header-glow: #2dd4bf; /* old teal-400, glow behind the title highlight */
   --color-link-btn-filled-text: var(--color-surface-dark); /* old slate-900 */
 
+  /* CTA accent (decided 2026-12-10): only for the main call to action
+     (filled LinkBtn). Use sparingly: 1–2 elements per screen. */
+  --color-cta: #a3e635; /* lime-400, 11.8:1 with the dark text on it */
+  --color-cta-text: var(--color-surface-dark);
+  --color-cta-hover: #bef264; /* lime-300, text color when the button empties */
+  --color-cta-focus: #4d7c0f; /* lime-700 */
+
   /* Mega menu (services + products dropdown) */
   --color-mega-menu-bg: #020617f7; /* old slate-950/97 */
   --color-mega-menu-border: #99f6e433; /* accent at 20% */

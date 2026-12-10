@@ -40,18 +40,20 @@
       }
     }
 
-    /* Solid look (old Home "Contact Us"): fills in, empties on hover */
+    /* Solid look = main call to action (Home "Contact Us"): CTA accent color,
+       fills in, empties on hover */
     &[data-variant="filled"] {
-      background-color: var(--color-link-btn);
-      color: var(--color-link-btn-filled-text);
+      border-color: var(--color-cta);
+      background-color: var(--color-cta);
+      color: var(--color-cta-text);
 
       &:hover {
         background-color: transparent;
-        color: var(--color-link-btn-text-hover);
+        color: var(--color-cta-hover);
       }
 
       &:focus-visible {
-        background-color: var(--color-link-btn-focus);
+        background-color: var(--color-cta-focus);
         color: var(--color-link-btn-text-hover);
       }
     }

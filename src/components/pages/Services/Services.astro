@@ -1,0 +1,24 @@
+---
+// Services hub page, shared by /en/services and /sr/usluge: the sections are
+// listed only here. The locale files in src/pages just render <Services />.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
+import { getTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang).services;
+---
+
+<BaseLayout pageId="services">
+  <PageHeader
+    badge={t.header.badge}
+    title={t.header.title}
+    titleHighlight={t.header.titleHighlight}
+    slogan={t.header.slogan}
+  />
+</BaseLayout>

@@ -2,6 +2,7 @@
 // One bilingual 404 page: builds to a single dist/404.html with no locale,
 // so Astro.currentLocale falls back to the default (en).
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import HeaderBackground from "@/components/shared/HeaderBackground/HeaderBackground.astro";
 import { getLang, getTranslations } from "@/i18n/utils";
 import { getPath } from "@/i18n/slugs";
 import "./_404.css";
@@ -14,6 +15,7 @@ const t = getTranslations(lang).notFound;
 
 <BaseLayout>
   <section class="not-found">
+    <HeaderBackground />
     <h1>404</h1>
     <p class="message-primary" lang="sr-RS">{sr.message}</p>
     <p class="message-secondary">{en.message}</p>

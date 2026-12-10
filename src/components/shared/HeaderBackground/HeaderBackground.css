@@ -1,0 +1,151 @@
+@layer components {
+  .header-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+
+    /* Blurred color clouds; several gradients layered, the first one on top */
+    .mesh {
+      position: absolute;
+      inset: 0;
+      background-color: var(--color-mesh-base);
+      background-image:
+        radial-gradient(circle at 20% 30%, var(--color-mesh-cyan) 0%, transparent 10%),
+        radial-gradient(circle at 95% 10%, var(--color-mesh-blue) 0%, transparent 15%),
+        radial-gradient(circle at 40% 80%, var(--color-mesh-purple) 0%, transparent 20%),
+        radial-gradient(circle at 90% 70%, var(--color-mesh-cyan) 0%, transparent 30%),
+        radial-gradient(circle at 10% 90%, var(--color-mesh-turquoise) 0%, transparent 40%);
+      filter: blur(70px);
+      animation: header-bg-mesh 15s ease-in-out infinite;
+    }
+
+    .orb {
+      position: absolute;
+      inline-size: 300px;
+      aspect-ratio: 1;
+      border-radius: var(--radius-full);
+      opacity: 0.45;
+      mix-blend-mode: screen;
+      animation: header-bg-orb 20s ease-in-out infinite;
+      filter: blur(60px);
+
+      @media (min-width: 768px) {
+        /* md */
+        filter: blur(100px);
+      }
+    }
+
+    /* Each orb: its own color and position; full size from md up */
+    .orb-cyan {
+      inset-block-start: -20%;
+      inset-inline-start: -10%;
+      background-image: radial-gradient(circle, var(--color-orb-cyan), transparent);
+
+      @media (min-width: 768px) {
+        /* md */
+        inline-size: 500px;
+      }
+    }
+
+    .orb-blue {
+      inset-block-end: -20%;
+      inset-inline-end: -10%;
+      background-image: radial-gradient(circle, var(--color-orb-blue), transparent);
+      /* Negative delay: starts already 7s into the cycle, so it is out of step with cyan */
+      animation-delay: -7s;
+
+      @media (min-width: 768px) {
+        /* md */
+        inline-size: 420px;
+      }
+    }
+
+    .orb-purple {
+      inset-block-start: 40%;
+      inset-inline-end: 10%;
+      background-image: radial-gradient(circle, var(--color-orb-purple), transparent);
+      animation-delay: -14s;
+
+      @media (min-width: 768px) {
+        /* md */
+        inline-size: 380px;
+      }
+    }
+
+    /* Thin tech grid: two repeated 1px line gradients, faded out toward the edges by a mask */
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--color-header-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--color-header-grid) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-position: center;
+      /* A mask only reads alpha: opaque = visible, transparent = hidden */
+      mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+
+      @media (min-width: 768px) {
+        /* md */
+        background-size: 64px 64px;
+      }
+    }
+
+    /* Film grain: SVG turbulence noise, keeps the gradients from looking flat */
+    .noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      opacity: 0.08;
+      mix-blend-mode: overlay;
+    }
+  }
+
+  /* Users who asked their system for less motion get a still background */
+  @media (prefers-reduced-motion: reduce) {
+    .header-bg .mesh,
+    .header-bg .orb {
+      animation: none;
+    }
+  }
+
+  /* Mesh slowly grows, shrinks and tilts; 0% and 100% match, so the loop has no jump */
+  @keyframes header-bg-mesh {
+    0%,
+    100% {
+      scale: 1;
+      rotate: 0deg;
+    }
+
+    33% {
+      scale: 1.1;
+      rotate: 5deg;
+    }
+
+    66% {
+      scale: 0.95;
+      rotate: -5deg;
+    }
+  }
+
+  /* Orbs drift and breathe; all three share it, the delays keep them apart */
+  @keyframes header-bg-orb {
+    0%,
+    100% {
+      translate: 0 0;
+      scale: 1;
+    }
+
+    33% {
+      translate: 50px -50px;
+      scale: 1.1;
+    }
+
+    66% {
+      translate: -30px 30px;
+      scale: 0.9;
+    }
+  }
+}

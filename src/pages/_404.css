@@ -9,6 +9,8 @@
     text-align: center;
     background-color: var(--color-not-found-bg);
     color: var(--color-text-light);
+    position: relative;
+    isolation: isolate;
 
     h1 {
       font-size: var(--fs-6xl);

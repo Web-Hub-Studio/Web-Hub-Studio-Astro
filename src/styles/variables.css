@@ -26,6 +26,18 @@
   --color-link-btn-focus: #0e7490; /* old cyan-700 */
   --color-link-btn-text-hover: #e5e7eb; /* old gray-200 */
 
+  /* * Header background (mesh) — old .mesh-bg, 40% alpha */
+  --color-mesh-base: #0a192f66;
+  --color-mesh-cyan: #00d4d466; /* used twice in the mesh */
+  --color-mesh-blue: #00a8ff66;
+  --color-mesh-purple: #8a2be266;
+  --color-mesh-turquoise: #40e0d066;
+
+  --color-orb-cyan: #00d4d4;
+  --color-orb-blue: #00a8ff;
+  --color-orb-purple: #8a2be2;
+  --color-header-grid: #ffffff14; /* grid lines, white at 8% */
+
   /* Typography */
   /* Typography: families (fonts are loaded by the Astro Fonts API) */
   --font-body: var(--font-inter);
@@ -61,7 +73,7 @@
   --space-16: 4rem;
   --space-20: 5rem;
 
-   /* Sizes: fixed dimensions of layout parts */
+  /* Sizes: fixed dimensions of layout parts */
   --nav-height: 7rem;
   --nav-height-compact: 5rem;
 

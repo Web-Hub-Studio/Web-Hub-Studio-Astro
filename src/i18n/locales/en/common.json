@@ -2,10 +2,43 @@
   "nav": {
     "home": "Home",
     "services": "Services",
+    "webDesign": "Web Design",
+    "webDevelopment": "Web Development",
+    "seoOptimization": "SEO Optimization",
+    "webHosting": "Web Hosting",
+    "aiAutomation": "AI Automation",
+    "aiWebsiteCoaching": "AI Website Coaching",
+    "products": "Products",
     "projects": "Projects",
     "blog": "Blog",
     "contact": "Contact",
+    "webGroup": "Web",
+    "aiGroup": "AI",
+    "allServices": "All services",
+    "allProducts": "All products",
     "menu": "Menu"
+  },
+  "megaMenu": {
+    "webDesign": "Modern, mobile-first sites for local trades",
+    "webDevelopment": "Custom builds in WordPress and React",
+    "seoOptimization": "Get found on Google in your area",
+    "webHosting": "Fast, secure, managed hosting",
+    "aiAutomation": "Automate emails, bookings and follow-ups",
+    "aiWebsiteCoaching": "Build your own site with AI, the right way",
+    "products": {
+      "planoraHub": {
+        "name": "Planora Hub",
+        "description": "Deadline reminders and PDF quotes for small businesses"
+      },
+      "whsFrame": {
+        "name": "WHS Frame",
+        "description": "Lightweight WordPress theme for Elementor, Bricks and Gutenberg"
+      },
+      "whsPostsGrid": {
+        "name": "WHS Posts Grid",
+        "description": "Flexible post grids for any WordPress site"
+      }
+    }
   },
   "footer": {
     "slogan": "Thanks for visiting!",

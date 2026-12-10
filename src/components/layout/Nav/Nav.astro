@@ -8,6 +8,10 @@ import serbiaFlag from "@/assets/images/flags/serbia.webp";
 import WhsLogo from "@/assets/images/logos/web-hub-studio-logo-light.png";
 import MenuIcon from "@/assets/icons/menu.svg";
 import CloseIcon from "@/assets/icons/close.svg";
+import ChevronDownIcon from "@/assets/icons/chevron-down.svg";
+import ServicesAccordion from "@/components/layout/ServicesAccordion/ServicesAccordion.astro";
+import MegaMenu from "../MegaMenu/MegaMenu.astro";
+import { aiServices, webServices } from "@/data/services";
 
 interface Props {
   pageId?: PageId;
@@ -33,13 +37,16 @@ const switchLang =
       } as const);
 
 const navLinks = [
-  "services",
   "projects",
   "blog",
   "contact",
 ] as const satisfies readonly PageId[];
 
-const switchHref =  getPath(pageId ?? "home", switchLang.lang);
+const switchHref = getPath(pageId ?? "home", switchLang.lang);
+
+const isServicePage =
+  pageId === "services" ||
+  [...webServices, ...aiServices].some((service) => service.pageId === pageId);
 ---
 
 <script>
@@ -65,6 +72,18 @@ const switchHref =  getPath(pageId ?? "home", switchLang.lang);
       </a>
     </div>
     <ul id="navMenu" class="nav-links" role="list" popover>
+      <li>
+        <button
+          type="button"
+          class="nav-services-btn"
+          popovertarget="megaMenu"
+          data-active={isServicePage ? "true" : undefined}
+        >
+          {t.services}
+          <ChevronDownIcon class="nav-services-chevron" aria-hidden="true" />
+        </button>
+        <ServicesAccordion lang={lang} pageId={pageId} active={isServicePage} />
+      </li>
       {navLinks.map((id) => (
         <li>
           <a
@@ -100,4 +119,5 @@ const switchHref =  getPath(pageId ?? "home", switchLang.lang);
       <CloseIcon class="icon-close" aria-hidden="true" />
     </button>
   </div>
+  <MegaMenu lang={lang} pageId={pageId} />
 </nav>

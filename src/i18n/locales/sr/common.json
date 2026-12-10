@@ -2,10 +2,43 @@
   "nav": {
     "home": "Početna",
     "services": "Usluge",
+    "webDesign": "Web dizajn",
+    "webDevelopment": "Izrada sajtova",
+    "seoOptimization": "SEO optimizacija",
+    "webHosting": "Web hosting",
+    "aiAutomation": "AI automatizacija",
+    "aiWebsiteCoaching": "AI obuka za izradu sajta",
+    "products": "Proizvodi",
     "projects": "Projekti",
     "blog": "Blog",
     "contact": "Kontakt",
+    "webGroup": "Web",
+    "aiGroup": "AI",
+    "allServices": "Sve usluge",
+    "allProducts": "Svi proizvodi",
     "menu": "Meni"
+  },
+  "megaMenu": {
+    "webDesign": "Moderni sajtovi prilagođeni telefonu",
+    "webDevelopment": "Sajtovi po meri u WordPress-u i React-u",
+    "seoOptimization": "Da vas Google pronađe u vašem gradu",
+    "webHosting": "Brz i siguran hosting o kom brinemo mi",
+    "aiAutomation": "Automatizujte mejlove, zakazivanja i podsetnike",
+    "aiWebsiteCoaching": "Napravite sami sajt uz AI, ali kako treba",
+    "products": {
+      "planoraHub": {
+        "name": "Planora Hub",
+        "description": "Podsetnici za rokove i PDF ponude za male firme"
+      },
+      "whsFrame": {
+        "name": "WHS Frame",
+        "description": "Lagana WordPress tema za Elementor, Bricks i Gutenberg"
+      },
+      "whsPostsGrid": {
+        "name": "WHS Posts Grid",
+        "description": "Fleksibilan prikaz objava za svaki WordPress sajt"
+      }
+    }
   },
   "footer": {
     "slogan": "Hvala što ste nas posetili!",

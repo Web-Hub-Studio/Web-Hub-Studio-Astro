@@ -8,6 +8,7 @@
     inset-inline: 0;
     inset-block-start: 0;
     z-index: 1000;
+    anchor-name: --main-nav; /* the MegaMenu attaches to the nav's bottom edge */
     font-size: var(--fs-xl);
     block-size: var(--nav-height);
     text-transform: uppercase;
@@ -57,9 +58,9 @@
       min-block-size: 2.75rem;
 
       svg {
-        /* 2.5rem (40px) max, starts shrinking below ~444px, 2rem (32px) min */
-        inline-size: clamp(2rem, 9vw, 2.5rem);
-        block-size: clamp(2rem, 9vw, 2.5rem);
+        /* 2.25rem (36px) max, starts shrinking below 450px, 1.75rem (28px) min */
+        inline-size: clamp(1.75rem, 8vw, 2.25rem);
+        block-size: clamp(1.75rem, 8vw, 2.25rem);
       }
 
       .icon-close {
@@ -69,6 +70,17 @@
       @media (min-width: 1024px) {
         /* lg */
         display: none; /* desktop has the links, no button */
+      }
+    }
+
+    /* menu open: chevron points up, button keeps the hover color.
+       popovertarget does not write aria-expanded into the HTML, so we ask
+       the menu itself with :has() instead of [aria-expanded="true"] */
+    &:has(.mega-menu:popover-open) .nav-services-btn {
+      color: var(--color-nav-link-hover);
+
+      .nav-services-chevron {
+        rotate: 180deg;
       }
     }
 
@@ -115,20 +127,54 @@
         }
       }
 
-      li {
+      > li {
+        /* only the menu's own items, not the lists inside the services accordion */
         padding-block: var(--space-5);
         border-block-end: 1px solid var(--color-nav-divider);
       }
-      a {
+      a, .nav-services-btn {
         color: inherit;
         text-decoration: none;
         transition: color var(--duration-fast) linear;
         &:hover {
           color: var(--color-nav-link-hover);
         }
-        &[aria-current="page"] {
+        &[aria-current="page"], &[data-active] {
           color: var(--color-nav-link-active);
         }
+
+
+      }
+
+      
+      /* phone: the accordion; desktop (lg): the MegaMenu button */
+      .nav-services-btn {
+        display: none;
+      }
+      @media (min-width: 1024px) {
+        .services-accordion {
+          display: none;
+        }
+      }
+
+      .nav-services-btn {
+        /* remove the browser's default button look */
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        align-items: center;
+        gap: var(--space-1);
+
+        @media (min-width: 1024px) {
+          display: inline-flex;
+        }
+      }
+
+      .nav-services-chevron {
+        inline-size: 1em; /* follows the nav font size */
+        block-size: 1em;
+        transition: rotate var(--duration-base) ease-in-out;
       }
 
       @media (min-width: 1024px) {
@@ -149,7 +195,7 @@
         translate: none;
         opacity: 1;
         transition: none;
-        li {
+        > li {
           padding-block: 0;
           border: 0;
         }

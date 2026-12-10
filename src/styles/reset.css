@@ -42,12 +42,15 @@
     block-size: auto;
   }
 
-  /* Form controls use the page font instead of the browser default */
+  /* Form controls use the page typography instead of the browser default
+     (browsers set text-transform: none on buttons, so uppercase is lost) */
   input,
   button,
   textarea,
   select {
     font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
   }
 
   /* Long words wrap instead of overflowing */

@@ -1,0 +1,44 @@
+---
+// One link in the MegaMenu: icon + name (+ optional badge) + short description.
+// Only used inside MegaMenu, so its styles live in MegaMenu.css.
+
+interface Props {
+  href: string;
+  // Any imported SVG component (all SVG imports share this type).
+  icon: typeof import("@/assets/icons/arrow-right.svg").default;
+  name: string;
+  description: string;
+  badge?: string;
+  // "service" and "product" links get different icon colors.
+  variant?: "service" | "product";
+  current?: boolean;
+}
+
+const {
+  href,
+  icon: Icon,
+  name,
+  description,
+  badge,
+  variant = "service",
+  current = false,
+} = Astro.props;
+---
+
+<a
+  class="mega-menu-link"
+  href={href}
+  data-variant={variant}
+  aria-current={current ? "page" : undefined}
+>
+  <span class="mega-menu-icon">
+    <Icon aria-hidden="true" />
+  </span>
+  <span class="mega-menu-text">
+    <span class="mega-menu-name">
+      {name}
+      {badge && <span class="mega-menu-badge">{badge}</span>}
+    </span>
+    <span class="mega-menu-desc">{description}</span>
+  </span>
+</a>

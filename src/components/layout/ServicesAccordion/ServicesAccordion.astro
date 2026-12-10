@@ -1,0 +1,67 @@
+---
+// Phone version of the MegaMenu: "Services" opens a list inside the mobile
+// menu with <details>/<summary> (no JS). Desktop uses the MegaMenu popover;
+// Nav.css shows only one of the two per screen size.
+import "./ServicesAccordion.css";
+import ChevronDownIcon from "@/assets/icons/chevron-down.svg";
+import ArrowRightIcon from "@/assets/icons/arrow-right.svg";
+import { webServices, aiServices } from "@/data/services";
+import { products } from "@/data/products";
+import { getTranslations } from "@/i18n/utils";
+import { getPath, type PageId } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+  pageId?: PageId;
+  // true on /services and every service page: the summary gets the active color
+  active?: boolean;
+}
+
+const { lang, pageId, active = false } = Astro.props;
+const { nav, megaMenu } = getTranslations(lang).common;
+const allServices = [...webServices, ...aiServices];
+---
+
+<details class="services-accordion" open>
+  <summary data-active={active ? "true" : undefined}>
+    {nav.services}
+    <ChevronDownIcon class="services-accordion-chevron" aria-hidden="true" />
+  </summary>
+
+  <div class="services-accordion-panel">
+    <p id="accordionServices" class="services-accordion-title">{nav.services}</p>
+    <ul aria-labelledby="accordionServices" role="list">
+      {allServices.map((item) => (
+        <li>
+          <a
+            href={getPath(item.pageId, lang)}
+            aria-current={item.pageId === pageId ? "page" : undefined}
+          >
+            {nav[item.pageId]}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="services-accordion-all" href={getPath("services", lang)}>
+      {nav.allServices}
+      <ArrowRightIcon aria-hidden="true" />
+    </a>
+
+    <p id="accordionProducts" class="services-accordion-title">{nav.products}</p>
+    <ul aria-labelledby="accordionProducts" role="list">
+      {products.map((item) => (
+        <li>
+          <a href={`${getPath("products", lang)}#${item.anchor}`}>
+            {megaMenu.products[item.key].name}
+            <span class="services-accordion-badge">{item.badge}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="services-accordion-all" href={getPath("products", lang)}>
+      {nav.allProducts}
+      <ArrowRightIcon aria-hidden="true" />
+    </a>
+  </div>
+</details>

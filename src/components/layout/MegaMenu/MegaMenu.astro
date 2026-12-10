@@ -1,0 +1,78 @@
+---
+// Services + products dropdown in the main nav. The markup is always in the
+// HTML (only hidden with CSS when closed), so crawlers see every service link.
+import "./MegaMenu.css";
+import MegaMenuLink from "./MegaMenuLink.astro";
+import ArrowRightIcon from "@/assets/icons/arrow-right.svg";
+import { webServices, aiServices } from "@/data/services";
+import { products } from "@/data/products";
+import { getTranslations } from "@/i18n/utils";
+import { getPath, type PageId } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+  // The current page, to mark its link with aria-current.
+  pageId?: PageId;
+}
+
+const { lang, pageId } = Astro.props;
+const { nav, megaMenu } = getTranslations(lang).common;
+
+const serviceGroups = [
+  { id: "megaMenuWeb", title: nav.webGroup, items: webServices },
+  { id: "megaMenuAi", title: nav.aiGroup, items: aiServices },
+];
+---
+
+<div id="megaMenu" class="mega-menu" popover>
+  <div class="mega-menu-column">
+    <p class="mega-menu-title">{nav.services}</p>
+    <a class="mega-menu-all" href={getPath("services", lang)}>
+      {nav.allServices}
+      <ArrowRightIcon aria-hidden="true" />
+    </a>
+    <div class="mega-menu-groups">
+      {serviceGroups.map(({ id, title, items }) => (
+        <div class="mega-menu-group">
+          <p id={id} class="mega-menu-group-title">{title}</p>
+          <ul aria-labelledby={id} role="list">
+            {items.map((item) => (
+              <li>
+                <MegaMenuLink
+                  href={getPath(item.pageId, lang)}
+                  icon={item.icon}
+                  name={nav[item.pageId]}
+                  description={megaMenu[item.pageId]}
+                  current={item.pageId === pageId}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="mega-menu-column mega-menu-products">
+    <p id="megaMenuProducts" class="mega-menu-title">{nav.products}</p>
+    <a class="mega-menu-all" href={getPath("products", lang)}>
+      {nav.allProducts}
+      <ArrowRightIcon aria-hidden="true" />
+    </a>
+    <ul aria-labelledby="megaMenuProducts" role="list">
+      {products.map((item) => (
+        <li>
+          <MegaMenuLink
+            href={`${getPath("products", lang)}#${item.anchor}`}
+            icon={item.icon}
+            name={megaMenu.products[item.key].name}
+            description={megaMenu.products[item.key].description}
+            badge={item.badge}
+            variant="product"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

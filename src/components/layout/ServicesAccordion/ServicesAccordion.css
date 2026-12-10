@@ -1,0 +1,116 @@
+@layer components {
+  .services-accordion {
+    /* lets the panel height animate from 0 to its content height (auto) */
+    interpolate-size: allow-keywords;
+
+    summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      cursor: pointer;
+      list-style: none; /* hide the default triangle marker */
+      transition: color var(--duration-fast) linear;
+
+      &::-webkit-details-marker {
+        display: none; /* Safari's own marker */
+      }
+
+      &:hover {
+        color: var(--color-nav-link-hover);
+      }
+
+      &[data-active] {
+        color: var(--color-nav-link-active);
+      }
+    }
+
+    .services-accordion-chevron {
+      inline-size: 1em;
+      block-size: 1em;
+      transition: rotate var(--duration-base) ease-in-out;
+    }
+
+    &[open] .services-accordion-chevron {
+      rotate: 180deg;
+    }
+
+    /* the opening/closing animation: ::details-content is the part of
+       <details> that the browser shows and hides */
+    &::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--duration-base) ease-in-out,
+        content-visibility var(--duration-base) allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+    }
+
+    .services-accordion-panel {
+      display: flex;
+      flex-direction: column;
+      padding-block-start: var(--space-4);
+      padding-inline-start: var(--space-2);
+      /* the nav is uppercase and large; the list is normal text */
+      font-size: var(--fs-base);
+      font-weight: var(--fw-regular);
+      text-transform: none;
+    }
+
+    .services-accordion-title {
+      margin-block: var(--space-2) var(--space-1);
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    ul a {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-block-size: 2.75rem; /* 44px touch target */
+    }
+
+    /* nested in .services-accordion-panel: one class more than Nav.css's
+       ".main-nav .nav-links a { color: inherit }", so the cyan color wins */
+    .services-accordion-panel .services-accordion-all {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-block-size: 2.75rem;
+      margin-block-end: var(--space-4);
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-semibold);
+      color: var(--color-mega-menu-all);
+
+      svg {
+        inline-size: 1em;
+        block-size: 1em;
+      }
+
+      &:hover {
+        color: var(--color-mega-menu-all-hover);
+      }
+    }
+
+    .services-accordion-badge {
+      padding: 0 var(--space-2);
+      border: 1px solid var(--color-mega-menu-badge-border);
+      border-radius: var(--radius-full);
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      color: var(--color-accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .services-accordion::details-content,
+    .services-accordion-chevron {
+      transition: none;
+    }
+  }
+}

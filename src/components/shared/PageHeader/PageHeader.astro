@@ -12,13 +12,13 @@ interface Props {
   titleHighlight?: string;
   slogan: string;
   // "full" = full screen height (Home); "default" = shorter header (inner pages)
-  size?: "full" | "default";
+  headerHeight?: "full" | "default";
 }
 
-const { badge, title, titleHighlight, slogan, size = "default" } = Astro.props;
+const { badge, title, titleHighlight, slogan, headerHeight = "default" } = Astro.props;
 ---
 
-<header class="page-header" data-size={size}>
+<header class="page-header" data-header-height={headerHeight}>
   <HeaderBackground />
 
   <div class="container flex-col-center nav-offset">

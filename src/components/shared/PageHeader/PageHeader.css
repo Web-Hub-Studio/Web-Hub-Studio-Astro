@@ -78,7 +78,7 @@
     }
 
     /* Home: full screen height, a bit more space around the title */
-    &[data-size="full"] {
+    &[data-header-height="full"] {
       min-block-size: 100dvh;
 
       .title {

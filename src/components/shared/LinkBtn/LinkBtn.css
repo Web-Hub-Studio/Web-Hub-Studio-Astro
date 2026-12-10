@@ -30,6 +30,16 @@
       font-size: var(--fs-base);
     }
 
+    /* width="md": old header buttons (w-36, from xxs w-40) */
+    &[data-width="md"] {
+      inline-size: 9rem;
+
+      @media (min-width: 380px) {
+        /* xxs */
+        inline-size: 10rem;
+      }
+    }
+
     /* Solid look (old Home "Contact Us"): fills in, empties on hover */
     &[data-variant="filled"] {
       background-color: var(--color-link-btn);

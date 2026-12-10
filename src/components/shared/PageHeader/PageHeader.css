@@ -64,15 +64,6 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: var(--space-6);
-
-      .link-btn {
-        min-inline-size: 9rem;
-
-        @media (min-width: 380px) {
-          /* xxs */
-          min-inline-size: 10rem;
-        }
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {

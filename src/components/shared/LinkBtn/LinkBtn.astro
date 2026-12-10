@@ -7,11 +7,14 @@ interface Props {
   href: string;
   // "outline" = transparent with a colored border; "filled" = solid background
   variant?: "outline" | "filled";
+  // Fixed width, so buttons placed side by side match. Without it the button
+  // is as wide as its text. Add more sizes to the union (and LinkBtn.css) when needed.
+  width?: "md";
 }
 
-const { href, variant = "outline" } = Astro.props;
+const { href, variant = "outline", width } = Astro.props;
 ---
 
-<a class="link-btn" href={href} data-variant={variant}>
+<a class="link-btn" href={href} data-variant={variant} data-width={width}>
   <slot />
 </a>

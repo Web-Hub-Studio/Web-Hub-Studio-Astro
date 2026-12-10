@@ -42,7 +42,7 @@
   }
   .main-content {
     background-color: #232c41;
-    padding-block: 15rem;
+    padding-block: 7rem;
     color: var(--color-nav-text);
   }
 }

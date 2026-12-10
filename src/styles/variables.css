@@ -21,6 +21,10 @@
   --color-nav-divider: #94a3b826;
   --color-footer-bg: var(--color-surface-dark);
   --color-footer-text: var(--color-text-light);
+  --color-not-found-bg: #020617f2; /* old slate-950/95 */
+  --color-link-btn: #06b6d4; /* old cyan-500 */
+  --color-link-btn-focus: #0e7490; /* old cyan-700 */
+  --color-link-btn-text-hover: #e5e7eb; /* old gray-200 */
 
   /* Typography */
   /* Typography: families (fonts are loaded by the Astro Fonts API) */
@@ -37,9 +41,11 @@
   --fs-3xl: 1.875rem;
   --fs-4xl: 2.25rem;
   --fs-5xl: 3rem;
+  --fs-6xl: 3.75rem;
 
   /* Typography: weights */
   --fw-semibold: 600;
+  --fw-bold: 700;
 
   /* Spacing — same numbers as Tailwind (p-5 = --space-5 = 1.25rem) */
   --space-1: 0.25rem;
@@ -51,12 +57,16 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
+  --space-14: 3.5rem;
   --space-16: 4rem;
   --space-20: 5rem;
 
    /* Sizes: fixed dimensions of layout parts */
   --nav-height: 7rem;
   --nav-height-compact: 5rem;
+
+  /* Radii */
+  --radius-full: 9999px; /* pill shape, old rounded-full */
 
   /* Motion */
   --duration-fast: 200ms;

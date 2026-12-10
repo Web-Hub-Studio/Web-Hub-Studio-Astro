@@ -18,5 +18,8 @@
   "contact": {
     "title": "Contact | Web Hub Studio, Web Design & Development in Burlington, Canada",
     "description": "Get in touch with Web Hub Studio to discuss your next web project. We provide custom web solutions using HTML, CSS, JavaScript, React, Angular, Node.js, and WordPress. Contact us today! Serving clients across Canada and English-speaking regions."
+  },
+  "notFound": {
+    "title": "404 - Page Not Found | Web Hub Studio"
   }
 }

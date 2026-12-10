@@ -1,0 +1,22 @@
+---
+// One bilingual 404 page: builds to a single dist/404.html with no locale,
+// so Astro.currentLocale falls back to the default (en).
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getLang, getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
+import "./_404.css";
+
+const lang = getLang(Astro.currentLocale);
+const sr = getTranslations("sr").notFound;
+const en = getTranslations("en").notFound;
+const t = getTranslations(lang).notFound;
+---
+
+<BaseLayout>
+  <section class="not-found">
+    <h1>404</h1>
+    <p class="message-primary" lang="sr-RS">{sr.message}</p>
+    <p class="message-secondary">{en.message}</p>
+    <a class="link-btn" href={getPath("home", lang)}>{t.homeBtn}</a>
+  </section>
+</BaseLayout>

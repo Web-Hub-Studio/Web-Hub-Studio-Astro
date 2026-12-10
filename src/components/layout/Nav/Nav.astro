@@ -10,7 +10,7 @@ import MenuIcon from "@/assets/icons/menu.svg";
 import CloseIcon from "@/assets/icons/close.svg";
 
 interface Props {
-  pageId: PageId;
+  pageId?: PageId;
 }
 
 const lang = getLang(Astro.currentLocale);
@@ -38,6 +38,8 @@ const navLinks = [
   "blog",
   "contact",
 ] as const satisfies readonly PageId[];
+
+const switchHref =  getPath(pageId ?? "home", switchLang.lang);
 ---
 
 <script>
@@ -75,7 +77,7 @@ const navLinks = [
       ))}
     </ul>
     <a
-      href={getPath(pageId, switchLang.lang)}
+      href={switchHref}
       class="lang-switch"
       hreflang={switchLang.hreflang}
       lang={switchLang.lang}

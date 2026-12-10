@@ -8,7 +8,7 @@ import Footer from "@/components/layout/Footer/Footer.astro";
 import SeoHead from "@/components/layout/SeoHead/SeoHead.astro";
 
 interface Props {
-  pageId: PageId;
+  pageId?: PageId;
 }
 
 const locale = getLang(Astro.currentLocale);

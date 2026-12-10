@@ -18,5 +18,8 @@
   "contact": {
     "title": "Kontakt | Web Hub Studio, Web dizajn i izrada sajtova, Čačak Srbija",
     "description": "Stupite u kontakt sa Web Hub Studio i razgovarajte o svom sledećem web projektu. Nudimo prilagođena web rešenja koristeći HTML, CSS, JavaScript, React, Angular, Node.js i WordPress. Kontaktirajte nas danas! Radimo sa klijentima iz Srbije, uključujući Beograd, Novi Sad, Niš i Čačak."
+  },
+  "notFound": {
+    "title": "404 - Page Not Found | Web Hub Studio"
   }
 }

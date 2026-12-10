@@ -1,0 +1,61 @@
+/* 404 page. The `_` prefix keeps this file out of routing (Astro docs: "Excluding pages"). */
+@layer components {
+  .not-found {
+    min-block-size: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    padding-inline: var(--space-4);
+    text-align: center;
+    background-color: var(--color-not-found-bg);
+    color: var(--color-text-light);
+
+    h1 {
+      font-size: var(--fs-6xl);
+      font-weight: var(--fw-bold);
+    }
+
+    .message-primary {
+      margin-block-start: var(--space-4);
+      font-size: var(--fs-2xl);
+    }
+
+    .message-secondary {
+      margin-block-start: var(--space-2);
+      font-size: var(--fs-xl);
+    }
+
+    /* Pill-shaped outline link, same look as the old LinkBtn */
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-block-start: var(--space-14);
+      padding: var(--space-2) var(--space-5);
+      border: 1px solid var(--color-link-btn);
+      border-radius: var(--radius-full);
+      color: var(--color-link-btn);
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-bold);
+      text-decoration: none;
+      transition:
+        background-color var(--duration-base) ease-in-out,
+        color var(--duration-base) ease-in-out;
+
+      &:hover {
+        background-color: var(--color-link-btn);
+        color: var(--color-link-btn-text-hover);
+      }
+
+      &:focus-visible {
+        background-color: var(--color-link-btn-focus);
+        color: var(--color-link-btn-text-hover);
+      }
+
+      @media (min-width: 380px) {
+        /* xxs */
+        font-size: var(--fs-base);
+      }
+    }
+  }
+}

@@ -1,44 +1,65 @@
 ---
 // Per-page SEO tags for <head>: title, description, canonical, hreflang, Open Graph, Twitter.
 // Text comes from seo.json, URLs from the slug map, so no page hard-codes its own tags.
-import { getPath, type PageId } from '@/i18n/slugs';
-import type { Lang } from '@/i18n/ui';
-import { getTranslations } from '@/i18n/utils';
+import { getPath, type PageId } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+import { getTranslations } from "@/i18n/utils";
 
 interface Props {
-    pageId: PageId;
-    lang: Lang;
+  pageId?: PageId;
+  lang: Lang;
 }
 
 const { pageId, lang } = Astro.props;
 const t = getTranslations(lang);
-const { title, description } = t.seo[pageId];
+const title = pageId ? t.seo[pageId].title : t.seo.notFound.title;
+const description = pageId ? t.seo[pageId].description : undefined;
 
 // Absolute URL of this page: Astro.site (from astro.config.mjs) + localized path, no trailing slash.
-const canonical = new URL(getPath(pageId, lang), Astro.site);
+const canonical = pageId
+  ? new URL(getPath(pageId, lang), Astro.site)
+  : undefined;
 ---
 
 <!-- Basic SEO: shown as the blue link and the snippet in Google results -->
 <title>{title}</title>
-<meta name="description" content={description} />
+{pageId ? (
+  <Fragment>
+    <meta name="description" content={description} />
 
-<!-- The one "official" URL of this page, so duplicates don't compete in search -->
-<link rel="canonical" href={canonical} />
+    {/*  The one "official" URL of this page, so duplicates don't compete in search  */}
+    <link rel="canonical" href={canonical} />
 
-<!-- Language versions of the same page. Every page lists all of them, itself included;
-     x-default is the fallback for visitors whose language is neither EN nor SR -->
-<link rel="alternate" hreflang="en" href={new URL(getPath(pageId, "en"), Astro.site)} />
-<link rel="alternate" hreflang="sr-RS" href={new URL(getPath(pageId, "sr"), Astro.site)} />
-<link rel="alternate" hreflang="x-default" href={new URL(getPath(pageId, "en"), Astro.site)} />
+    {/*  Language versions of the same page. Every page lists all of them, itself included;
+          x-default is the fallback for visitors whose language is neither EN nor SR */}
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={new URL(getPath(pageId, "en"), Astro.site)}
+    />
+    <link
+      rel="alternate"
+      hreflang="sr-RS"
+      href={new URL(getPath(pageId, "sr"), Astro.site)}
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(getPath(pageId, "en"), Astro.site)}
+    />
 
-<!-- Open Graph: link preview on Facebook, LinkedIn, Viber, WhatsApp (uses property=, not name=).
-     TODO: og:image + twitter:image once the 1200×630 OG image exists -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Web Hub Studio" />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
-<meta property="og:locale" content={lang === "sr" ? "sr_RS" : "en_US"} />
+    {/* Open Graph: link preview on Facebook, LinkedIn, Viber, WhatsApp (uses property=, not name=).
+          TODO: og:image + twitter:image once the 1200×630 OG image exists */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Web Hub Studio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "sr" ? "sr_RS" : "en_US"} />
 
-<!-- Twitter / X: large image card; falls back to the og:* tags for title and description -->
-<meta name="twitter:card" content="summary_large_image" />
+    {/* Twitter / X: large image card; falls back to the og:* tags for title and description */}
+    <meta name="twitter:card" content="summary_large_image" />
+  </Fragment>
+) : (
+    <meta name="robots" content="noindex, nofollow" />
+)}

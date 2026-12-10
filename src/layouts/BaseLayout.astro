@@ -26,8 +26,12 @@ const { pageId } = Astro.props;
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <Font cssVariable="--font-inter" preload />
-    <Font cssVariable="--font-space-grotesk" />
+    <!-- Preload only the latin files: they cover the text above the fold.
+         Space Grotesk is preloaded too because the h1 uses it; without it the
+         title is first drawn in a fallback font and jumps when the font
+         arrives (layout shift). latin-ext (č ć š ž đ) loads when needed. -->
+    <Font cssVariable="--font-inter" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-space-grotesk" preload={[{ subset: "latin" }]} />
   </head>
   <body>
     <Nav pageId={pageId} />

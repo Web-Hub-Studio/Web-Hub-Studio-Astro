@@ -1,0 +1,24 @@
+---
+// AI website coaching service page, shared by /en/services/ai-website-coaching and /sr/usluge/ai-obuka-za-izradu-sajta.
+// The sections are listed only here; the locale files in src/pages just render <AiWebsiteCoaching />.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
+import { getTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang).aiWebsiteCoaching;
+---
+
+<BaseLayout pageId="aiWebsiteCoaching">
+  <PageHeader
+    badge={t.header.badge}
+    title={t.header.title}
+    titleHighlight={t.header.titleHighlight}
+    slogan={t.header.slogan}
+  />
+</BaseLayout>

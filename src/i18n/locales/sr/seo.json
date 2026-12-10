@@ -7,6 +7,34 @@
     "title": "Usluge Web Dizajna, Izrade Sajtova, Hostinga i SEO optimizacija | Web Hub Studio Čačak, Srbija",
     "description": "Web Hub Studio nudi web dizajn, izradu sajtova, SEO optimizaciju i web hosting. Pružamo usluge koje pomažu vašem biznisu da raste online."
   },
+  "webDesign": {
+    "title": "Web Dizajn Čačak | Moderni i Responzivni Sajtovi | Web Hub Studio",
+    "description": "Profesionalni web dizajn za firme u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. Prilagođeni, responzivni sajtovi koji privlače posetioce i pretvaraju ih u klijente. Besplatne konsultacije."
+  },
+  "webDevelopment": {
+    "title": "Izrada Sajtova Čačak | WordPress i React | Web Hub Studio",
+    "description": "Profesionalna izrada sajtova za firme u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. WordPress, React i eCommerce rešenja. Brzi, SEO optimizovani sajtovi. Besplatne konsultacije."
+  },
+  "seoOptimization": {
+    "title": "SEO Optimizacija Čačak | Bolje Rangiranje na Google | Web Hub Studio",
+    "description": "Stručne SEO usluge za firme u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. On-page, tehnički i lokalni SEO koji donosi organski saobraćaj i realne poslovne rezultate."
+  },
+  "webHosting": {
+    "title": "Web Hosting Čačak | Brz, Siguran i Pouzdan | Web Hub Studio",
+    "description": "Profesionalni web hosting za firme u Čačku, Kraljevu, Gornjem Milanovcu i Srbiji. Brzi serveri, besplatni SSL, cPanel i 99.9% uptime garancija. Lokalna podrška i upravljani hosting."
+  },
+  "aiAutomation": {
+    "title": "AI Automatizacija Čačak | Automatizacija Poslovanja | Web Hub Studio",
+    "description": "AI automatizacija za male firme u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. Automatizujemo mejlove, unos podataka, zakazivanja i podsetnike uz n8n. Besplatne konsultacije."
+  },
+  "aiWebsiteCoaching": {
+    "title": "Izrada Sajta Pomoću AI | Obuka Jedan na Jedan | Web Hub Studio",
+    "description": "AI obuka za izradu sajta za vlasnike firmi u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. Naučite osnove koje AI preskače: čist kod, manje pluginova, brzina i sigurnost."
+  },
+  "products": {
+    "title": "Proizvodi | Planora Hub, WHS Frame i WHS Posts Grid | Web Hub Studio",
+    "description": "Softver koji pravi Web Hub Studio: Planora Hub za podsetnike i PDF ponude, WHS Frame WordPress tema i WHS Posts Grid plugin."
+  },
   "projects": {
     "title": "Naši Projekti | Portfolio i Reference | Web Hub Studio Čačak, Srbija",
     "description": "Pogledajte naš portfolio uspešnih projekata u Web Hub Studio. Nudimo prilagođeni web dizajn i razvoj koristeći HTML, CSS, JavaScript, TypeScript, React, Angular, Node.js i WordPress, sa fokusom na funkcionalnost i estetiku."

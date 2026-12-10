@@ -7,6 +7,34 @@
     "title": "Web Design, Development & SEO Services Burlington | Web Hub Studio",
     "description": "Web Hub Studio provides web design, website development, SEO optimization, and web hosting services. We deliver solutions that help your business grow online."
   },
+  "webDesign": {
+    "title": "Web Design Burlington ON | Custom & Responsive Websites | Web Hub Studio",
+    "description": "Professional web design for Burlington, Oakville, Mississauga & Hamilton businesses. Custom, responsive websites that attract visitors and convert them into customers. Free consultation."
+  },
+  "webDevelopment": {
+    "title": "Web Development Burlington ON | Custom Websites | Web Hub Studio",
+    "description": "Custom website development for Burlington, Oakville, Mississauga & Hamilton businesses. React, WordPress & eCommerce solutions. Fast, SEO-ready & built to convert. Free consultation."
+  },
+  "seoOptimization": {
+    "title": "SEO Optimization Burlington ON | Rank Higher on Google | Web Hub Studio",
+    "description": "Expert SEO services for Burlington, Oakville, Mississauga & Hamilton businesses. On-page, technical & local SEO strategies that drive organic traffic and real business growth."
+  },
+  "webHosting": {
+    "title": "Web Hosting Burlington ON | Fast, Secure & Reliable | Web Hub Studio",
+    "description": "Professional web hosting for Burlington, Oakville, Mississauga & Hamilton businesses. Fast servers, free SSL, cPanel & 99.9% uptime guarantee. Managed hosting with local support."
+  },
+  "aiAutomation": {
+    "title": "AI Automation Burlington ON | Automate Repetitive Tasks | Web Hub Studio",
+    "description": "AI automation for small businesses in Burlington, Oakville, Mississauga & Hamilton. We automate emails, data entry, bookings and follow-ups with n8n. Free consultation."
+  },
+  "aiWebsiteCoaching": {
+    "title": "AI Website Coaching Burlington ON | Build Your Own Site with AI | Web Hub Studio",
+    "description": "AI website coaching for business owners in Burlington, Oakville, Mississauga & Hamilton. Learn the basics AI skips: clean code, fewer plugins, speed and security."
+  },
+  "products": {
+    "title": "Products | Planora Hub, WHS Frame & WHS Posts Grid | Web Hub Studio",
+    "description": "Software built by Web Hub Studio: Planora Hub deadline reminders and PDF quotes, the WHS Frame WordPress theme and the WHS Posts Grid plugin."
+  },
   "projects": {
     "title": "Our Projects | Portfolio & References | Web Hub Studio Burlington, Canada",
     "description": "Explore our portfolio of successful projects at Web Hub Studio. We deliver custom web design and development using HTML, CSS, JavaScript, TypeScript, React, Angular, Node.js, and WordPress, focusing on both functionality and aesthetics."

@@ -4,6 +4,13 @@ import type { Lang } from "./ui";
 export const slugs = {
   home: { en: "", sr: "" },
   services: { en: "services", sr: "usluge" },
+  webDesign: { en: "services/web-design", sr: "usluge/web-dizajn" },
+  webDevelopment: { en: "services/web-development", sr: "usluge/izrada-web-sajtova" },
+  seoOptimization: { en: "services/seo-optimization", sr: "usluge/seo-optimizacija" },
+  webHosting: { en: "services/web-hosting", sr: "usluge/web-hosting" },
+  aiAutomation: { en: "services/ai-automation", sr: "usluge/ai-automatizacija" },
+  aiWebsiteCoaching: { en: "services/ai-website-coaching", sr: "usluge/ai-obuka-za-izradu-sajta" },
+  products: { en: "products", sr: "proizvodi" },
   projects: { en: "projects", sr: "projekti" },
   blog: { en: "blog", sr: "blog" },
   contact: { en: "contact", sr: "kontakt" },

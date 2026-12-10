@@ -3,6 +3,7 @@
 // so Astro.currentLocale falls back to the default (en).
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeaderBackground from "@/components/shared/HeaderBackground/HeaderBackground.astro";
+import LinkBtn from "@/components/shared/LinkBtn/LinkBtn.astro";
 import { getLang, getTranslations } from "@/i18n/utils";
 import { getPath } from "@/i18n/slugs";
 import "./_404.css";
@@ -19,6 +20,6 @@ const t = getTranslations(lang).notFound;
     <h1>404</h1>
     <p class="message-primary" lang="sr-RS">{sr.message}</p>
     <p class="message-secondary">{en.message}</p>
-    <a class="link-btn" href={getPath("home", lang)}>{t.homeBtn}</a>
+    <LinkBtn href={getPath("home", lang)}>{t.homeBtn}</LinkBtn>
   </section>
 </BaseLayout>

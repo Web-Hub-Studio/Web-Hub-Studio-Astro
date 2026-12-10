@@ -11,20 +11,26 @@
   --color-primary: #00aee6; /* old brandColor */
   --color-surface-dark: #0f172a;
   --color-text-light: #f1f5f9;
+  --color-surface-darkest: #020617f2; /* old slate-950/95 */
+  --color-accent: #99f6e4; /* old teal-200 */
 
   /* Components: what each part uses */
   --color-nav-bg: transparent;
   --color-nav-bg-scrolled: var(--color-surface-dark);
   --color-nav-text: var(--color-text-light);
-  --color-nav-link-hover: #99f6e4; /* old teal-200 */
+  --color-nav-link-hover: var(--color-accent);
   --color-nav-link-active: var(--color-primary);
   --color-nav-divider: #94a3b826;
   --color-footer-bg: var(--color-surface-dark);
   --color-footer-text: var(--color-text-light);
-  --color-not-found-bg: #020617f2; /* old slate-950/95 */
   --color-link-btn: #06b6d4; /* old cyan-500 */
   --color-link-btn-focus: #0e7490; /* old cyan-700 */
   --color-link-btn-text-hover: #e5e7eb; /* old gray-200 */
+  --color-not-found-bg: var(--color-surface-darkest);
+  --color-page-header-bg: var(--color-surface-darkest);
+  --color-page-header-accent: var(--color-accent); /* badge, title highlight */
+  --color-page-header-glow: #2dd4bf; /* old teal-400, glow behind the title highlight */
+  --color-link-btn-filled-text: var(--color-surface-dark); /* old slate-900 */
 
   /* * Header background (mesh) — old .mesh-bg, 40% alpha */
   --color-mesh-base: #0a192f66;
@@ -54,6 +60,7 @@
   --fs-4xl: 2.25rem;
   --fs-5xl: 3rem;
   --fs-6xl: 3.75rem;
+  --fs-7xl: 4.5rem;
 
   /* Typography: weights */
   --fw-semibold: 600;

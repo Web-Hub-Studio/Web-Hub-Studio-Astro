@@ -1,0 +1,30 @@
+---
+// Home page, shared by /en and /sr: the sections are listed only here.
+// src/pages/en/index.astro and src/pages/sr/index.astro just render <Home />.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
+import LinkBtn from "@/components/shared/LinkBtn/LinkBtn.astro";
+import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang).home;
+---
+
+<BaseLayout pageId="home">
+  <PageHeader
+    badge={t.header.badge}
+    title={t.header.title}
+    titleHighlight={t.header.titleHighlight}
+    slogan={t.header.slogan}
+    size="full"
+  >
+    <LinkBtn href={getPath("services", lang)}>{t.header.servicesBtn}</LinkBtn>
+    <LinkBtn href={getPath("contact", lang)} variant="filled">{t.header.contactBtn}</LinkBtn>
+  </PageHeader>
+</BaseLayout>

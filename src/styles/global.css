@@ -2,11 +2,18 @@
 
 @import "./reset.css";
 @import "./variables.css" layer(base);
+@import "./utilities.css" layer(utilities);
 
 @layer base {
+  /* Every element computes its own line-height from its own font size.
+     Set on body only, calc(1em + 0.5rem) is computed once (24px) and inherited
+     as a fixed length, so a 72px heading got 24px lines and its lines overlapped. */
+  * {
+    line-height: calc(1em + 0.5rem);
+  }
+
   body {
     font-family: var(--font-body);
-    line-height: calc(1em + 0.5rem);
     display: flex;
     flex-direction: column;
   }
@@ -30,16 +37,8 @@
   }
 }
 
+/* Temporary: remove when the placeholder pages are gone */
 @layer utilities {
-  .container {
-    inline-size: min(100% - 1rem, 1500px);
-    margin-inline: auto;
-
-    @media (min-width: 1024px) {
-      /* lg */
-      inline-size: min(80%, 1500px);
-    }
-  }
   .main-content {
     color: var(--color-nav-text);
   }

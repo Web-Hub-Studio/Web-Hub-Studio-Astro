@@ -1,0 +1,17 @@
+---
+// Pill-shaped link that looks like a button (old LinkBtn). It is a real <a>,
+// because it navigates. The text goes in through the slot, like React children.
+import "./LinkBtn.css";
+
+interface Props {
+  href: string;
+  // "outline" = transparent with a colored border; "filled" = solid background
+  variant?: "outline" | "filled";
+}
+
+const { href, variant = "outline" } = Astro.props;
+---
+
+<a class="link-btn" href={href} data-variant={variant}>
+  <slot />
+</a>

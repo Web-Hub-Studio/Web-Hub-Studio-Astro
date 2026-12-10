@@ -1,0 +1,48 @@
+---
+// Page header with the animated background, used on Home and on the inner pages
+// (replaces the old Header + SecondaryHeader). Text comes in through props;
+// extra content (Home's two buttons) through the default slot.
+import HeaderBackground from "@/components/shared/HeaderBackground/HeaderBackground.astro";
+import "./PageHeader.css";
+
+interface Props {
+  badge: string;
+  title: string;
+  // Optional second part of the title, shown in the accent color
+  titleHighlight?: string;
+  slogan: string;
+  // "full" = full screen height (Home); "default" = shorter header (inner pages)
+  size?: "full" | "default";
+}
+
+const { badge, title, titleHighlight, slogan, size = "default" } = Astro.props;
+---
+
+<header class="page-header" data-size={size}>
+  <HeaderBackground />
+
+  <div class="container flex-col-center nav-offset">
+    <p class="badge flex-row-center">
+      <span class="badge-dot" aria-hidden="true"></span>
+      {badge}
+    </p>
+
+    <h1 class="title">
+      {title}
+      {titleHighlight && (
+        <>
+          {" "}
+          <span class="title-highlight">{titleHighlight}</span>
+        </>
+      )}
+    </h1>
+
+    <p class="slogan">{slogan}</p>
+
+    {Astro.slots.has("default") && (
+      <div class="actions flex-row-center">
+        <slot />
+      </div>
+    )}
+  </div>
+</header>

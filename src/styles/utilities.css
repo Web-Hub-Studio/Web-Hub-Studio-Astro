@@ -1,0 +1,41 @@
+/*  ====================================
+    Utilities — small single-purpose layout classes used in the markup,
+    named by what they do (Tailwind-like). Loaded into @layer utilities
+    by global.css, so they win over component styles.
+    Add a class here only when a component actually uses it.
+*/
+
+/* Centered page width */
+.container {
+  inline-size: min(100% - 1rem, 1500px);
+  margin-inline: auto;
+
+  @media (min-width: 1024px) {
+    /* lg */
+    inline-size: min(80%, 1500px);
+  }
+}
+
+/* Vertical stack, children centered horizontally (Tailwind: flex flex-col items-center) */
+.flex-col-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Items in a row, centered on the vertical axis (Tailwind: flex items-center) */
+.flex-row-center {
+  display: flex;
+  align-items: center;
+}
+
+/* Keeps content out from under the fixed Nav: top padding = Nav height.
+   Use on the first block of a page or header that starts at the very top */
+.nav-offset {
+  padding-block-start: var(--nav-height);
+}
+
+/* Ready when first needed:
+   .flex-center → display: flex; align-items: center; justify-content: center;
+                  (one item dead center in its box)
+*/

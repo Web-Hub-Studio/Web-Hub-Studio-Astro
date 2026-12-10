@@ -2,7 +2,8 @@
   .main-nav {
     transition:
       background-color var(--duration-base) ease-in-out,
-      block-size var(--duration-base) ease-in-out;
+      block-size var(--duration-base) ease-in-out,
+      font-size var(--duration-base) ease-in-out; /* links shrink together with the nav */
     background-color: var(--color-nav-bg);
     position: fixed;
     inset-inline: 0;

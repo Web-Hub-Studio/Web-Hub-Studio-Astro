@@ -32,6 +32,17 @@
   --color-page-header-glow: #2dd4bf; /* old teal-400, glow behind the title highlight */
   --color-link-btn-filled-text: var(--color-surface-dark); /* old slate-900 */
 
+  /* Planora Hub card (Home) — old PlanoraCta colors */
+  --color-planora-section-bg: var(--color-surface-dark); /* old slate-900 */
+  --color-planora-card-from: #1a3560; /* gradient start */
+  --color-planora-card-to: #0f2447; /* gradient end */
+  /* see-through versions of the brand color, mixed from --color-primary */
+  --color-planora-card-border: color-mix(in srgb, var(--color-primary) 40%, transparent);
+  --color-planora-glow: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  --color-planora-badge-bg: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  --color-planora-link: #7dd3fc; /* old sky-300: badge text, "Learn more" */
+  --color-planora-muted: #bfdbfe; /* old blue-200: description, small print */
+
   /* CTA accent (decided 2026-12-10): only for the main call to action
      (filled LinkBtn). Use sparingly: 1–2 elements per screen. */
   --color-cta: #a3e635; /* lime-400, 11.8:1 with the dark text on it */
@@ -53,8 +64,8 @@
   --color-mega-menu-service-icon-bg: #06b6d41a; /* old cyan-500/10 */
   --color-mega-menu-service-icon-border: #06b6d44d; /* old cyan-500/30 */
   --color-mega-menu-product-icon: #38bdf8; /* old sky-400 */
-  --color-mega-menu-product-icon-bg: #00aee61a; /* primary at 10% */
-  --color-mega-menu-product-icon-border: #00aee666; /* primary at 40% */
+  --color-mega-menu-product-icon-bg: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  --color-mega-menu-product-icon-border: color-mix(in srgb, var(--color-primary) 40%, transparent);
 
   /* * Header background (mesh) — old .mesh-bg, 40% alpha */
   --color-mesh-base: #0a192f66;
@@ -112,6 +123,7 @@
   /* Radii */
   --radius-md: 0.5rem; /* old rounded-lg */
   --radius-lg: 0.75rem; /* old rounded-xl */
+  --radius-card: 1rem; /* old rounded-2xl */
   --radius-xl: 1.5rem; /* old rounded-3xl */
   --radius-full: 9999px; /* pill shape, old rounded-full */
 

@@ -6,5 +6,13 @@
     "slogan": "Dizajniramo i izrađujemo brze, moderne sajtove za male firme. Sajtove koji ne samo da lepo izgledaju, nego dovode klijente.",
     "servicesBtn": "Usluge",
     "contactBtn": "Javite se"
+  },
+  "planoraCard": {
+    "badge": "NAŠ PROIZVOD",
+    "title": "Ne propustite rok, ponuda za minut.",
+    "desc": "Registracije, osiguranja, licence: podsetnik na mejl pre nego što nešto istekne.",
+    "cta": "Počnite besplatno",
+    "learnMore": "Saznajte više",
+    "small": "Besplatno do 5 stavki · bez kartice"
   }
 }

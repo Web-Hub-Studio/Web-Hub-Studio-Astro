@@ -20,6 +20,8 @@ export const site = {
       mapUrl: "https://maps.app.goo.gl/M9WmJpT8V7mfhPc18",
     },
   } satisfies Record<Lang, { label: string; mapUrl: string }>,
+  // Our own SaaS product (old productsData.ts)
+  planoraHubUrl: "https://planorahub.com",
   social: {
     facebook: "https://www.facebook.com/webhubstudio",
     instagram: "https://www.instagram.com/web_hub_studio",

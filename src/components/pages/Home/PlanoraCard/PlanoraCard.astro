@@ -1,0 +1,54 @@
+---
+// Home: card for our own product Planora Hub, right under the header.
+// Its main link is secondary (brand cyan, not the lime CTA color), so the
+// header's "Contact Us" stays the one main call to action on the screen.
+import "./PlanoraCard.css";
+import { Image } from "astro:assets";
+import PlanoraLogo from "@/assets/images/logos/planora-hub-logo-white.webp";
+import ArrowRightIcon from "@/assets/icons/arrow-right.svg";
+import { site } from "@/data/site";
+import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang).home.planoraCard;
+
+// UTM tags so Planora's analytics shows visits that came from this card
+const planoraHref = `${site.planoraHubUrl}?utm_source=webhubstudio&utm_medium=home_cta&utm_campaign=planora_launch`;
+---
+
+<section class="planora-card-section" aria-labelledby="planoraCardTitle">
+  <div class="container">
+    <article class="planora-card">
+      <div class="planora-card-glow" aria-hidden="true"></div>
+
+      <div class="planora-card-content">
+        <div class="planora-card-brand">
+          <Image src={PlanoraLogo} alt="Planora Hub" width={140} densities={[2]} />
+          <span class="planora-card-badge">{t.badge}</span>
+        </div>
+        <h2 id="planoraCardTitle" class="planora-card-title">{t.title}</h2>
+        <p class="planora-card-desc">{t.desc}</p>
+      </div>
+
+      <div class="planora-card-actions">
+        <div class="planora-card-links">
+          <a class="planora-card-cta" href={planoraHref}>
+            {t.cta}
+            <ArrowRightIcon aria-hidden="true" />
+          </a>
+          <a class="planora-card-more" href={`${getPath("products", lang)}#planora-hub`}>
+            {t.learnMore}
+            <ArrowRightIcon aria-hidden="true" />
+          </a>
+        </div>
+        <p class="planora-card-small">{t.small}</p>
+      </div>
+    </article>
+  </div>
+</section>

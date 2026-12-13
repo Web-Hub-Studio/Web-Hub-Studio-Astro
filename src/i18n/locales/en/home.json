@@ -26,5 +26,11 @@
       "aiAutomation": "We connect email, bookings and spreadsheets so repetitive tasks run on their own.",
       "aiWebsiteCoaching": "Build your own website with AI, one-on-one, with a pro checking speed and SEO."
     }
+  },
+  "projects": {
+    "title": "Our Projects",
+    "intro": "Explore our portfolio of successful projects.",
+    "viewProject": "View Project Details →",
+    "allProjects": "View All Projects"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "featured": 3,
+  "url": "https://izodecorglass.rs/",
+  "image": "../../assets/images/projects/izo-decor-glass.webp",
+  "title": { "en": "Izo Decor Glass", "sr": "Izo Decor Glass" },
+  "summary": {
+    "en": "A fully responsive website for a glass processing workshop based in Kraljevo, Serbia, specializing in custom-made decorative glass.",
+    "sr": "Responzivan web-sajt za staklorezačku radnju iz Kraljeva, specijalizovanu za izradu i ugradnju dekorativnog stakla po meri."
+  },
+  "alt": {
+    "en": "Izo Decor Glass website on a desktop screen and on a phone",
+    "sr": "Sajt Izo Decor Glass na ekranu računara i na telefonu"
+  },
+  "tags": { "en": ["Custom", "Kraljevo"], "sr": ["Po meri", "Kraljevo"] }
+}

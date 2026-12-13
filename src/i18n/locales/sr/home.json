@@ -26,5 +26,11 @@
       "aiAutomation": "Povezujemo mejl, zakazivanja i tabele, da se poslovi koji se ponavljaju obavljaju sami.",
       "aiWebsiteCoaching": "Napravite sajt sami uz AI, jedan na jedan, uz profesionalca koji proverava brzinu i SEO."
     }
+  },
+  "projects": {
+    "title": "Naši projekti",
+    "intro": "Istražite naš portfolio uspešnih projekata.",
+    "viewProject": "Saznaj više o projektu →",
+    "allProjects": "Pogledaj sve projekte"
   }
 }

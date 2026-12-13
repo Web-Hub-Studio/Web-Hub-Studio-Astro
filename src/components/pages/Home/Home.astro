@@ -6,6 +6,7 @@ import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
 import LinkBtn from "@/components/shared/LinkBtn/LinkBtn.astro";
 import PlanoraCard from "./PlanoraCard/PlanoraCard.astro";
 import ServicesSection from "./ServicesSection/ServicesSection.astro";
+import ProjectsSection from "./ProjectsSection/ProjectsSection.astro";
 import { getTranslations } from "@/i18n/utils";
 import { getPath } from "@/i18n/slugs";
 import type { Lang } from "@/i18n/ui";
@@ -38,4 +39,5 @@ const t = getTranslations(lang).home;
   </section>
 
   <ServicesSection lang={lang} />
+  <ProjectsSection lang={lang} />
 </BaseLayout>

@@ -1,0 +1,80 @@
+---
+// Home: the featured projects (FAN design, decided 2026-12-13). On large screens
+// with scroll-driven animation support, the cards start as a tilted pile and
+// spread into a row while the section is pinned; everywhere else they are a
+// plain grid. Data comes from the `projects` content collection.
+import "./ProjectsSection.css";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import LinkBtn from "@/components/shared/LinkBtn/LinkBtn.astro";
+import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang).home.projects;
+
+// Only projects with a `featured` number, in that order.
+const projects = (await getCollection("projects", ({ data }) => data.featured !== undefined)).sort(
+  (a, b) => (a.data.featured ?? 0) - (b.data.featured ?? 0),
+);
+
+// TODO: link each card to its own page once the project pages exist.
+const projectsPath = getPath("projects", lang);
+---
+
+<section class="projects-section" aria-labelledby="projectsSectionTitle">
+  <div class="projects-section-track">
+    <div class="projects-section-pin">
+      <div class="container">
+        <header class="projects-section-header">
+          <h2 id="projectsSectionTitle" class="projects-section-title">{t.title}</h2>
+          <p class="projects-section-intro">{t.intro}</p>
+        </header>
+
+        <ul class="projects-section-list" role="list">
+          {projects.map(({ data }, index) => (
+            <li>
+              <a class="project-card" href={projectsPath}>
+                <div class="project-card-window">
+                  <span class="project-card-bar" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </span>
+                  <Image
+                    class="project-card-img"
+                    src={data.image}
+                    alt={data.alt[lang]}
+                    widths={[480, 800, 1200]}
+                    sizes="(min-width: 1024px) 27vw, 92vw"
+                  />
+                  <span class="project-card-badge" aria-hidden="true">{t.viewProject}</span>
+                </div>
+
+                <div class="project-card-body">
+                  <span class="project-card-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <ul class="project-card-tags" role="list">
+                    {data.tags[lang].map((tag) => <li>{tag}</li>)}
+                  </ul>
+                  <h3 class="project-card-title">{data.title[lang]}</h3>
+                  <p class="project-card-summary">{data.summary[lang]}</p>
+                </div>
+
+                <span class="project-card-line" aria-hidden="true"></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container projects-section-footer">
+    <LinkBtn href={projectsPath}>{t.allProjects}</LinkBtn>
+  </div>
+</section>

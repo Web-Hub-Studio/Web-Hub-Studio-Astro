@@ -11,6 +11,7 @@
   --color-primary: #00aee6; /* old brandColor */
   --color-surface-dark: #0f172a;
   --color-text-light: #f1f5f9;
+  --color-text-muted: #94a3b8; /* old slate-400: intros, descriptions on dark */
   --color-surface-darkest: #020617f2; /* old slate-950/95 */
   --color-accent: #99f6e4; /* old teal-200 */
 
@@ -45,12 +46,25 @@
 
   /* Services list (Home): numbered rows divided by lines */
   --color-services-divider: #94a3b833; /* old slate-400/20 */
-  --color-services-muted: #94a3b8; /* old slate-400: intro, descriptions */
+  --color-services-muted: var(--color-text-muted);
   --color-services-number: #334155; /* old slate-700: quiet until hover */
   --color-services-arrow: #475569; /* old slate-600 */
   --color-services-hover: #22d3ee; /* old cyan-400: title + arrow on hover */
   --color-services-hover-bg: color-mix(in srgb, var(--color-primary) 8%, transparent);
   --color-services-tag-border: #99f6e473; /* accent at 45%, "AI" tag */
+
+  /* Projects (Home): cards like the old ProjectCard */
+  --color-project-card-bg: #0000004d; /* old black/30 */
+  --color-project-card-border: #06b6d433; /* old cyan-500/20 */
+  --color-project-card-border-hover: #06b6d480; /* old cyan-500/50 */
+  --color-project-card-glow: #06b6d44d; /* old shadow-cyan-500/30 */
+  --color-project-window-bar: #1e293b; /* old slate-800: browser bar on the screenshot */
+  --color-project-window-dot: #475569; /* old slate-600 */
+  --color-project-img-shade: var(--color-surface-dark); /* gradient over the screenshot */
+  --color-project-badge-bg: #06b6d4e6; /* old cyan-500/90 */
+  --color-project-tag-border: var(--color-services-divider);
+  --color-project-title-hover: var(--color-services-hover);
+  --color-projects-glow: color-mix(in srgb, var(--color-primary) 15%, transparent);
 
   /* CTA accent (decided 2026-12-10): only for the main call to action
      (filled LinkBtn). Use sparingly: 1–2 elements per screen. */

@@ -1,0 +1,15 @@
+{
+  "featured": 1,
+  "url": "https://planorahub.com",
+  "image": "../../assets/images/projects/planora-hub.webp",
+  "title": { "en": "Planora Hub", "sr": "Planora Hub" },
+  "summary": {
+    "en": "Our own SaaS product, built from scratch for small businesses that need to keep track of important deadlines.",
+    "sr": "Naš sopstveni SaaS proizvod, napravljen od nule za male firme kojima je važno da ne propuste rokove."
+  },
+  "alt": {
+    "en": "Planora Hub website on a desktop screen and on a phone",
+    "sr": "Sajt Planora Hub na ekranu računara i na telefonu"
+  },
+  "tags": { "en": ["SaaS", "Next.js"], "sr": ["SaaS", "Next.js"] }
+}

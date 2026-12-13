@@ -1,0 +1,57 @@
+---
+// Home: the six services as numbered rows. Every row links to its service page
+// (internal links from the strongest page help the service pages rank).
+// Layout (decided 2026-12-13, mockup variant E): heading sticks on the left
+// on desktop, rows with divider lines on the right.
+import "./ServicesSection.css";
+import ArrowRightIcon from "@/assets/icons/arrow-right.svg";
+import { webServices, aiServices } from "@/data/services";
+import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { home, common } = getTranslations(lang);
+const t = home.services;
+const allServices = [
+  ...webServices.map((service) => ({ ...service, isAi: false })),
+  ...aiServices.map((service) => ({ ...service, isAi: true })),
+];
+---
+
+<section class="services-section" aria-labelledby="servicesSectionTitle">
+  <div class="container services-section-layout">
+    <header class="services-section-header">
+      <h2 id="servicesSectionTitle" class="services-section-title">{t.title}</h2>
+      <p class="services-section-intro">{t.intro}</p>
+      <a class="services-section-all" href={getPath("services", lang)}>
+        {common.nav.allServices}
+        <ArrowRightIcon aria-hidden="true" />
+      </a>
+    </header>
+
+    <ul class="services-section-list" role="list">
+      {allServices.map(({ pageId, isAi }, index) => (
+        <li>
+          <a class="service-row" href={getPath(pageId, lang)}>
+            <span class="service-row-number" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div class="service-row-text">
+              <h3 class="service-row-title">
+                {common.nav[pageId]}
+                {isAi && <span class="service-row-tag">{common.nav.aiGroup}</span>}
+              </h3>
+              <p class="service-row-desc">{t.cards[pageId]}</p>
+            </div>
+            <ArrowRightIcon class="service-row-arrow" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

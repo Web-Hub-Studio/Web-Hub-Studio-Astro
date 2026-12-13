@@ -14,5 +14,17 @@
     "cta": "Počnite besplatno",
     "learnMore": "Saznajte više",
     "small": "Besplatno do 5 stavki · bez kartice"
+  },
+  "services": {
+    "title": "Naše usluge",
+    "intro": "Od dizajna sajta po meri do SEO optimizacije i hostinga, sve što vašem biznisu treba da ga pronađu na internetu i da dobije nove klijente.",
+    "cards": {
+      "webDesign": "Moderan web dizajn prilagođen telefonu, koji gradi poverenje i pretvara posetioce u kupce.",
+      "webDevelopment": "Brzi i sigurni sajtovi u WordPress-u ili React-u, jednostavni za održavanje i spremni za rast.",
+      "seoOptimization": "Tehnički i lokalni SEO, da vas Google pronađe kada ljudi u vašem gradu traže ono što nudite.",
+      "webHosting": "Brz i siguran hosting koji postavljamo i održavamo mi, da vaš sajt uvek radi.",
+      "aiAutomation": "Povezujemo mejl, zakazivanja i tabele, da se poslovi koji se ponavljaju obavljaju sami.",
+      "aiWebsiteCoaching": "Napravite sajt sami uz AI, jedan na jedan, uz profesionalca koji proverava brzinu i SEO."
+    }
   }
 }

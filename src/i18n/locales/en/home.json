@@ -14,5 +14,17 @@
     "cta": "Start for free",
     "learnMore": "Learn more",
     "small": "Free plan · up to 5 items · no card"
+  },
+  "services": {
+    "title": "Our Services",
+    "intro": "From custom website design to SEO and hosting, everything your small business needs to get found online and win new customers.",
+    "cards": {
+      "webDesign": "Custom, mobile-first website design that builds trust and turns visitors into customers.",
+      "webDevelopment": "Fast, secure websites built in WordPress or React, easy to manage and ready to grow.",
+      "seoOptimization": "Technical and local SEO that gets your business found on Google in your area.",
+      "webHosting": "Fast, secure hosting we set up and look after, so your site always stays online.",
+      "aiAutomation": "We connect email, bookings and spreadsheets so repetitive tasks run on their own.",
+      "aiWebsiteCoaching": "Build your own website with AI, one-on-one, with a pro checking speed and SEO."
+    }
   }
 }

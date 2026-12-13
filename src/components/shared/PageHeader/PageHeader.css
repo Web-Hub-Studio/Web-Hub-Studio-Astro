@@ -12,6 +12,7 @@
     text-align: center;
     background-color: var(--color-page-header-bg);
     color: var(--color-text-light);
+    clip-path: inset(0); /* cuts the fixed background to the header's box */
 
     /* Pill above the title; flex row comes from the .flex-row-center utility */
     .badge {

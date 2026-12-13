@@ -1,0 +1,189 @@
+@layer components {
+  .services-section {
+    padding-block: var(--space-16);
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-light);
+
+    .services-section-layout {
+      display: grid;
+      gap: var(--space-10) var(--space-12);
+
+      @media (min-width: 1024px) {
+        /* lg: heading left (5 parts), list right (7 parts) */
+        grid-template-columns: 5fr 7fr;
+        align-items: start; /* needed for sticky: the header keeps its own height */
+      }
+    }
+
+    .services-section-header {
+      display: grid;
+      justify-items: start;
+      gap: var(--space-4);
+
+      @media (min-width: 1024px) {
+        /* stays in view while the rows scroll past */
+        position: sticky;
+        inset-block-start: calc(var(--nav-height) + var(--space-8));
+      }
+    }
+
+    .services-section-title {
+      font-size: clamp(var(--fs-3xl), 1.5rem + 2vw, var(--fs-5xl));
+      font-weight: var(--fw-bold);
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .services-section-intro {
+      max-inline-size: 40ch;
+      font-size: clamp(var(--fs-base), 0.9rem + 0.4vw, var(--fs-lg));
+    }
+
+    .services-section-intro,
+    .service-row-desc {
+      color: var(--color-services-muted);
+    }
+
+    .services-section-all {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-block-start: var(--space-2);
+      padding: var(--space-3) var(--space-6);
+      border: 1px solid var(--color-primary);
+      border-radius: var(--radius-full);
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-bold);
+      color: var(--color-primary);
+      text-decoration: none;
+      transition:
+        background-color var(--duration-base) ease,
+        color var(--duration-base) ease;
+
+      &:hover {
+        background-color: var(--color-primary);
+        color: var(--color-surface-dark);
+      }
+    }
+
+    .services-section-list {
+      border-block-start: 1px solid var(--color-services-divider);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto; /* number · text · arrow */
+      align-items: center;
+      gap: clamp(var(--space-4), 3vw, var(--space-6));
+      padding: var(--space-6) var(--space-2);
+      border-block-end: 1px solid var(--color-services-divider);
+      /* the hover tint is a gradient that grows from the left (size 0 → 100%) */
+      background: linear-gradient(to right, var(--color-services-hover-bg), transparent) no-repeat;
+      background-size: 0 100%;
+      color: inherit;
+      text-decoration: none;
+      transition:
+        padding var(--duration-base) ease,
+        background-size var(--duration-base) ease;
+
+      &:is(:hover, :focus-visible) {
+        padding-inline: var(--space-5);
+        background-size: 100% 100%;
+
+        .service-row-number {
+          color: var(--color-cta);
+        }
+
+        .service-row-title,
+        .service-row-arrow {
+          color: var(--color-services-hover);
+        }
+      }
+    }
+
+    /* the parts that change color on hover; arrows also nudge right */
+    .service-row-number,
+    .service-row-title,
+    :is(.services-section-all, .service-row) svg {
+      transition:
+        color var(--duration-base) ease,
+        translate var(--duration-base) ease;
+    }
+
+    :is(.services-section-all, .service-row):is(:hover, :focus-visible) svg {
+      translate: 0.25rem 0;
+    }
+
+    .service-row-number {
+      min-inline-size: 2ch;
+      font-family: var(--font-heading);
+      font-size: clamp(var(--fs-2xl), 1.2rem + 1vw, var(--fs-4xl));
+      font-weight: var(--fw-bold);
+      line-height: 1;
+      color: var(--color-services-number);
+    }
+
+    .service-row-text {
+      display: grid;
+      gap: var(--space-1);
+    }
+
+    .service-row-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: clamp(var(--fs-lg), 1rem + 0.6vw, var(--fs-2xl));
+      font-weight: var(--fw-bold);
+    }
+
+    .service-row-tag {
+      padding: 0.125rem var(--space-2);
+      border: 1px solid var(--color-services-tag-border);
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: var(--fs-xs);
+      color: var(--color-accent);
+    }
+
+    .service-row-desc {
+      font-size: clamp(var(--fs-sm), 0.8rem + 0.3vw, var(--fs-base));
+    }
+
+    svg {
+      inline-size: 1em;
+      block-size: 1em;
+    }
+
+    .service-row-arrow {
+      font-size: 1.25rem; /* the svg is 1em, so this sets its size */
+      color: var(--color-services-arrow);
+    }
+  }
+
+  /* Scroll reveal: each row fades and slides up as it enters the screen.
+     Only where the browser supports scroll-driven animations and the user
+     has not asked for less motion; elsewhere the rows just show. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .services-section-list > li {
+        animation: services-row-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 80%;
+      }
+    }
+  }
+
+  @keyframes services-row-reveal {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .services-section * {
+      transition: none;
+    }
+  }
+}

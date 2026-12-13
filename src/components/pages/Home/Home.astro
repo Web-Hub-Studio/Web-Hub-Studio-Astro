@@ -5,6 +5,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
 import LinkBtn from "@/components/shared/LinkBtn/LinkBtn.astro";
 import PlanoraCard from "./PlanoraCard/PlanoraCard.astro";
+import ServicesSection from "./ServicesSection/ServicesSection.astro";
 import { getTranslations } from "@/i18n/utils";
 import { getPath } from "@/i18n/slugs";
 import type { Lang } from "@/i18n/ui";
@@ -25,8 +26,16 @@ const t = getTranslations(lang).home;
     slogan={t.header.slogan}
     headerHeight="full"
   >
-    <LinkBtn href={getPath("services", lang)} width="md">{t.header.servicesBtn}</LinkBtn>
-    <LinkBtn href={getPath("contact", lang)} variant="filled" width="md">{t.header.contactBtn}</LinkBtn>
+    <LinkBtn href={getPath("services", lang)} width="md">
+      {t.header.servicesBtn}
+    </LinkBtn>
+    <LinkBtn href={getPath("contact", lang)} variant="filled" width="md">
+      {t.header.contactBtn}
+    </LinkBtn>
   </PageHeader>
-  <PlanoraCard lang={lang} />
+  <section class="planora-card-container">
+    <PlanoraCard lang={lang} />
+  </section>
+
+  <ServicesSection lang={lang} />
 </BaseLayout>

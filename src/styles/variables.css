@@ -43,6 +43,15 @@
   --color-planora-link: #7dd3fc; /* old sky-300: badge text, "Learn more" */
   --color-planora-muted: #bfdbfe; /* old blue-200: description, small print */
 
+  /* Services list (Home): numbered rows divided by lines */
+  --color-services-divider: #94a3b833; /* old slate-400/20 */
+  --color-services-muted: #94a3b8; /* old slate-400: intro, descriptions */
+  --color-services-number: #334155; /* old slate-700: quiet until hover */
+  --color-services-arrow: #475569; /* old slate-600 */
+  --color-services-hover: #22d3ee; /* old cyan-400: title + arrow on hover */
+  --color-services-hover-bg: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  --color-services-tag-border: #99f6e473; /* accent at 45%, "AI" tag */
+
   /* CTA accent (decided 2026-12-10): only for the main call to action
      (filled LinkBtn). Use sparingly: 1–2 elements per screen. */
   --color-cta: #a3e635; /* lime-400, 11.8:1 with the dark text on it */

@@ -40,6 +40,18 @@
       }
     }
 
+    /* width="lg": long CTA texts (Home process "Start with a free call").
+       Sized to fit the longest one, SR "Zakažite besplatan razgovor"
+       (~14.8rem on phones, ~16.4rem from xxs) */
+    &[data-width="lg"] {
+      inline-size: 15rem;
+
+      @media (min-width: 380px) {
+        /* xxs */
+        inline-size: 17rem;
+      }
+    }
+
     /* Solid look = main call to action (Home "Contact Us"): CTA accent color,
        fills in, empties on hover */
     &[data-variant="filled"] {

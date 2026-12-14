@@ -9,7 +9,7 @@ interface Props {
   variant?: "outline" | "filled";
   // Fixed width, so buttons placed side by side match. Without it the button
   // is as wide as its text. Add more sizes to the union (and LinkBtn.css) when needed.
-  width?: "md";
+  width?: "md" | "lg";
 }
 
 const { href, variant = "outline", width } = Astro.props;

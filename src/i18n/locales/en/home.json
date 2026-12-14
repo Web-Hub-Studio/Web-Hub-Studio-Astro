@@ -32,5 +32,55 @@
     "intro": "Explore our portfolio of successful projects.",
     "viewProject": "View Project Details →",
     "allProjects": "View All Projects"
+  },
+  "process": {
+    "badge": "Our process",
+    "title": "How We Work",
+    "intro": "Five clear steps from the first call to a website that keeps working for you.",
+    "stepLabel": "Step",
+    "steps": [
+      {
+        "title": "Let's Talk",
+        "desc": "A free call to learn about your business, your customers and your goals."
+      },
+      {
+        "title": "Plan & Design",
+        "desc": "Page structure and a design you approve before a single line of code."
+      },
+      {
+        "title": "Build",
+        "desc": "A fast, responsive website, optimized for Google from day one."
+      },
+      {
+        "title": "Launch",
+        "desc": "Testing, going live, and connecting Google Search Console."
+      },
+      {
+        "title": "Support",
+        "desc": "Updates, hosting and help whenever you need it after launch."
+      }
+    ],
+    "cta": "Start with a free call",
+    "chat": {
+      "client1": "We need more customers from Google.",
+      "client2": "And a fast site that works on phones, so people can call or book in one tap.",
+      "reply": "Got it. Let's plan it on a free call."
+    },
+    "browser": {
+      "newProject": "new project…",
+      "live": "Live"
+    },
+    "chips": {
+      "designSystem": "Design system",
+      "pageSpeed": "PageSpeed",
+      "performance": "Performance",
+      "searchConsole": "Google Search Console",
+      "indexed": "Site indexed",
+      "uptime": "Uptime",
+      "backupTime": "Today, 03:00",
+      "backup": "Backup completed",
+      "updatesTime": "2 days ago",
+      "updates": "Updates installed"
+    }
   }
 }

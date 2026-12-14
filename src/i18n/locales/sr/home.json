@@ -32,5 +32,55 @@
     "intro": "Istražite naš portfolio uspešnih projekata.",
     "viewProject": "Saznaj više o projektu →",
     "allProjects": "Pogledaj sve projekte"
+  },
+  "process": {
+    "badge": "Naš proces",
+    "title": "Kako radimo",
+    "intro": "Pet jasnih koraka od prvog razgovora do sajta koji radi za vas.",
+    "stepLabel": "Korak",
+    "steps": [
+      {
+        "title": "Razgovor",
+        "desc": "Besplatan razgovor o vašem poslu, vašim kupcima i ciljevima."
+      },
+      {
+        "title": "Plan i dizajn",
+        "desc": "Struktura stranica i dizajn koji odobrite pre nego što napišemo ijednu liniju koda."
+      },
+      {
+        "title": "Izrada",
+        "desc": "Brz sajt prilagođen svim ekranima, optimizovan za Google od prvog dana."
+      },
+      {
+        "title": "Objavljivanje",
+        "desc": "Testiranje, puštanje sajta u rad i povezivanje sa Google Search Console."
+      },
+      {
+        "title": "Podrška",
+        "desc": "Ažuriranja, hosting i pomoć kad god vam zatreba posle objave."
+      }
+    ],
+    "cta": "Zakažite besplatan razgovor",
+    "chat": {
+      "client1": "Treba nam više klijenata sa Google-a.",
+      "client2": "I brz sajt koji radi na telefonu, da nas ljudi pozovu ili zakažu jednim klikom.",
+      "reply": "Važi. Isplanirajmo to na besplatnom razgovoru."
+    },
+    "browser": {
+      "newProject": "novi projekat…",
+      "live": "Online"
+    },
+    "chips": {
+      "designSystem": "Dizajn sistem",
+      "pageSpeed": "PageSpeed",
+      "performance": "Performanse",
+      "searchConsole": "Google Search Console",
+      "indexed": "Sajt indeksiran",
+      "uptime": "Dostupnost",
+      "backupTime": "Danas, 03:00",
+      "backup": "Bekap završen",
+      "updatesTime": "Pre 2 dana",
+      "updates": "Ažuriranja instalirana"
+    }
   }
 }

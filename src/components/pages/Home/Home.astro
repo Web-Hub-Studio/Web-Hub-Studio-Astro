@@ -10,6 +10,7 @@ import ProjectsSection from "./ProjectsSection/ProjectsSection.astro";
 import { getTranslations } from "@/i18n/utils";
 import { getPath } from "@/i18n/slugs";
 import type { Lang } from "@/i18n/ui";
+import ProcessSection from "./ProcessSection/ProcessSection.astro";
 
 interface Props {
   lang: Lang;
@@ -40,4 +41,5 @@ const t = getTranslations(lang).home;
 
   <ServicesSection lang={lang} />
   <ProjectsSection lang={lang} />
+  <ProcessSection lang={lang} />
 </BaseLayout>

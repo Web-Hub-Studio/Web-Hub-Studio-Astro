@@ -1,0 +1,188 @@
+@layer components {
+  /* One root class; every part is nested one level under it
+     (flat, not mirroring the HTML depth) */
+  .process-section {
+    padding-block: var(--space-16);
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-light);
+
+    .process-layout {
+      display: grid;
+      gap: var(--space-10) var(--space-12);
+
+      @media (min-width: 1024px) {
+        /* lg: steps left (4 parts), window right (7 parts) */
+        grid-template-columns: 4fr 7fr;
+        align-items: center;
+      }
+    }
+
+    /* Steps + button; the gap keeps the shared LinkBtn free of outside margins */
+    .process-content {
+      display: grid;
+      gap: var(--space-10);
+      justify-items: start;
+    }
+
+    .process-list {
+      position: relative;
+      display: grid;
+      gap: var(--space-8);
+      padding-inline-start: var(--space-8); /* room for the line on the left */
+
+      /* Vertical line, full height of the list */
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: 2px;
+        background-color: var(--color-primary);
+      }
+    }
+
+    .process-step {
+      position: relative;
+      display: grid;
+      gap: var(--space-2);
+
+      /* Ring on the line, in front of each step */
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: var(--space-1);
+        /* back over the list padding, then half the ring, plus half the line */
+        inset-inline-start: calc(-1 * var(--space-8) - 0.5rem + 1px);
+        inline-size: 1rem;
+        block-size: 1rem;
+        border: 2px solid var(--color-primary);
+        border-radius: var(--radius-full);
+        background-color: var(
+          --color-surface-dark
+        ); /* hides the line inside the ring */
+      }
+    }
+
+    .process-step-label {
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-accent);
+    }
+
+    .process-step-title {
+      font-size: clamp(var(--fs-xl), 1rem + 1vw, var(--fs-3xl));
+      font-weight: var(--fw-bold);
+    }
+
+    .process-step-desc {
+      max-inline-size: 34ch; /* short lines read easier */
+      color: var(--color-text-muted);
+    }
+
+    /* Holds the browser window; phone: above the steps */
+    .process-stage {
+      order: -1;
+
+      @media (min-width: 1024px) {
+        /* lg: back to its HTML place, the right column */
+        order: 0;
+      }
+    }
+
+    /* Browser window; overflow cuts the body (and later the screenshot) to the radius */
+    .process-browser {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--color-divider);
+      border-radius: var(--radius-card);
+      background-color: var(--color-surface-darkest);
+    }
+
+    .process-browser-bar {
+      display: flex;
+      align-items: center; /* dots, url and label on one middle line */
+      gap: var(--space-4); /* same space between every part */
+      padding: var(--space-4);
+      border-block-end: 1px solid var(--color-divider);
+      background-color: var(--color-surface-dark);
+    }
+
+    /* Red dot; yellow and green are box-shadow copies, which take no space */
+    .process-browser-dots {
+      flex-shrink: 0; /* the url (flex: 1) must not squeeze the dots */
+      inline-size: 0.8rem;
+      block-size: 0.8rem;
+      margin-inline-end: 2.2rem; /* room for the two copies */
+      border-radius: var(--radius-full);
+      background-color: #ff5f57;
+      box-shadow:
+        1.1rem 0 0 #febc2e,
+        2.2rem 0 0 #28c840;
+    }
+
+    .process-browser-url {
+      flex: 1; /* takes the free space in the bar */
+      max-inline-size: 24rem; /* grows, but not across the whole bar on desktop */
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface-darkest);
+      font-size: var(--fs-sm);
+      color: var(--color-text-muted);
+    }
+
+    .process-browser-live {
+      display: inline-flex; /* makes ::before a flex item, so its size works */
+      flex-shrink: 0;
+      align-items: center;
+      gap: var(--space-1);
+      margin-inline-start: auto; /* eats the free space, pushes the label to the end */
+      padding: var(--space-0-5) var(--space-3);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-full);
+      font-size: var(--fs-2xs);
+      font-weight: var(--fw-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-accent);
+
+      /* Status dot with a ring that grows and fades, like a signal */
+      &::before {
+        content: "";
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        border-radius: var(--radius-full);
+        background-color: var(--color-accent);
+        box-shadow: 0 0 0 0 var(--color-accent);
+        animation: live-ping 1.8s ease-out infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+          animation: none;
+        }
+      }
+    }
+
+    /* Same ratio as the screenshots (1280x800 = 16/10) */
+    .process-browser-body {
+      aspect-ratio: 16 / 10;
+    }
+
+    /* Fills the body like background-size: cover; if anything is cut, keep the top
+       of the site (header + hero) and cut the bottom */
+    .process-browser-img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+
+  /* Top level: @keyframes can't be nested inside a selector */
+  @keyframes live-ping {
+    to {
+      box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 0%, transparent);
+    }
+  }
+}

@@ -15,10 +15,11 @@
       }
     }
 
+    /* Shared .section-header is centered: here it sits left, above/next to the list */
     .services-section-header {
-      display: grid;
       justify-items: start;
-      gap: var(--space-4);
+      margin-block-end: 0; /* the layout's grid gap does the spacing */
+      text-align: start;
 
       @media (min-width: 1024px) {
         /* stays in view while the rows scroll past */
@@ -27,19 +28,6 @@
       }
     }
 
-    .services-section-title {
-      font-size: clamp(var(--fs-3xl), 1.5rem + 2vw, var(--fs-5xl));
-      font-weight: var(--fw-bold);
-      line-height: 1.15;
-      text-wrap: balance;
-    }
-
-    .services-section-intro {
-      max-inline-size: 40ch;
-      font-size: clamp(var(--fs-base), 0.9rem + 0.4vw, var(--fs-lg));
-    }
-
-    .services-section-intro,
     .service-row-desc {
       color: var(--color-services-muted);
     }

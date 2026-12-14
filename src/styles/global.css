@@ -43,3 +43,33 @@
     color: var(--color-nav-text);
   }
 }
+
+/* Shared component classes. In the components layer (not utilities), so a
+   section's own class, loaded later, can still override them. */
+@layer components {
+  /* The h2 of a page section (Services, Projects, Process...) */
+  .section-title {
+    font-size: clamp(var(--fs-3xl), 1.5rem + 2vw, var(--fs-5xl));
+    font-weight: var(--fw-bold);
+    line-height: 1.15;
+    text-wrap: balance; /* evens out the lines when the title wraps */
+  }
+
+  /* Badge + title + intro above a section's content. Centered by default;
+     a section that needs it differently (Services: left, sticky) adds its own class. */
+  .section-header {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    margin-block-end: var(--space-10);
+    text-align: center;
+  }
+
+  /* The short text under a section title */
+  .section-intro {
+    max-inline-size: 40ch;
+    font-size: clamp(var(--fs-base), 0.9rem + 0.4vw, var(--fs-lg));
+    color: var(--color-text-muted);
+    text-wrap: balance;
+  }
+}

@@ -4,6 +4,7 @@
 // extra content (Home's two buttons) through the default slot.
 import HeaderBackground from "@/components/shared/HeaderBackground/HeaderBackground.astro";
 import "./PageHeader.css";
+import Badge from "../Badge/Badge.astro";
 
 interface Props {
   badge: string;
@@ -22,10 +23,7 @@ const { badge, title, titleHighlight, slogan, headerHeight = "default" } = Astro
   <HeaderBackground />
 
   <div class="container flex-col-center nav-offset">
-    <p class="badge flex-row-center">
-      <span class="badge-dot" aria-hidden="true"></span>
-      {badge}
-    </p>
+    <Badge>{badge}</Badge>
 
     <h1 class="title">
       {title}

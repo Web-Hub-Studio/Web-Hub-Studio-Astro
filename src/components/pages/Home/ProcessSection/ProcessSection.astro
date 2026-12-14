@@ -1,0 +1,76 @@
+---
+// Home: how we work, in 5 steps (talk → plan & design → build → launch → support).
+// Layout (decided 2026-12-14, mockup variant BUILD): steps on the left, a browser
+// window on the right where a real project builds itself while you scroll
+// (SR page: Izo Decor Glass, EN page: Travels With Drea). Pure CSS, no JS.
+import "./ProcessSection.css";
+import { getTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+import Badge from "@/components/shared/Badge/Badge.astro";
+import LinkBtn from "@/components/shared/LinkBtn/LinkBtn.astro";
+import { getPath } from "@/i18n/slugs";
+import { getEntry } from "astro:content";
+import { Image } from "astro:assets";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { home } = getTranslations(lang);
+const t = home.process;
+
+const projectId = lang === "sr" ? "izo-decor-glass" : "travels-with-drea";
+const project = await getEntry("projects", projectId);
+const screenshot = project?.data.screenshot;
+---
+
+<section class="process-section" aria-labelledby="processSectionTitle">
+  <div class="container">
+    <header class="section-header">
+      <Badge>{t.badge}</Badge>
+      <h2 id="processSectionTitle" class="section-title">
+        {t.title}
+      </h2>
+      <p class="section-intro">{t.intro}</p>
+    </header>
+    <div class="process-layout">
+      <div class="process-content">
+        <ol class="process-list" role="list">
+          {t.steps.map((step, i) => (
+            <li class="process-step">
+              <span class="process-step-label" aria-hidden="true">
+                {t.stepLabel} {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 class="process-step-title">{step.title}</h3>
+              <p class="process-step-desc">{step.desc}</p>
+            </li>
+          ))}
+        </ol>
+        <LinkBtn href={getPath("contact", lang)} variant="filled" width="lg">
+          {t.cta}
+        </LinkBtn>
+      </div>
+      <div class="process-stage" aria-hidden="true">
+        <div class="process-browser">
+          <div class="process-browser-bar">
+            <span class="process-browser-dots"></span>
+            <span class="process-browser-url">{t.browser.newProject}</span>
+            <span class="process-browser-live">{t.browser.live}</span>
+          </div>
+          <div class="process-browser-body">
+            {screenshot && (
+              <Image
+                class="process-browser-img"
+                src={screenshot}
+                widths={[480, 800, 1280]}
+                sizes="(min-width: 1024px) 50vw, 96vw"
+                alt=""
+              />
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

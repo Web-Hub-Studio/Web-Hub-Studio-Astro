@@ -1,0 +1,15 @@
+{
+  "url": "https://travelswithdrea.com/",
+  "image": "../../assets/images/projects/travels-with-drea.webp",
+  "screenshot": "../../assets/images/projects/travels-with-drea-desktop.webp",
+  "title": { "en": "Travels With Drea", "sr": "Travels With Drea" },
+  "summary": {
+    "en": "We developed a modern and functional travel blog using the WordPress platform.",
+    "sr": "Kreirali smo moderan i funkcionalan blog za putovanja koristeći WordPress platformu."
+  },
+  "alt": {
+    "en": "Travels With Drea title over a travel photo",
+    "sr": "Naslov Travels With Drea preko fotografije sa putovanja"
+  },
+  "tags": { "en": ["WordPress", "Blog"], "sr": ["WordPress", "Blog"] }
+}

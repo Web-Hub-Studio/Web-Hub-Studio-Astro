@@ -14,29 +14,6 @@
     color: var(--color-text-light);
     clip-path: inset(0); /* cuts the fixed background to the header's box */
 
-    /* Pill above the title; flex row comes from the .flex-row-center utility */
-    .badge {
-      gap: var(--space-3);
-      padding: var(--space-3) var(--space-6);
-      border: 1px solid var(--color-page-header-accent);
-      border-radius: var(--radius-full);
-      color: var(--color-page-header-accent);
-      font-size: var(--fs-sm);
-      font-weight: var(--fw-semibold);
-      letter-spacing: 0.025em;
-      text-transform: uppercase;
-      margin-block-end: var(--space-5);
-    }
-
-    /* Small pulsing dot before the badge text */
-    .badge-dot {
-      inline-size: var(--space-2);
-      aspect-ratio: 1;
-      border-radius: var(--radius-full);
-      background-color: var(--color-page-header-accent);
-      animation: page-header-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-
     /* Old global h1: text-4xl on phones up to text-7xl from sm, in one clamp() */
     .title {
       margin-block-end: var(--space-8);
@@ -67,11 +44,6 @@
       gap: var(--space-6);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .badge-dot {
-        animation: none;
-      }
-    }
 
     @media (min-width: 1024px) {
       /* lg */
@@ -85,18 +57,6 @@
       .title {
         margin-block: var(--space-10) var(--space-12);
       }
-    }
-  }
-
-  /* Same curve as Tailwind's animate-pulse */
-  @keyframes page-header-pulse {
-    0%,
-    100% {
-      opacity: 1;
-    }
-
-    50% {
-      opacity: 0.5;
     }
   }
 }

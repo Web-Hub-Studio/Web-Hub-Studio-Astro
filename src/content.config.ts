@@ -20,7 +20,10 @@ const projects = defineCollection({
       // Position on the Home page (1, 2, 3...). Leave it out to keep a project off Home.
       featured: z.number().int().positive().optional(),
       url: z.url(), // the live website
-      image: image(),
+      image: image(), // card picture (desktop + phone composite)
+      // Plain desktop capture, 1280x800 (16/10), for the browser window in the
+      // Home Process section. Optional: only projects shown there need it.
+      screenshot: image().optional(),
       title: localized,
       summary: localized, // one sentence for cards
       alt: localized,

@@ -7,13 +7,18 @@
 */
 :root {
   /* Colors */
-  /* Palette: the raw color, defined once */
+  /* Palette: each raw color is written ONCE here. Everything below points to it
+     with var(), or mixes a see-through version with color-mix() (no repeated hex). */
   --color-primary: #00aee6; /* old brandColor */
+  --color-secondary: #06b6d4; /* old cyan-500: outline buttons, card borders, icon tints */
+  --color-highlight: #22d3ee; /* old cyan-400: hover titles, arrows, "All services" */
+  --color-accent: #99f6e4; /* old teal-200 */
   --color-surface-dark: #0f172a;
+  --color-surface-darkest: #020617f2; /* old slate-950/95 */
   --color-text-light: #f1f5f9;
   --color-text-muted: #94a3b8; /* old slate-400: intros, descriptions on dark */
-  --color-surface-darkest: #020617f2; /* old slate-950/95 */
-  --color-accent: #99f6e4; /* old teal-200 */
+  --color-text-subtle: #475569; /* old slate-600: quiet icons, window dots */
+  --color-divider: color-mix(in srgb, var(--color-text-muted) 20%, transparent); /* thin lines on dark */
 
   /* Components: what each part uses */
   --color-nav-bg: transparent;
@@ -21,10 +26,10 @@
   --color-nav-text: var(--color-text-light);
   --color-nav-link-hover: var(--color-accent);
   --color-nav-link-active: var(--color-primary);
-  --color-nav-divider: #94a3b826;
+  --color-nav-divider: color-mix(in srgb, var(--color-text-muted) 15%, transparent);
   --color-footer-bg: var(--color-surface-dark);
   --color-footer-text: var(--color-text-light);
-  --color-link-btn: #06b6d4; /* old cyan-500 */
+  --color-link-btn: var(--color-secondary);
   --color-link-btn-focus: #0e7490; /* old cyan-700 */
   --color-link-btn-text-hover: #e5e7eb; /* old gray-200 */
   --color-not-found-bg: var(--color-surface-darkest);
@@ -45,25 +50,25 @@
   --color-planora-muted: #bfdbfe; /* old blue-200: description, small print */
 
   /* Services list (Home): numbered rows divided by lines */
-  --color-services-divider: #94a3b833; /* old slate-400/20 */
+  --color-services-divider: var(--color-divider);
   --color-services-muted: var(--color-text-muted);
   --color-services-number: #334155; /* old slate-700: quiet until hover */
-  --color-services-arrow: #475569; /* old slate-600 */
-  --color-services-hover: #22d3ee; /* old cyan-400: title + arrow on hover */
+  --color-services-arrow: var(--color-text-subtle);
+  --color-services-hover: var(--color-highlight); /* title + arrow on hover */
   --color-services-hover-bg: color-mix(in srgb, var(--color-primary) 8%, transparent);
-  --color-services-tag-border: #99f6e473; /* accent at 45%, "AI" tag */
+  --color-services-tag-border: color-mix(in srgb, var(--color-accent) 45%, transparent); /* "AI" tag */
 
   /* Projects (Home): cards like the old ProjectCard */
   --color-project-card-bg: #0000004d; /* old black/30 */
-  --color-project-card-border: #06b6d433; /* old cyan-500/20 */
-  --color-project-card-border-hover: #06b6d480; /* old cyan-500/50 */
-  --color-project-card-glow: #06b6d44d; /* old shadow-cyan-500/30 */
+  --color-project-card-border: color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  --color-project-card-border-hover: color-mix(in srgb, var(--color-secondary) 50%, transparent);
+  --color-project-card-glow: color-mix(in srgb, var(--color-secondary) 30%, transparent);
   --color-project-window-bar: #1e293b; /* old slate-800: browser bar on the screenshot */
-  --color-project-window-dot: #475569; /* old slate-600 */
+  --color-project-window-dot: var(--color-text-subtle);
   --color-project-img-shade: var(--color-surface-dark); /* gradient over the screenshot */
-  --color-project-badge-bg: #06b6d4e6; /* old cyan-500/90 */
-  --color-project-tag-border: var(--color-services-divider);
-  --color-project-title-hover: var(--color-services-hover);
+  --color-project-badge-bg: color-mix(in srgb, var(--color-secondary) 90%, transparent);
+  --color-project-tag-border: var(--color-divider);
+  --color-project-title-hover: var(--color-highlight);
   --color-projects-glow: color-mix(in srgb, var(--color-primary) 15%, transparent);
 
   /* CTA accent (decided 2026-12-10): only for the main call to action
@@ -74,32 +79,31 @@
   --color-cta-focus: #4d7c0f; /* lime-700 */
 
   /* Mega menu (services + products dropdown) */
-  --color-mega-menu-bg: #020617f7; /* old slate-950/97 */
-  --color-mega-menu-border: #99f6e433; /* accent at 20% */
-  --color-mega-menu-divider: #94a3b833; /* old slate-400/20, line between columns */
-  --color-mega-menu-muted: #94a3b8; /* old slate-400: group titles, descriptions */
-  --color-mega-menu-link-hover-bg: #94a3b81a; /* old slate-400/10 */
-  --color-mega-menu-link-active-bg: #06b6d41a; /* old cyan-500/10 */
-  --color-mega-menu-all: #22d3ee; /* old cyan-400: "All services" link */
+  --color-mega-menu-bg: #020617f7; /* old slate-950/97 (more solid than surface-darkest) */
+  --color-mega-menu-border: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --color-mega-menu-divider: var(--color-divider); /* line between columns */
+  --color-mega-menu-muted: var(--color-text-muted); /* group titles, descriptions */
+  --color-mega-menu-link-hover-bg: color-mix(in srgb, var(--color-text-muted) 10%, transparent);
+  --color-mega-menu-link-active-bg: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+  --color-mega-menu-all: var(--color-highlight); /* "All services" link */
   --color-mega-menu-all-hover: var(--color-primary);
-  --color-mega-menu-badge-border: #99f6e473; /* accent at 45% */
-  --color-mega-menu-service-icon: #22d3ee; /* old cyan-400 */
-  --color-mega-menu-service-icon-bg: #06b6d41a; /* old cyan-500/10 */
-  --color-mega-menu-service-icon-border: #06b6d44d; /* old cyan-500/30 */
+  --color-mega-menu-badge-border: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --color-mega-menu-service-icon: var(--color-highlight);
+  --color-mega-menu-service-icon-bg: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+  --color-mega-menu-service-icon-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
   --color-mega-menu-product-icon: #38bdf8; /* old sky-400 */
   --color-mega-menu-product-icon-bg: color-mix(in srgb, var(--color-primary) 10%, transparent);
   --color-mega-menu-product-icon-border: color-mix(in srgb, var(--color-primary) 40%, transparent);
 
-  /* * Header background (mesh) — old .mesh-bg, 40% alpha */
-  --color-mesh-base: #0a192f66;
-  --color-mesh-cyan: #00d4d466; /* used twice in the mesh */
-  --color-mesh-blue: #00a8ff66;
-  --color-mesh-purple: #8a2be266;
-  --color-mesh-turquoise: #40e0d066;
-
+  /* Header background: three orbs + a mesh made from the same colors at 40% (old .mesh-bg) */
   --color-orb-cyan: #00d4d4;
   --color-orb-blue: #00a8ff;
   --color-orb-purple: #8a2be2;
+  --color-mesh-base: #0a192f66;
+  --color-mesh-cyan: color-mix(in srgb, var(--color-orb-cyan) 40%, transparent); /* used twice in the mesh */
+  --color-mesh-blue: color-mix(in srgb, var(--color-orb-blue) 40%, transparent);
+  --color-mesh-purple: color-mix(in srgb, var(--color-orb-purple) 40%, transparent);
+  --color-mesh-turquoise: #40e0d066;
   --color-header-grid: #ffffff14; /* grid lines, white at 8% */
 
   /* Typography */
@@ -108,6 +112,7 @@
   --font-heading: var(--font-space-grotesk);
 
   /* Typography: sizes — same steps and values as Tailwind (text-xs … text-5xl) */
+  --fs-2xs: 0.6875rem; /* 11px: tiny uppercase labels ("Live"); don't go lower */
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
@@ -126,6 +131,7 @@
   --fw-bold: 700;
 
   /* Spacing — same numbers as Tailwind (p-5 = --space-5 = 1.25rem) */
+  --space-0-5: 0.125rem; /* Tailwind 0.5; a dot can't be in the name */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -144,6 +150,7 @@
   --nav-height-compact: 5rem;
 
   /* Radii */
+  --radius-sm: 0.3rem; 
   --radius-md: 0.5rem; /* old rounded-lg */
   --radius-lg: 0.75rem; /* old rounded-xl */
   --radius-card: 1rem; /* old rounded-2xl */

@@ -15,7 +15,7 @@
     padding: var(--space-6) var(--space-5);
     border: 0;
     background-color: var(--color-mega-menu-bg);
-    backdrop-filter: blur(12px); /* page text behind the 97% background is blurred, not readable */
+    backdrop-filter: blur(var(--blur-glass)); /* page text behind the 97% background is blurred, not readable */
     color: var(--color-text-light);
     /* the nav is uppercase and large; the menu text is normal */
     font-size: var(--fs-base);
@@ -50,7 +50,7 @@
     @media (min-width: 1024px) {
       /* lg: floating card under the nav, two columns */
       inset-inline: 0;
-      inline-size: min(80%, 1500px); /* same width as .container */
+      inline-size: min(80%, var(--container-max)); /* same width as .container */
       margin-inline: auto; /* centers the fixed card between inset 0 and 0 */
       margin-block-start: var(--space-2);
       max-block-size: calc(100dvh - var(--nav-height) - var(--space-8));

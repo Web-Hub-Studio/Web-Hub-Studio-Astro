@@ -7,12 +7,12 @@
 
 /* Centered page width */
 .container {
-  inline-size: min(100% - 1rem, 1500px);
+  inline-size: min(100% - 1rem, var(--container-max));
   margin-inline: auto;
 
   @media (min-width: 1024px) {
     /* lg */
-    inline-size: min(80%, 1500px);
+    inline-size: min(80%, var(--container-max));
   }
 }
 

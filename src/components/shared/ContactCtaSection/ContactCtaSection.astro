@@ -1,0 +1,31 @@
+---
+// The last call to action before the footer (Home, Services). One clear next
+// step (the contact page); phone and email follow right below in the footer,
+// so they are not repeated here. Text comes in through props, so every page
+// can ask in its own words.
+import "./ContactCtaSection.css";
+import LinkBtn from "@/components/shared/LinkBtn/LinkBtn.astro";
+import { getPath } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  text: string;
+  button: string;
+}
+
+const { lang, title, text, button } = Astro.props;
+---
+
+<section class="contact-cta-section" aria-labelledby="contactCtaTitle">
+  <div class="container">
+    <div class="contact-cta-card">
+      <h2 id="contactCtaTitle" class="section-title">{title}</h2>
+      <p class="contact-cta-text">{text}</p>
+      <LinkBtn href={getPath("contact", lang)} variant="filled" width="lg">
+        {button}
+      </LinkBtn>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+// Services page: where I work. Local SEO text (city names in the h2 and the
+// paragraphs) plus the cities as pills. EN = Canada, SR = Serbia.
+import "./ServicesAreas.css";
+import { getTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang).services.areas;
+---
+
+<section class="services-areas" aria-labelledby="servicesAreasTitle">
+  <div class="container services-areas-layout">
+    <div class="services-areas-text">
+      <h2 id="servicesAreasTitle" class="section-title">{t.title}</h2>
+      {t.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    <ul class="services-areas-cities" role="list" aria-label={t.citiesLabel}>
+      {t.cities.map((city) => <li class="services-areas-city">{city}</li>)}
+      <li class="services-areas-city" data-online>{t.online}</li>
+    </ul>
+  </div>
+</section>

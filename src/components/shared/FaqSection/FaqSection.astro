@@ -1,0 +1,57 @@
+---
+// FAQ block used on Home and on the Services page: title + intro on the left,
+// questions on the right. Native <details> rows: open/close works without
+// JavaScript and with the keyboard.
+// It also prints the FAQPage JSON-LD from the same items, so the visible
+// answers and the structured data never drift apart (Google requires the
+// marked-up answers to be visible on the page). A <script> with a type
+// attribute is not processed by Astro: it is rendered as-is, where written.
+import "./FaqSection.css";
+import ChevronDownIcon from "@/assets/icons/chevron-down.svg";
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title: string;
+  intro: string;
+  items: readonly FaqItem[];
+}
+
+const { title, intro, items } = Astro.props;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+---
+
+<section class="faq-section" aria-labelledby="faqSectionTitle">
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="container faq-section-layout">
+    <header class="section-header">
+      <h2 id="faqSectionTitle" class="section-title">{title}</h2>
+      <p class="section-intro">{intro}</p>
+    </header>
+
+    <div class="faq-list">
+      {/* name="faq": opening one question closes the one that was open */}
+      {items.map(({ q, a }, i) => (
+        <details class="faq-item" name="faq" open={i === 0}>
+          <summary class="faq-question">
+            <h3 class="faq-question-text">{q}</h3>
+            <ChevronDownIcon class="faq-question-icon" aria-hidden="true" />
+          </summary>
+          <p class="faq-answer">{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

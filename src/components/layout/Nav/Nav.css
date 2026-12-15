@@ -23,7 +23,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(var(--blur-glass));
       opacity: 0;
       transition: opacity var(--duration-base) ease-in-out;
     }

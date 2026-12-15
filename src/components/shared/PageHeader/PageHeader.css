@@ -19,8 +19,8 @@
       margin-block-end: var(--space-8);
       font-size: clamp(var(--fs-4xl), 11.25vw, var(--fs-7xl));
       font-weight: var(--fw-bold);
-      letter-spacing: 0.025em;
-      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: -0.02em; /* big display text reads tighter; no uppercase (decided 2026-12-15) */
       text-wrap: balance;
     }
 

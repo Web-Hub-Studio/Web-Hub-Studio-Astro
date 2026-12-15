@@ -1,0 +1,73 @@
+---
+// Services page: "What does your business need?". The visitor starts from
+// their problem, not from a service name; each goal links to the service
+// pages that solve it (internal links help those pages rank).
+import "./ServicesGuide.css";
+import ArrowRightIcon from "@/assets/icons/arrow-right.svg";
+import { webServices, aiServices } from "@/data/services";
+import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { services, common } = getTranslations(lang);
+const t = services.guide;
+
+// Which services answer which goal, in the same order as t.goals.
+// Redesign has no page of its own, so goal 2 links to Web design.
+const goalServices = [
+  ["webDevelopment", "webDesign", "webHosting"],
+  ["seoOptimization", "webDesign"],
+  ["aiAutomation"],
+  ["aiWebsiteCoaching"],
+] as const;
+
+const icons = Object.fromEntries(
+  [...webServices, ...aiServices].map(({ pageId, icon }) => [pageId, icon]),
+);
+---
+
+<section class="services-guide" aria-labelledby="servicesGuideTitle">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="servicesGuideTitle" class="section-title">{t.title}</h2>
+      <p class="section-intro">{t.intro}</p>
+    </header>
+
+    <ul class="services-guide-goals" role="list">
+      {t.goals.map((goal, index) => (
+        <li class="services-guide-goal">
+          <p class="services-guide-label">{goal.label}</p>
+          <h3 class="services-guide-title">{goal.title}</h3>
+          <p class="services-guide-text">{goal.text}</p>
+
+          <ul class="services-guide-links" role="list">
+            {goalServices[index]?.map((pageId) => {
+              const Icon = icons[pageId];
+              return (
+                <li>
+                  <a class="services-guide-link" href={getPath(pageId, lang)}>
+                    {Icon && (
+                      <span class="icon-tile services-guide-icon" aria-hidden="true">
+                        <Icon />
+                      </span>
+                    )}
+                    <span class="services-guide-link-text">
+                      <span class="services-guide-link-name">{common.nav[pageId]}</span>
+                      <span class="services-guide-link-desc">{common.megaMenu[pageId]}</span>
+                    </span>
+                    <ArrowRightIcon class="services-guide-arrow" aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

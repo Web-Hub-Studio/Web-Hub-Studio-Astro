@@ -1,9 +1,9 @@
 {
   "header": {
     "badge": "SAJTOVI PO MERI",
-    "title": "Izrada Web Sajtova",
-    "titleHighlight": "Koji Stvarno Prodaju",
-    "slogan": "Dizajniramo i izrađujemo brze, moderne sajtove za male firme. Sajtove koji ne samo da lepo izgledaju, nego dovode klijente.",
+    "title": "Izrada web sajtova",
+    "titleHighlight": "koji stvarno prodaju",
+    "slogan": "Dizajniramo i izrađujemo brze, moderne sajtove za male firme. Sajtove koji ne samo da lepo izgledaju, već i dovode klijente.",
     "servicesBtn": "Usluge",
     "contactBtn": "Javite se"
   },
@@ -30,8 +30,8 @@
   "projects": {
     "title": "Naši projekti",
     "intro": "Istražite naš portfolio uspešnih projekata.",
-    "viewProject": "Saznaj više o projektu →",
-    "allProjects": "Pogledaj sve projekte"
+    "viewProject": "Saznajte više o projektu →",
+    "allProjects": "Pogledajte sve projekte"
   },
   "process": {
     "badge": "Naš proces",
@@ -107,7 +107,7 @@
       { "title": "Pričate direktno sa developerom", "desc": "Vaša pitanja idu pravo osobi koja pravi sajt, a ne prodavcu koji ih prenosi dalje." },
       { "title": "Brz i na mobilnom internetu", "desc": "Stranice se brzo otvaraju i na telefonu sa slabim signalom, a Google može da pročita svaku reč." },
       { "title": "Provereno na malim ekranima", "desc": "Svaku stranicu proverim na veličinama telefona pre nego što je vidite, sa dugmićima dovoljno velikim za palac." },
-      { "title": "Spreman za Google od objave", "desc": "Osnovni SEO je deo izrade: naslovi stranica, opisi i Search Console se podese pre nego što sajt ode uživo, a ne naplaćuju se kasnije kao dodatak." },
+      { "title": "Spreman za Google od objave", "desc": "Osnovni SEO je deo izrade: naslovi stranica, opisi i Search Console podešavaju se pre objave sajta, a ne naplaćuju se kasnije kao dodatak." },
       { "title": "Cena pre početka rada", "desc": "Procenu dobijate u roku od 24 sata posle razgovora i znate punu cenu pre nego što krene bilo kakav rad." },
       { "title": "Tu sam i posle objave", "desc": "Ažuriranja, hosting i popravke ostaju kod mene, pa uvek znate koga da pozovete." }
     ]
@@ -116,7 +116,7 @@
     "title": "Česta pitanja o izradi sajta",
     "intro": "Kratki odgovori o ceni, rokovima i Google-u, pre nego što se čujemo.",
     "items": [
-      { "q": "Koliko košta izrada sajta?", "a": "Sajt od jedne stranice počinje od 100 €. Ako sajt hostujete kod mene, izrada košta još manje. Za veće sajtove i online prodavnice procenu dobijate u roku od 24 sata, i znate punu cenu pre nego što krene bilo kakav rad." },
+      { "q": "Koliko košta izrada sajta?", "a": "Sajt od jedne stranice počinje od 100 €. Ako sajt hostujete kod mene, izrada košta još manje. Za veće sajtove i online prodavnice procenu dobijate u roku od 24 sata i znate punu cenu pre nego što krene bilo kakav rad." },
       { "q": "Koliko traje izrada sajta?", "a": "Zavisi od obima projekta. Jednostavan sajt je gotov mnogo brže od online prodavnice ili web aplikacije. Jasan rok dobijate zajedno sa procenom, pre početka rada." },
       { "q": "Da li će se moj sajt pojaviti na Google-u?", "a": "Svaki sajt od prvog dana ima osnovni on-page SEO: naslove stranica, opise, podnaslove, mapu sajta i povezivanje sa Google Search Console. Prvo mesto niko ne može iskreno da obeća, jer rangiranje određuje Google. Za jače lokalne rezultate u Čačku, Kraljevu i Kragujevcu postoji posebna usluga SEO optimizacije." },
       { "q": "WordPress ili sajt po meri, šta da izaberem?", "a": "WordPress je bolji izbor ako želite sami da menjate tekstove i slike. Sajt pisan po meri je brži i bolji za posebne funkcije. Radim oba i preporučiću ono što odgovara vašem poslu i budžetu." },

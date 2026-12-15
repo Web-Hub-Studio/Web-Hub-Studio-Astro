@@ -1,0 +1,50 @@
+@layer components {
+  .services-areas {
+    padding-block: var(--space-8) var(--space-16);
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-light);
+
+    /* Phone: text, then the cities. lg: text left, cities right */
+    .services-areas-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-8) var(--space-12);
+
+      @media (min-width: 1024px) {
+        grid-template-columns: 6fr 5fr;
+      }
+    }
+
+    .services-areas-text {
+      display: grid;
+      gap: var(--space-4);
+
+      p {
+        max-inline-size: 60ch;
+        color: var(--color-text-muted);
+      }
+    }
+
+    .services-areas-cities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .services-areas-city {
+      padding: var(--space-2) var(--space-5);
+      border: 1px solid var(--color-svc-city-border);
+      border-radius: var(--radius-full);
+      font-weight: var(--fw-semibold);
+      color: var(--color-svc-label);
+
+      /* "online" is not a city: dashed border, quieter text */
+      &[data-online] {
+        border-style: dashed;
+        border-color: var(--color-divider);
+        color: var(--color-text-muted);
+      }
+    }
+  }
+}

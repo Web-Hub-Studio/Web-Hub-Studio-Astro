@@ -1,16 +1,16 @@
 {
   "header": {
     "badge": "CUSTOM WEBSITES",
-    "title": "Web Design & Development",
-    "titleHighlight": "That Truly Converts",
-    "slogan": "We design and build fast, modern websites for small businesses. Websites that don't just look good, they bring in customers.",
+    "title": "Web design & development",
+    "titleHighlight": "that truly converts",
+    "slogan": "We design and build fast, modern websites for small businesses. Websites that don't just look good but bring in customers.",
     "servicesBtn": "Services",
     "contactBtn": "Contact Us"
   },
   "planoraCard": {
     "badge": "OUR PRODUCT",
     "title": "Don't miss a deadline. Send a quote in a minute.",
-    "desc": "Registrations, insurance, licences: an email reminder before anything expires.",
+    "desc": "Registrations, insurance, licenses: an email reminder before anything expires.",
     "cta": "Start for free",
     "learnMore": "Learn more",
     "small": "Free plan · up to 5 items · no card"

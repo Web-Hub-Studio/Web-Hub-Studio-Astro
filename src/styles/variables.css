@@ -39,7 +39,6 @@
   --color-page-header-bg: var(--color-surface-darkest);
   --color-page-header-accent: var(--color-accent); /* badge, title highlight */
   --color-page-header-glow: #2dd4bf; /* old teal-400, glow behind the title highlight */
-  --color-link-btn-filled-text: var(--color-surface-dark); /* old slate-900 */
 
   /* Planora Hub card (Home) — old PlanoraCta colors */
   --color-planora-section-bg: var(--color-surface-dark); /* old slate-900 */
@@ -114,6 +113,28 @@
   --color-why-icon-bg: color-mix(in srgb, var(--color-secondary) 10%, transparent);
   --color-why-icon-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
   --color-why-fact-value: var(--color-accent);
+
+  /* Icon tile (.icon-tile in global.css): Why us reasons, Services page */
+  --color-icon-tile: var(--color-highlight);
+  --color-icon-tile-bg: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+  --color-icon-tile-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
+
+  /* Process window: the three dots of a macOS window bar */
+  --color-window-dot-close: #ff5f57;
+  --color-window-dot-minimize: #febc2e;
+  --color-window-dot-zoom: #28c840;
+
+  /* Services page: goal cards, service blocks, side cards, city pills */
+  --color-svc-card-bg: color-mix(in srgb, var(--color-text-muted) 4%, transparent);
+  --color-svc-card-border: var(--color-divider);
+  --color-svc-card-border-hover: color-mix(in srgb, var(--color-primary) 60%, transparent);
+  --color-svc-side-bg: var(--color-surface-darkest-solid);
+  --color-svc-side-border: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  --color-svc-side-glow: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  --color-svc-label: var(--color-accent); /* small uppercase labels, check marks */
+  --color-svc-check-bg: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  --color-svc-link: var(--color-highlight);
+  --color-svc-city-border: color-mix(in srgb, var(--color-accent) 30%, transparent);
 
   /* Contact CTA (Home): the last card before the footer */
   --color-cta-card-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
@@ -193,14 +214,14 @@
   --space-12: 3rem;
   --space-14: 3.5rem;
   --space-16: 4rem;
-  --space-20: 5rem;
 
   /* Sizes: fixed dimensions of layout parts */
   --nav-height: 7rem;
   --nav-height-compact: 5rem;
+  --container-max: 1500px; /* .container and the mega menu share this width */
+  --blur-glass: 12px; /* frosted nav and mega menu */
 
   /* Radii */
-  --radius-sm: 0.3rem; 
   --radius-md: 0.5rem; /* old rounded-lg */
   --radius-lg: 0.75rem; /* old rounded-xl */
   --radius-card: 1rem; /* old rounded-2xl */
@@ -213,4 +234,5 @@
   /* Motion */
   --duration-fast: 200ms;
   --duration-base: 300ms;
+  --duration-slow: 500ms; /* image zoom, long lines */
 }

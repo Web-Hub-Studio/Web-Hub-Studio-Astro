@@ -34,10 +34,10 @@
       block-size: 0.8rem;
       margin-inline-end: 2.2rem; /* room for the two copies */
       border-radius: var(--radius-full);
-      background-color: #ff5f57;
+      background-color: var(--color-window-dot-close);
       box-shadow:
-        1.1rem 0 0 #febc2e,
-        2.2rem 0 0 #28c840;
+        1.1rem 0 0 var(--color-window-dot-minimize),
+        2.2rem 0 0 var(--color-window-dot-zoom);
     }
 
     .process-browser-url {

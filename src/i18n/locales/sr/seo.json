@@ -1,34 +1,34 @@
 {
   "home": {
-    "title": "Profesionalni Web Dizajn i Izrada Sajtova | Web Hub Studio Čačak, Kraljevo, Srbija",
+    "title": "Profesionalni web dizajn i izrada sajtova | Web Hub Studio Čačak",
     "description": "Web Hub Studio nudi profesionalni web dizajn, izradu sajtova, SEO optimizaciju i web hosting za firme u Čačku, Kraljevu i Gornjem Milanovcu. Kreiramo moderne i brze sajtove koji donose rezultate vašem biznisu."
   },
   "services": {
-    "title": "Usluge Web Dizajna, Izrade Sajtova, Hostinga i SEO optimizacija | Web Hub Studio Čačak, Srbija",
-    "description": "Web Hub Studio nudi web dizajn, izradu sajtova, SEO optimizaciju i web hosting. Pružamo usluge koje pomažu vašem biznisu da raste online."
+    "title": "Izrada sajtova, web dizajn i SEO | Web Hub Studio Čačak",
+    "description": "Izrada sajtova, web dizajn, SEO optimizacija, hosting i AI automatizacija za male firme u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. Procena za 24 sata."
   },
   "webDesign": {
-    "title": "Web Dizajn Čačak | Moderni i Responzivni Sajtovi | Web Hub Studio",
+    "title": "Web dizajn Čačak | Moderni i responzivni sajtovi | Web Hub Studio",
     "description": "Profesionalni web dizajn za firme u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. Prilagođeni, responzivni sajtovi koji privlače posetioce i pretvaraju ih u klijente. Besplatne konsultacije."
   },
   "webDevelopment": {
-    "title": "Izrada Sajtova Čačak | WordPress i React | Web Hub Studio",
+    "title": "Izrada sajtova Čačak | WordPress i React | Web Hub Studio",
     "description": "Profesionalna izrada sajtova za firme u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. WordPress, React i eCommerce rešenja. Brzi, SEO optimizovani sajtovi. Besplatne konsultacije."
   },
   "seoOptimization": {
-    "title": "SEO Optimizacija Čačak | Bolje Rangiranje na Google | Web Hub Studio",
+    "title": "SEO optimizacija Čačak | Bolje mesto na Google-u | Web Hub Studio",
     "description": "Stručne SEO usluge za firme u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. On-page, tehnički i lokalni SEO koji donosi organski saobraćaj i realne poslovne rezultate."
   },
   "webHosting": {
-    "title": "Web Hosting Čačak | Brz, Siguran i Pouzdan | Web Hub Studio",
-    "description": "Profesionalni web hosting za firme u Čačku, Kraljevu, Gornjem Milanovcu i Srbiji. Brzi serveri, besplatni SSL, cPanel i 99.9% uptime garancija. Lokalna podrška i upravljani hosting."
+    "title": "Web hosting Čačak | Brz, siguran i pouzdan | Web Hub Studio",
+    "description": "Profesionalni web hosting za firme u Čačku, Kraljevu, Gornjem Milanovcu i Srbiji. Brzi serveri, besplatni SSL, cPanel i garancija dostupnosti od 99,9%. Lokalna podrška i upravljani hosting."
   },
   "aiAutomation": {
-    "title": "AI Automatizacija Čačak | Automatizacija Poslovanja | Web Hub Studio",
+    "title": "AI automatizacija Čačak | Automatizacija poslovanja | Web Hub Studio",
     "description": "AI automatizacija za male firme u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. Automatizujemo mejlove, unos podataka, zakazivanja i podsetnike uz n8n. Besplatne konsultacije."
   },
   "aiWebsiteCoaching": {
-    "title": "Izrada Sajta Pomoću AI | Obuka Jedan na Jedan | Web Hub Studio",
+    "title": "Izrada sajta pomoću AI-ja | Obuka jedan na jedan | Web Hub Studio",
     "description": "AI obuka za izradu sajta za vlasnike firmi u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. Naučite osnove koje AI preskače: čist kod, manje pluginova, brzina i sigurnost."
   },
   "products": {
@@ -36,8 +36,8 @@
     "description": "Softver koji pravi Web Hub Studio: Planora Hub za podsetnike i PDF ponude, WHS Frame WordPress tema i WHS Posts Grid plugin."
   },
   "projects": {
-    "title": "Naši Projekti | Portfolio i Reference | Web Hub Studio Čačak, Srbija",
-    "description": "Pogledajte naš portfolio uspešnih projekata u Web Hub Studio. Nudimo prilagođeni web dizajn i razvoj koristeći HTML, CSS, JavaScript, TypeScript, React, Angular, Node.js i WordPress, sa fokusom na funkcionalnost i estetiku."
+    "title": "Naši projekti | Portfolio i reference | Web Hub Studio Čačak",
+    "description": "Pogledajte naš portfolio uspešnih projekata Web Hub Studija. Nudimo prilagođeni web dizajn i razvoj koristeći HTML, CSS, JavaScript, TypeScript, React, Angular, Node.js i WordPress, sa fokusom na funkcionalnost i estetiku."
   },
   "blog": {
     "title": "Blog | Članci o izradi web sajtova, web dizajnu, SEO-u i hostingu | Web Hub Studio Čačak, Srbija",
@@ -45,9 +45,9 @@
   },
   "contact": {
     "title": "Kontakt | Web Hub Studio, Web dizajn i izrada sajtova, Čačak Srbija",
-    "description": "Stupite u kontakt sa Web Hub Studio i razgovarajte o svom sledećem web projektu. Nudimo prilagođena web rešenja koristeći HTML, CSS, JavaScript, React, Angular, Node.js i WordPress. Kontaktirajte nas danas! Radimo sa klijentima iz Srbije, uključujući Beograd, Novi Sad, Niš i Čačak."
+    "description": "Stupite u kontakt sa Web Hub Studijom i razgovarajte o svom sledećem web projektu. Nudimo prilagođena web rešenja koristeći HTML, CSS, JavaScript, React, Angular, Node.js i WordPress. Kontaktirajte nas danas! Radimo sa klijentima iz Srbije, uključujući Beograd, Novi Sad, Niš i Čačak."
   },
   "notFound": {
-    "title": "404 - Page Not Found | Web Hub Studio"
+    "title": "404 - Stranica nije pronađena | Web Hub Studio"
   }
 }

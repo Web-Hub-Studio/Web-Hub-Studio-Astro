@@ -1,8 +1,152 @@
 {
   "header": {
     "badge": "WEB SERVICES",
-    "title": "Web Design & Development",
-    "titleHighlight": "Services",
+    "title": "Web design & development",
+    "titleHighlight": "services",
     "slogan": "From custom websites to SEO, hosting and AI automation: everything your small business needs to get found online and win more customers."
+  },
+  "guide": {
+    "title": "What does your business need?",
+    "intro": "Pick the situation that sounds most like yours. Each one lists the services that solve it.",
+    "goals": [
+      {
+        "label": "No website yet",
+        "title": "I need a website that brings in inquiries",
+        "text": "From design to launch: a website that loads fast on a phone, that Google understands and that leads visitors to call. A one-page website starts at C$200."
+      },
+      {
+        "label": "I have a website",
+        "title": "I have a website, but nobody finds it on Google",
+        "text": "Technical SEO, page content that matches what people search for, and a proper Google Business Profile. If the website is too old or too slow, I'll suggest a redesign."
+      },
+      {
+        "label": "Losing time",
+        "title": "I do the same computer tasks every day",
+        "text": "Replying to inquiries, booking appointments, copying data into spreadsheets. I connect the tools you already use so they do it on their own."
+      },
+      {
+        "label": "Doing it myself",
+        "title": "I want to build my own website with AI",
+        "text": "You build the website with AI tools, and I guide you one-on-one and check speed, structure and SEO before launch."
+      }
+    ]
+  },
+  "catalog": {
+    "webDesign": {
+      "title": "Web design that starts with your business, not a template",
+      "text": "I design for the phone first, because that is where most visitors come from, then scale up to larger screens. Every page has a clear next step: a call, a quote request or a message. Your colors and logo stay yours.",
+      "points": [
+        "Mobile-first design, then desktop",
+        "Layouts that lead visitors to call or ask for a quote",
+        "Redesign of an existing website",
+        "Design that matches your logo and brand colors"
+      ],
+      "more": "More about web design",
+      "side": [
+        { "title": "Who it is for", "text": "A business whose website works but looks dated, or where visitors can't find what they need." },
+        { "title": "What you get", "text": "A design of the whole page before any code is written, so you see and approve it first." }
+      ]
+    },
+    "webDevelopment": {
+      "title": "Website development for small businesses, from one page to an online store",
+      "text": "I write the website in custom code when speed and special features matter, or build it in WordPress when you want to edit texts and photos yourself. Either way it loads fast on a phone and is ready for Google from day one.",
+      "points": [
+        "One-page and business websites",
+        "WordPress websites you can edit yourself",
+        "Online stores (WooCommerce or Shopify)",
+        "Custom web apps (React, Next.js, Astro)"
+      ],
+      "more": "More about website development",
+      "side": [
+        { "title": "Who it is for", "text": "A business with no website, or an old one that loads slowly and brings no inquiries." },
+        { "title": "Price", "text": "A one-page website starts at C$200. For a larger website you get an estimate within 24 hours." }
+      ]
+    },
+    "seoOptimization": {
+      "title": "SEO that gets you found by people in your area",
+      "text": "When someone in Burlington or Oakville searches Google for what you do, the goal is that they see your business. I fix the technical side of the website, the page content and your Google Business Profile, and we track the changes in Search Console reports. I don't promise first place, because nobody honestly can.",
+      "points": [
+        "Technical SEO and site speed",
+        "Local SEO for Burlington, Oakville, Mississauga and Hamilton",
+        "Google Business Profile and Google Maps",
+        "Monthly Search Console report"
+      ],
+      "more": "More about SEO optimization",
+      "side": [
+        { "title": "Who it is for", "text": "A business that has a website but doesn't show up on Google, or always sits below its competitors." },
+        { "title": "No new website needed", "text": "I do SEO on existing websites too, so you don't have to build a new one." }
+      ]
+    },
+    "webHosting": {
+      "title": "Web hosting you don't have to think about",
+      "text": "I put your website on a fast server and look after it: SSL certificate, backups and email addresses on your own domain. When something breaks, you call me, not a support line on the other side of the world.",
+      "points": [
+        "SSL certificate and HTTPS",
+        "Regular backups",
+        "Email on your own domain, like info@yourbusiness.ca",
+        "Moving your existing website and email"
+      ],
+      "more": "More about web hosting",
+      "side": [
+        { "title": "Who it is for", "text": "A business that doesn't want to deal with servers, domains and certificates." },
+        { "title": "Hosting and website", "text": "If your website is hosted with me, the build costs less." }
+      ]
+    },
+    "aiAutomation": {
+      "title": "AI automation for the tasks you repeat every day",
+      "text": "Answering the same inquiries, booking appointments, copying data from email into spreadsheets. I connect the tools you already use so these tasks run on their own, and you only check the result.",
+      "points": [
+        "Automatic replies to website inquiries",
+        "Bookings and reminders for your clients",
+        "Connecting email, spreadsheets and calendar",
+        "A website chatbot that knows your services"
+      ],
+      "more": "More about AI automation",
+      "side": [
+        { "title": "Who it is for", "text": "An owner who loses an hour or two every day on the same computer work." },
+        { "title": "How it starts", "text": "You describe the one task that bothers you most. We start there." }
+      ]
+    },
+    "aiWebsiteCoaching": {
+      "title": "AI website coaching: build your own site, checked by a pro",
+      "text": "AI tools can put a website on the screen in minutes, but they can't tell whether it is fast, secure and clear to Google. We work one-on-one, online: you build the website, I show you what to ask the AI for and check what it misses.",
+      "points": [
+        "One-on-one, online",
+        "From a blank page to a live website",
+        "Speed, structure and SEO checks",
+        "How to spot bad code the AI wrote"
+      ],
+      "more": "More about AI website coaching",
+      "side": [
+        { "title": "Who it is for", "text": "Business owners who want to build and edit their own website, but have it done right." }
+      ]
+    }
+  },
+  "areas": {
+    "title": "Web design in Burlington, Oakville and Hamilton",
+    "paragraphs": [
+      "I'm based in Burlington and work with businesses in Oakville, Mississauga, Hamilton and across Ontario. Most of the work happens online, so you don't need to drive anywhere for a meeting.",
+      "For local SEO, I set up the website and Google Business Profile for the city you work in, so nearby customers find you."
+    ],
+    "citiesLabel": "Cities I work in",
+    "cities": ["Burlington", "Oakville", "Mississauga", "Hamilton"],
+    "online": "across Ontario, online"
+  },
+  "faq": {
+    "title": "Questions about the services",
+    "intro": "Answers before the first call.",
+    "items": [
+      { "q": "Which service do I need if I'm just starting out?", "a": "Usually a website with basic SEO. For a new business, a one-page or small business website is often enough, and pages, a blog or a store can be added later." },
+      { "q": "Can I get only SEO, without a new website?", "a": "Yes. I do SEO on existing websites too. I first check the website and Search Console, then tell you what can be fixed and what needs bigger changes." },
+      { "q": "Does the hosting have to be with you?", "a": "No. I can put the website on your own hosting. If it is hosted with me, the build costs less, and I take care of the server, the certificate and the backups." },
+      { "q": "Can I edit the website myself?", "a": "On a WordPress website, yes: you change texts, photos and prices yourself. A custom-coded website can also get a simple editing panel (a headless CMS such as Sanity) for a somewhat higher investment. Without a panel I make the changes, and small ones are done quickly." },
+      { "q": "What do I need to get started?", "a": "Your logo, a few photos and a few sentences about what you do. If you don't have the texts, I help you write them so both customers and Google understand them." },
+      { "q": "Do you maintain websites you didn't build?", "a": "Yes. I look at the website, tell you what state it is in and what should be fixed, then we agree whether I maintain it or it's better to build a new one." }
+    ]
+  },
+  "contactCta": {
+    "title": "Not sure which service you need?",
+    "text": "Describe in a few sentences what your business does and what bothers you about your current website, if you have one. You get a recommendation and an estimate within 24 hours.",
+    "button": "Get a free estimate"
   }
 }

@@ -133,7 +133,7 @@
       block-size: auto;
       aspect-ratio: 16 / 10;
       object-fit: cover; /* crops the 1900×900 picture; center keeps the phone in view */
-      transition: scale 0.5s ease;
+      transition: scale var(--duration-slow) ease;
     }
 
     .project-card-badge {
@@ -203,7 +203,7 @@
       background-image: linear-gradient(to right, var(--color-project-title-hover), var(--color-cta));
       scale: 0 1;
       transform-origin: left;
-      transition: scale 0.5s ease;
+      transition: scale var(--duration-slow) ease;
     }
 
     .projects-section-footer {

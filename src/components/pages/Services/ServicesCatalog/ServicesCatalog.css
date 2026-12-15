@@ -1,0 +1,160 @@
+@layer components {
+  .services-catalog {
+    padding-block: var(--space-8) var(--space-16);
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-light);
+
+    .services-catalog-list {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    /* Phone: text, then the side card below. lg: text 7 parts + card 5 parts,
+       and every second block swaps sides (zig-zag), so six blocks in a row
+       don't look like one long list */
+    .services-catalog-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-8);
+      padding: clamp(var(--space-6), 4vw, var(--space-12));
+      border: 1px solid var(--color-svc-card-border);
+      border-radius: var(--radius-xl);
+      background-color: var(--color-svc-card-bg);
+
+      @media (min-width: 1024px) {
+        grid-template-columns: 7fr 5fr;
+        gap: var(--space-12);
+
+        &:nth-child(even) {
+          grid-template-columns: 5fr 7fr;
+
+          .services-catalog-side {
+            order: -1; /* visual only: the h2 stays first in the HTML */
+          }
+        }
+      }
+    }
+
+    .services-catalog-main {
+      display: grid;
+      justify-items: start;
+      gap: var(--space-4);
+    }
+
+    .services-catalog-label {
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-svc-label);
+    }
+
+    .services-catalog-title {
+      font-size: clamp(var(--fs-2xl), 1.1rem + 1.3vw, var(--fs-4xl));
+      font-weight: var(--fw-bold);
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .services-catalog-text {
+      max-inline-size: 62ch;
+      font-size: clamp(var(--fs-base), 0.95rem + 0.2vw, var(--fs-lg));
+      color: var(--color-text-muted);
+    }
+
+    .services-catalog-points {
+      display: grid;
+      gap: var(--space-2);
+
+      li {
+        position: relative;
+        padding-inline-start: var(--space-8);
+      }
+
+      /* Check mark drawn with CSS: a circle, and inside it an "L" made of two
+         borders, turned 45deg */
+      li::before,
+      li::after {
+        content: "";
+        position: absolute;
+      }
+
+      li::before {
+        inset-block-start: 0.2em;
+        inset-inline-start: 0;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        border-radius: var(--radius-full);
+        background-color: var(--color-svc-check-bg);
+      }
+
+      li::after {
+        inset-block-start: 0.45em;
+        inset-inline-start: 0.47rem;
+        inline-size: 0.32rem;
+        block-size: 0.6rem;
+        border: solid var(--color-svc-label);
+        border-width: 0 2px 2px 0;
+        rotate: 45deg;
+      }
+    }
+
+    .services-catalog-more {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-block-start: var(--space-2);
+      font-weight: var(--fw-semibold);
+      color: var(--color-svc-link);
+      text-decoration: none;
+
+      svg {
+        inline-size: 1.1rem;
+        block-size: 1.1rem;
+        transition: translate var(--duration-base) ease;
+      }
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+
+        svg {
+          translate: var(--space-1) 0;
+        }
+      }
+    }
+
+    /* Side card: darkest, with a soft light in the top-right corner */
+    .services-catalog-side {
+      display: grid;
+      gap: var(--space-5);
+      padding: clamp(var(--space-5), 3vw, var(--space-8));
+      border: 1px solid var(--color-svc-side-border);
+      border-radius: var(--radius-card);
+      background:
+        radial-gradient(80% 80% at 100% 0%, var(--color-svc-side-glow), transparent 70%),
+        var(--color-svc-side-bg);
+    }
+
+    .services-catalog-facts {
+      display: grid;
+      gap: var(--space-4);
+
+      dt {
+        margin-block-end: var(--space-1);
+        font-size: var(--fs-xs);
+        font-weight: var(--fw-bold);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-svc-label);
+      }
+
+      dd {
+        margin: 0;
+        color: var(--color-text-light);
+      }
+    }
+  }
+}

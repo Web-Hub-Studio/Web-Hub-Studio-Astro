@@ -1,0 +1,61 @@
+---
+// Services page: one block per service. Each block has its own h2 with the
+// search phrase (izrada sajtova, SEO optimizacija...), a short text, four
+// points and a descriptive link to the service page. The side card answers
+// "who is it for" and the price/next step.
+import "./ServicesCatalog.css";
+import ArrowRightIcon from "@/assets/icons/arrow-right.svg";
+import { webServices, aiServices } from "@/data/services";
+import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { services, common } = getTranslations(lang);
+const allServices = [...webServices, ...aiServices];
+---
+
+<div class="services-catalog">
+  <div class="container services-catalog-list">
+    {allServices.map(({ pageId, icon: Icon }, index) => {
+      const item = services.catalog[pageId];
+      const titleId = `serviceTitle-${pageId}`;
+      return (
+        <article class="services-catalog-item" aria-labelledby={titleId}>
+          <div class="services-catalog-main">
+            <p class="services-catalog-label">
+              {String(index + 1).padStart(2, "0")} · {common.nav[pageId]}
+            </p>
+            <h2 id={titleId} class="services-catalog-title">{item.title}</h2>
+            <p class="services-catalog-text">{item.text}</p>
+            <ul class="services-catalog-points" role="list">
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+            <a class="services-catalog-more" href={getPath(pageId, lang)}>
+              {item.more}
+              <ArrowRightIcon aria-hidden="true" />
+            </a>
+          </div>
+
+          <aside class="services-catalog-side">
+            <span class="icon-tile" aria-hidden="true">
+              <Icon />
+            </span>
+            <dl class="services-catalog-facts">
+              {item.side.map(({ title, text }) => (
+                <div>
+                  <dt>{title}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </article>
+      );
+    })}
+  </div>
+</div>

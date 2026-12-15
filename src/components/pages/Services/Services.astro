@@ -1,8 +1,14 @@
 ---
 // Services hub page, shared by /en/services and /sr/usluge: the sections are
 // listed only here. The locale files in src/pages just render <Services />.
+// Order: guide by goal → one block per service → where I work → FAQ → CTA.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
+import FaqSection from "@/components/shared/FaqSection/FaqSection.astro";
+import ContactCtaSection from "@/components/shared/ContactCtaSection/ContactCtaSection.astro";
+import ServicesGuide from "./ServicesGuide/ServicesGuide.astro";
+import ServicesCatalog from "./ServicesCatalog/ServicesCatalog.astro";
+import ServicesAreas from "./ServicesAreas/ServicesAreas.astro";
 import { getTranslations } from "@/i18n/utils";
 import type { Lang } from "@/i18n/ui";
 
@@ -20,5 +26,15 @@ const t = getTranslations(lang).services;
     title={t.header.title}
     titleHighlight={t.header.titleHighlight}
     slogan={t.header.slogan}
+  />
+  <ServicesGuide lang={lang} />
+  <ServicesCatalog lang={lang} />
+  <ServicesAreas lang={lang} />
+  <FaqSection title={t.faq.title} intro={t.faq.intro} items={t.faq.items} />
+  <ContactCtaSection
+    lang={lang}
+    title={t.contactCta.title}
+    text={t.contactCta.text}
+    button={t.contactCta.button}
   />
 </BaseLayout>

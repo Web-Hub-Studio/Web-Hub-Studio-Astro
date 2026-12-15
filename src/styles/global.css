@@ -65,6 +65,26 @@
     text-align: center;
   }
 
+  /* Square tile with an icon in the middle (Why us reasons, Services page).
+     Set --icon-tile-size on the element to change its size; the icon scales with it. */
+  .icon-tile {
+    --icon-tile-size: 3rem;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: var(--icon-tile-size);
+    block-size: var(--icon-tile-size);
+    border: 1px solid var(--color-icon-tile-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-icon-tile-bg);
+    color: var(--color-icon-tile);
+
+    svg {
+      inline-size: 47%;
+      block-size: 47%;
+    }
+  }
+
   /* The short text under a section title */
   .section-intro {
     max-inline-size: 40ch;

@@ -4,5 +4,149 @@
     "title": "Izrada sajtova, web dizajn",
     "titleHighlight": "i SEO optimizacija",
     "slogan": "Od sajta po meri do SEO optimizacije, hostinga i AI automatizacije: sve što vašoj firmi treba da je ljudi pronađu na internetu i da dobije više klijenata."
+  },
+  "guide": {
+    "title": "Šta vašoj firmi treba?",
+    "intro": "Izaberite situaciju koja vam najviše liči. Uz svaku su usluge koje je rešavaju.",
+    "goals": [
+      {
+        "label": "Nemam sajt",
+        "title": "Treba mi sajt koji donosi upite",
+        "text": "Od dizajna do objave: sajt koji se brzo otvara na telefonu, koji Google razume i koji vodi posetioca do poziva. Sajt od jedne stranice počinje od 100 €."
+      },
+      {
+        "label": "Imam sajt",
+        "title": "Imam sajt, ali me ne nalaze na Google-u",
+        "text": "Tehnički SEO, tekstovi koji odgovaraju na ono što ljudi kucaju i sređen Google Business profil. Ako je sajt previše star ili spor, predložiću redizajn."
+      },
+      {
+        "label": "Gubim vreme",
+        "title": "Svaki dan radim iste poslove za računarom",
+        "text": "Odgovori na upite, zakazivanja, prepisivanje u tabele. Povezujem alate koje već koristite da to rade sami."
+      },
+      {
+        "label": "Hoću sam",
+        "title": "Želim sam da napravim sajt uz AI",
+        "text": "Vi pravite sajt uz AI alate, a ja vas vodim jedan na jedan i proveravam brzinu, strukturu i SEO pre objave."
+      }
+    ]
+  },
+  "catalog": {
+    "webDesign": {
+      "title": "Web dizajn koji kreće od vašeg posla, ne od šablona",
+      "text": "Prvo crtam sajt za telefon, jer odatle dolazi većina posetilaca, pa ga širim na veće ekrane. Svaka stranica ima jasan sledeći korak: poziv, upit ili poruku. Boje i logo ostaju vaši.",
+      "points": [
+        "Dizajn prvo za telefon, pa za računar",
+        "Raspored koji vodi posetioca do poziva ili upita",
+        "Redizajn postojećeg sajta",
+        "Dizajn u skladu sa vašim logom i bojama"
+      ],
+      "more": "Više o web dizajnu",
+      "side": [
+        { "title": "Za koga je", "text": "Za firmu čiji sajt radi, ali izgleda staro ili ljudi na njemu ne nalaze ono što traže." },
+        { "title": "Šta dobijate", "text": "Izgled cele strane pre početka izrade, da ga vidite i odobrite pre nego što počnem da pišem kod." }
+      ]
+    },
+    "webDevelopment": {
+      "title": "Izrada sajtova za firme, od jedne stranice do online prodavnice",
+      "text": "Sajt pišem u kodu po meri kada su važni brzina i posebne funkcije, ili u WordPress-u kada želite sami da menjate tekstove i slike. U oba slučaja sajt se brzo otvara na telefonu i od prvog dana je spreman za Google.",
+      "points": [
+        "Sajt od jedne stranice i prezentacioni sajt firme",
+        "WordPress sajt koji sami uređujete",
+        "Online prodavnica (WooCommerce ili Shopify)",
+        "Web aplikacije po meri (React, Next.js, Astro)"
+      ],
+      "more": "Više o izradi web sajtova",
+      "side": [
+        { "title": "Za koga je", "text": "Za firmu koja nema sajt, ili ima stari sajt koji se sporo otvara i ne donosi upite." },
+        { "title": "Cena", "text": "Sajt od jedne stranice počinje od 100 €. Procenu za veći sajt dobijate u roku od 24 sata." }
+      ]
+    },
+    "seoOptimization": {
+      "title": "SEO optimizacija da vas pronađu ljudi iz vašeg grada",
+      "text": "Kada neko u Čačku ili Kraljevu na Google-u kuca ono čime se bavite, cilj je da vidi vašu firmu. Sređujem tehničku stranu sajta, tekstove stranica i Google Business profil, a promene pratimo u Search Console izveštajima. Prvo mesto ne obećavam, jer to niko ne može iskreno da obeća.",
+      "points": [
+        "Tehnički SEO i brzina sajta",
+        "Lokalni SEO za Čačak, Kraljevo, Gornji Milanovac i Kragujevac",
+        "Google Business profil i Google mape",
+        "Mesečni izveštaj iz Search Console-a"
+      ],
+      "more": "Više o SEO optimizaciji",
+      "side": [
+        { "title": "Za koga je", "text": "Za firmu koja ima sajt, ali je ne nalaze na Google-u, ili je konkurencija uvek iznad nje." },
+        { "title": "Može i bez novog sajta", "text": "SEO radim i na postojećem sajtu, ne morate da pravite novi." }
+      ]
+    },
+    "webHosting": {
+      "title": "Web hosting o kome ne morate da brinete",
+      "text": "Sajt postavljam na brz server i brinem o njemu: SSL sertifikat, rezervne kopije i mejl adrese na vašem domenu. Kada nešto ne radi, zovete mene, a ne podršku na drugom kraju sveta.",
+      "points": [
+        "SSL sertifikat i HTTPS",
+        "Redovne rezervne kopije",
+        "Mejl na vašem domenu, na primer info@vasafirma.rs",
+        "Prebacivanje postojećeg sajta i mejla"
+      ],
+      "more": "Više o web hostingu",
+      "side": [
+        { "title": "Za koga je", "text": "Za firmu koja ne želi da se bavi serverima, domenima i sertifikatima." },
+        { "title": "Hosting i izrada", "text": "Ako sajt hostujete kod mene, izrada košta manje." }
+      ]
+    },
+    "aiAutomation": {
+      "title": "AI automatizacija poslova koji se ponavljaju svaki dan",
+      "text": "Odgovaranje na iste upite, zakazivanje termina, prepisivanje podataka iz mejla u tabelu. Povezujem alate koje već koristite tako da se ti poslovi obavljaju sami, a vi samo proverite rezultat.",
+      "points": [
+        "Automatski odgovori na upite sa sajta",
+        "Zakazivanja i podsetnici za klijente",
+        "Povezivanje mejla, tabela i kalendara",
+        "Chatbot na sajtu koji zna vaše usluge"
+      ],
+      "more": "Više o AI automatizaciji",
+      "side": [
+        { "title": "Za koga je", "text": "Za vlasnika koji svaki dan gubi sat ili dva na isti posao za računarom." },
+        { "title": "Kako počinje", "text": "Opišete mi jedan posao koji vas najviše muči. Krećemo od njega." }
+      ]
+    },
+    "aiWebsiteCoaching": {
+      "title": "AI obuka: napravite sajt sami, uz proveru profesionalca",
+      "text": "AI alati za nekoliko minuta prikažu sajt na ekranu, ali ne znaju da li je brz, siguran i razumljiv Google-u. Radimo jedan na jedan, online: vi pravite sajt, a ja vam pokazujem šta da tražite od AI-ja i proveravam ono što on ne vidi.",
+      "points": [
+        "Rad jedan na jedan, online",
+        "Od prazne stranice do objavljenog sajta",
+        "Provera brzine, strukture i SEO-a",
+        "Kako da prepoznate loš kod koji je AI napisao"
+      ],
+      "more": "Više o AI obuci za izradu sajta",
+      "side": [
+        { "title": "Za koga je", "text": "Za preduzetnike koji žele sami da naprave i menjaju sajt, ali da bude urađen kako treba." }
+      ]
+    }
+  },
+  "areas": {
+    "title": "Izrada sajtova u Čačku, Kraljevu i Kragujevcu",
+    "paragraphs": [
+      "Sedište je u Čačku, a radim sa firmama iz Kraljeva, Gornjeg Milanovca, Kragujevca i cele Srbije. Veći deo saradnje ide online, pa za sastanak ne morate da putujete.",
+      "Kada radim lokalni SEO, sajt i Google Business profil podešavam za grad u kome radite, da vas pronađu kupci iz vaše okoline."
+    ],
+    "citiesLabel": "Gradovi u kojima radim",
+    "cities": ["Čačak", "Kraljevo", "Gornji Milanovac", "Kragujevac"],
+    "online": "cela Srbija, online"
+  },
+  "faq": {
+    "title": "Pitanja o uslugama",
+    "intro": "Odgovori pre prvog razgovora.",
+    "items": [
+      { "q": "Koja usluga mi treba ako tek počinjem?", "a": "Najčešće izrada sajta sa osnovnim SEO-om. Za firmu koja tek kreće obično je dovoljan sajt od jedne stranice ili manji prezentacioni sajt, a kasnije se dodaju stranice, blog ili prodavnica." },
+      { "q": "Mogu li da uzmem samo SEO, bez novog sajta?", "a": "Da. SEO radim i na postojećem sajtu. Prvo proverim sajt i Search Console, pa vam kažem šta se može popraviti, a šta traži veće izmene." },
+      { "q": "Da li hosting mora da bude kod vas?", "a": "Ne mora. Sajt mogu da postavim i na vaš hosting. Ako je hostovan kod mene, izrada košta manje, a o serveru, sertifikatu i kopijama brinem ja." },
+      { "q": "Da li mogu sam da menjam sadržaj sajta?", "a": "Na WordPress sajtu da: tekstove, slike i cene menjate sami. I sajt pisan u kodu može da dobije jednostavan panel za uređivanje (headless CMS, na primer Sanity), uz malo veće ulaganje. Bez panela izmene radim ja, a manje izmene su brzo gotove." },
+      { "q": "Šta mi treba za početak?", "a": "Logo, nekoliko fotografija i par rečenica o tome čime se bavite. Ako nemate tekstove, pomažem da ih napišete tako da ih razume i kupac i Google." },
+      { "q": "Da li održavate sajtove koje niste vi pravili?", "a": "Da. Pogledam sajt, kažem vam u kakvom je stanju i šta bi trebalo popraviti, pa se dogovorimo da li ga održavam ili je bolje napraviti novi." }
+    ]
+  },
+  "contactCta": {
+    "title": "Niste sigurni koja usluga vam treba?",
+    "text": "Opišite u nekoliko rečenica čime se bavite i šta vam smeta na sadašnjem sajtu, ako ga imate. Preporuku i procenu dobijate u roku od 24 sata.",
+    "button": "Zatražite besplatnu procenu"
   }
 }

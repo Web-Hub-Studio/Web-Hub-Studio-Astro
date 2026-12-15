@@ -113,6 +113,11 @@
   --color-why-icon-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
   --color-why-fact-value: var(--color-accent);
 
+  /* Contact CTA (Home): the last card before the footer */
+  --color-cta-card-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
+  --color-cta-card-glow-cyan: color-mix(in srgb, var(--color-secondary) 18%, transparent);
+  --color-cta-card-glow-lime: color-mix(in srgb, var(--color-cta) 12%, transparent);
+
   /* CTA accent (decided 2026-12-10): only for the main call to action
      (filled LinkBtn). Use sparingly: 1–2 elements per screen. */
   --color-cta: #a3e635; /* lime-400, 11.8:1 with the dark text on it */

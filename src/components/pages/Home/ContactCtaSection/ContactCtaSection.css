@@ -1,0 +1,34 @@
+@layer components {
+  .contact-cta-section {
+    padding-block: var(--space-8) var(--space-16);
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-light);
+
+    /* A card with two soft lights (cyan top-left, lime bottom-right): the
+       lime ties it to the button, the only lime thing on the screen */
+    .contact-cta-card {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-5);
+      padding: clamp(var(--space-10), 6vw, var(--space-16)) clamp(var(--space-5), 5vw, var(--space-16));
+      border: 1px solid var(--color-cta-card-border);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(50% 70% at 0% 0%, var(--color-cta-card-glow-cyan), transparent 70%),
+        radial-gradient(45% 60% at 100% 100%, var(--color-cta-card-glow-lime), transparent 70%),
+        var(--color-surface-darkest);
+      text-align: center;
+    }
+
+    .contact-cta-text {
+      max-inline-size: 58ch;
+      font-size: clamp(var(--fs-base), 0.9rem + 0.4vw, var(--fs-lg));
+      color: var(--color-text-muted);
+      text-wrap: balance;
+    }
+
+    .link-btn {
+      margin-block-start: var(--space-2);
+    }
+  }
+}

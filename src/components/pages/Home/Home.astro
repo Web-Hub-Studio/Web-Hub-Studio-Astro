@@ -12,6 +12,8 @@ import { getPath } from "@/i18n/slugs";
 import type { Lang } from "@/i18n/ui";
 import ProcessSection from "./ProcessSection/ProcessSection.astro";
 import WhyUsSection from "./WhyUsSection/WhyUsSection.astro";
+import FaqSection from "./FaqSection/FaqSection.astro";
+import ContactCtaSection from "./ContactCtaSection/ContactCtaSection.astro";
 
 interface Props {
   lang: Lang;
@@ -19,9 +21,22 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang).home;
+
+// FAQPage structured data, built from the same items the FAQ section shows
+// (Google requires the marked-up answers to be visible on the page)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: t.faq.items.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
 ---
 
 <BaseLayout pageId="home">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <PageHeader
     badge={t.header.badge}
     title={t.header.title}
@@ -44,4 +59,6 @@ const t = getTranslations(lang).home;
   <ProjectsSection lang={lang} />
   <ProcessSection lang={lang} />
   <WhyUsSection lang={lang} />
+  <FaqSection lang={lang} />
+  <ContactCtaSection lang={lang} />
 </BaseLayout>

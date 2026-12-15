@@ -111,5 +111,22 @@
       { "title": "Price before work starts", "desc": "You get an estimate within 24 hours of our call and know the full price before any work begins." },
       { "title": "Still here after launch", "desc": "Updates, hosting and fixes stay with me, so you always know who to call." }
     ]
+  },
+  "faq": {
+    "title": "Common questions about getting a website",
+    "intro": "Straight answers about price, timelines and Google, before we talk.",
+    "items": [
+      { "q": "How much does a website cost?", "a": "A one-page website starts at C$200. If your website is hosted with me, the build costs even less. For larger websites and online stores you get an estimate within 24 hours, and you know the full price before any work starts." },
+      { "q": "How long does it take to build a website?", "a": "It depends on the size of the project. A simple website is finished much faster than an online store or a web application. You get a clear timeline together with the estimate, before any work starts." },
+      { "q": "Will my website show up on Google?", "a": "Every website gets basic on-page SEO from day one: page titles, descriptions, headings, a sitemap and a connection to Google Search Console. Nobody can honestly promise first place, because Google decides the rankings. For stronger local results in Burlington, Oakville and Hamilton there is a separate SEO service." },
+      { "q": "Should I choose WordPress or a custom-coded website?", "a": "WordPress fits best if you want to change texts and photos yourself. A custom-coded website is faster and better for special features. I build both and recommend one based on your business and budget." },
+      { "q": "Can you redesign my existing website?", "a": "Yes. I can rebuild your current website or improve it: remove what slows it down, refresh the design and fix the SEO basics. You keep your domain." },
+      { "q": "Do you only work with businesses in Burlington?", "a": "No. I work with businesses in Burlington, Oakville, Mississauga, Hamilton and across the GTA. Most of the work happens online, so your location is never a problem." }
+    ]
+  },
+  "contactCta": {
+    "title": "Tell me what your business needs",
+    "text": "Web design and development for small businesses in Burlington, Oakville, Mississauga and Hamilton. Send a few lines about your business and you get an estimate within 24 hours.",
+    "button": "Get a free estimate"
   }
 }

@@ -5,6 +5,12 @@
     background-color: var(--color-surface-dark);
     color: var(--color-text-light);
 
+    /* The intro here is one long sentence (service + cities): wider than the
+       shared 40ch, so it sits on two balanced lines on larger screens */
+    .section-intro {
+      max-inline-size: 58ch;
+    }
+
     /* Phone/tablet: one column (about → facts → reasons).
        lg: about (2 parts) + facts (1 part) on top, reasons across below.
        grid-template-areas names the places, so the layout reads like a picture. */
@@ -30,7 +36,7 @@
     /* About tile: a soft light in the top-left corner, cyan border */
     .why-us-about {
       display: grid;
-      align-content: start;
+      align-content: center; /* the facts tile is taller on lg: center, no empty bottom */
       gap: var(--space-4);
       padding: clamp(var(--space-6), 4vw, var(--space-8));
       border: 1px solid var(--color-why-about-border);

@@ -111,5 +111,22 @@
       { "title": "Cena pre početka rada", "desc": "Procenu dobijate u roku od 24 sata posle razgovora i znate punu cenu pre nego što krene bilo kakav rad." },
       { "title": "Tu sam i posle objave", "desc": "Ažuriranja, hosting i popravke ostaju kod mene, pa uvek znate koga da pozovete." }
     ]
+  },
+  "faq": {
+    "title": "Česta pitanja o izradi sajta",
+    "intro": "Kratki odgovori o ceni, rokovima i Google-u, pre nego što se čujemo.",
+    "items": [
+      { "q": "Koliko košta izrada sajta?", "a": "Sajt od jedne stranice počinje od 100 €. Ako sajt hostujete kod mene, izrada košta još manje. Za veće sajtove i online prodavnice procenu dobijate u roku od 24 sata, i znate punu cenu pre nego što krene bilo kakav rad." },
+      { "q": "Koliko traje izrada sajta?", "a": "Zavisi od obima projekta. Jednostavan sajt je gotov mnogo brže od online prodavnice ili web aplikacije. Jasan rok dobijate zajedno sa procenom, pre početka rada." },
+      { "q": "Da li će se moj sajt pojaviti na Google-u?", "a": "Svaki sajt od prvog dana ima osnovni on-page SEO: naslove stranica, opise, podnaslove, mapu sajta i povezivanje sa Google Search Console. Prvo mesto niko ne može iskreno da obeća, jer rangiranje određuje Google. Za jače lokalne rezultate u Čačku, Kraljevu i Kragujevcu postoji posebna usluga SEO optimizacije." },
+      { "q": "WordPress ili sajt po meri, šta da izaberem?", "a": "WordPress je bolji izbor ako želite sami da menjate tekstove i slike. Sajt pisan po meri je brži i bolji za posebne funkcije. Radim oba i preporučiću ono što odgovara vašem poslu i budžetu." },
+      { "q": "Možete li da redizajnirate postojeći sajt?", "a": "Da. Mogu da napravim novi sajt umesto postojećeg ili da unapredim onaj koji imate: uklonim ono što ga usporava, osvežim dizajn i sredim osnove SEO-a. Domen ostaje vaš." },
+      { "q": "Da li radite samo sa firmama iz Čačka?", "a": "Ne. Radim sa firmama iz Čačka, Kraljeva, Gornjeg Milanovca, Kragujevca i cele Srbije. Veći deo saradnje ide online, pa lokacija nikad nije problem." }
+    ]
+  },
+  "contactCta": {
+    "title": "Recite mi šta vašoj firmi treba",
+    "text": "Izrada sajtova za male firme u Čačku, Kraljevu, Gornjem Milanovcu i Kragujevcu. Pošaljite nekoliko rečenica o svom poslu i procenu dobijate u roku od 24 sata.",
+    "button": "Zatražite besplatnu procenu"
   }
 }

@@ -8,6 +8,10 @@
 
     .process-layout {
       display: grid;
+      /* minmax(0, 1fr), not the default auto column: an auto column grows to
+         its widest unbreakable content (the window bar) and pushes the page
+         sideways on 280px phones; 0 lets the content shrink with the screen */
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-10) var(--space-12);
 
       @media (min-width: 1024px) {
@@ -173,6 +177,23 @@
       .process-section .process-pin {
         position: sticky;
         inset-block-start: calc(var(--nav-height-compact) - var(--space-16));
+      }
+
+      /* Phones: the square window is too tall to pin together with the
+         title. display: contents removes the pin's box, so the title scrolls
+         away under the nav and only the window + steps (.process-layout)
+         stick, right under the compact nav. Their sticky box is now the whole
+         track, so they stay pinned for the full story. */
+      @media (max-width: 639px) {
+        .process-section .process-pin {
+          display: contents;
+        }
+
+        .process-section .process-layout {
+          position: sticky;
+          inset-block-start: calc(var(--nav-height-compact) + var(--space-2));
+          row-gap: var(--space-5); /* window and step closer: both fit on 667px-high phones */
+        }
       }
 
       /* The window straightens up while it scrolls into view (before the pin) */

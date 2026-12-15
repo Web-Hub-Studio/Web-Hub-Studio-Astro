@@ -1,6 +1,6 @@
 ---
 import "./ProcessBrowser.css";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { getEntry } from "astro:content";
 import type { Lang } from "@/i18n/ui";
 import { getTranslations } from "@/i18n/utils";
@@ -17,6 +17,12 @@ const t = home.process;
 // swap the id when there is a Canadian small-business project
 const project = await getEntry("projects", "izo-decor-glass");
 const screenshot = project?.data.screenshot;
+// Phones get the square phone capture (art direction). <Picture /> only
+// switches formats and sizes, not the picture itself, so the phone version
+// is made with getImage() and added as a <source> with a media query.
+const screenshotMobile = project?.data.screenshotMobile
+  ? await getImage({ src: project.data.screenshotMobile, widths: [390, 780] })
+  : undefined;
 // Address for the bar, as people type it: no protocol, no trailing slash
 const address = project?.data.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
@@ -71,13 +77,18 @@ const codeLines: CodeLine[] = [
   </div>
   <div class="process-browser-body">
     {screenshot && (
-      <Image
-        class="process-browser-img"
-        src={screenshot}
-        widths={[480, 800, 1280]}
-        sizes="(min-width: 1024px) 50vw, 96vw"
-        alt=""
-      />
+      <picture class="process-browser-picture">
+        {screenshotMobile && (
+          <source media="(max-width: 639px)" srcset={screenshotMobile.srcSet.attribute} sizes="96vw" />
+        )}
+        <Image
+          class="process-browser-img"
+          src={screenshot}
+          widths={[480, 800, 1280]}
+          sizes="(min-width: 1024px) 50vw, 96vw"
+          alt=""
+        />
+      </picture>
     )}
     {/* Scenes stack over the body; a later one in the HTML lies on top, so the
         order is the reverse of the story: the chat (first) is last. */}
@@ -89,6 +100,8 @@ const codeLines: CodeLine[] = [
         <div class="process-wire-img"></div>
         <div class="process-wire-nav">
           <span class="process-wire-logo"></span>
+          {/* phone only: the hamburger button instead of the menu links */}
+          <span class="process-wire-menu"></span>
           <span class="process-wire-links">
             <span class="process-wire-line"></span>
             <span class="process-wire-line"></span>
@@ -100,6 +113,8 @@ const codeLines: CodeLine[] = [
         <div class="process-wire-banner">
           <span class="process-wire-line"></span>
         </div>
+        {/* phone only: the round chat button in the bottom-right corner */}
+        <div class="process-wire-bubble"></div>
         <div class="process-wire-title-box">
           <span class="process-wire-line process-wire-title"></span>
           <span class="process-wire-bar" data-bar="title"></span>

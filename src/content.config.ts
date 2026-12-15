@@ -24,6 +24,9 @@ const projects = defineCollection({
       // Plain desktop capture, 1280x800 (16/10), for the browser window in the
       // Home Process section. Optional: only projects shown there need it.
       screenshot: image().optional(),
+      // Phone capture, square (390x390 at 2x), for the same window on phones,
+      // where the window turns square so the scenes fit.
+      screenshotMobile: image().optional(),
       title: localized,
       summary: localized, // one sentence for cards
       alt: localized,

@@ -15,9 +15,24 @@
     text-transform: uppercase;
     color: var(--color-nav-text);
     font-weight: var(--fw-semibold);
+    /* blur layer behind the nav content. On a pseudo-element, because
+       backdrop-filter on .main-nav itself would become the containing block
+       of its fixed/absolute children (mega menu, phone panel). */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transition: opacity var(--duration-base) ease-in-out;
+    }
     &.is-scrolled,
     &:has(.nav-links:popover-open) {
       background-color: var(--color-nav-bg-scrolled);
+      &::before {
+        opacity: 1;
+      }
       block-size: var(--nav-height-compact);
       font-size: var(--fs-lg);
     }
@@ -104,7 +119,7 @@
       ); /* rest of the screen */
       border: 0;
       padding: var(--space-2) var(--space-5);
-      background-color: var(--color-nav-bg-scrolled);
+      background-color: var(--color-nav-panel-bg);
       color: inherit;
       flex-direction: column; /* also during the closing animation */
       /* closed state = where the closing animation ends */

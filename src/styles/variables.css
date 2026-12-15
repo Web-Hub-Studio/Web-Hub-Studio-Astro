@@ -23,12 +23,14 @@
 
   /* Components: what each part uses */
   --color-nav-bg: transparent;
-  --color-nav-bg-scrolled: var(--color-surface-dark);
+  /* nav and footer share the darkest color, so they stand apart from the sections */
+  --color-nav-bg-scrolled: color-mix(in srgb, var(--color-surface-darkest-solid) 85%, transparent); /* see-through, blurred below */
+  --color-nav-panel-bg: var(--color-surface-darkest-solid); /* phone menu panel: solid, it covers the page */
   --color-nav-text: var(--color-text-light);
   --color-nav-link-hover: var(--color-accent);
   --color-nav-link-active: var(--color-primary);
   --color-nav-divider: color-mix(in srgb, var(--color-text-muted) 15%, transparent);
-  --color-footer-bg: var(--color-surface-dark);
+  --color-footer-bg: var(--color-surface-darkest-solid);
   --color-footer-text: var(--color-text-light);
   --color-link-btn: var(--color-secondary);
   --color-link-btn-focus: #0e7490; /* old cyan-700 */

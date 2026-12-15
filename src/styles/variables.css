@@ -101,6 +101,18 @@
   --color-chip-dot: var(--color-cta); /* "all good" */
   --color-chip-value: var(--color-accent);
 
+  /* Why us (Home): about tile, facts, reason cards */
+  --color-why-card-bg: color-mix(in srgb, var(--color-text-muted) 5%, transparent);
+  --color-why-card-border: var(--color-divider);
+  --color-why-card-border-hover: color-mix(in srgb, var(--color-primary) 60%, transparent);
+  --color-why-card-glow: color-mix(in srgb, var(--color-primary) 25%, transparent); /* blurred light on hover */
+  --color-why-about-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
+  --color-why-about-glow: color-mix(in srgb, var(--color-secondary) 15%, transparent); /* corner light, logo shine */
+  --color-why-icon: var(--color-highlight);
+  --color-why-icon-bg: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+  --color-why-icon-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
+  --color-why-fact-value: var(--color-accent);
+
   /* CTA accent (decided 2026-12-10): only for the main call to action
      (filled LinkBtn). Use sparingly: 1–2 elements per screen. */
   --color-cta: #a3e635; /* lime-400, 11.8:1 with the dark text on it */

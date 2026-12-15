@@ -86,5 +86,30 @@
       "updatesTime": "Pre 2 dana",
       "updates": "Ažuriranja instalirana"
     }
+  },
+  "whyUs": {
+    "badge": "Zašto Web Hub Studio",
+    "title": "Razgovarate sa osobom koja piše kod",
+    "intro": "Izrada sajtova i web dizajn za male firme u Čačku, Kraljevu i Kragujevcu, bez prodajnog tima i posrednika.",
+    "about": [
+      "Web Hub Studio sam ja, Radojko, developer sa više od 5 godina iskustva u izradi sajtova i web aplikacija, uključujući rad u razvojnom timu jedne firme.",
+      "Ja odgovaram na vaše poruke, dizajniram stranice i pišem kod. Ako nešto ne radi, zovete istu osobu."
+    ],
+    "place": "Čačak, Srbija",
+    "cta": "Zakažite besplatan razgovor",
+    "facts": [
+      { "value": "5+ godina", "label": "pisanja koda za web" },
+      { "value": "Rad u timu", "label": "razvoj web aplikacije firme sa drugim developerima" },
+      { "value": "Full stack", "label": "frontend, backend i API-ji" }
+    ],
+    "stackLabel": "Tehnologije sa kojima radim",
+    "reasons": [
+      { "title": "Pričate direktno sa developerom", "desc": "Vaša pitanja idu pravo osobi koja pravi sajt, a ne prodavcu koji ih prenosi dalje." },
+      { "title": "Brz i na mobilnom internetu", "desc": "Stranice se brzo otvaraju i na telefonu sa slabim signalom, a Google može da pročita svaku reč." },
+      { "title": "Provereno na malim ekranima", "desc": "Svaku stranicu proverim na veličinama telefona pre nego što je vidite, sa dugmićima dovoljno velikim za palac." },
+      { "title": "Spreman za Google od objave", "desc": "Osnovni SEO je deo izrade: naslovi stranica, opisi i Search Console se podese pre nego što sajt ode uživo, a ne naplaćuju se kasnije kao dodatak." },
+      { "title": "Cena pre početka rada", "desc": "Procenu dobijate u roku od 24 sata posle razgovora i znate punu cenu pre nego što krene bilo kakav rad." },
+      { "title": "Tu sam i posle objave", "desc": "Ažuriranja, hosting i popravke ostaju kod mene, pa uvek znate koga da pozovete." }
+    ]
   }
 }

@@ -1,0 +1,230 @@
+@layer components {
+  /* One root class; every part is nested one level under it */
+  .why-us-section {
+    padding-block: var(--space-16);
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-light);
+
+    /* Phone/tablet: one column (about → facts → reasons).
+       lg: about (2 parts) + facts (1 part) on top, reasons across below.
+       grid-template-areas names the places, so the layout reads like a picture. */
+    .why-us-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+
+      @media (min-width: 1024px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+          "about about facts"
+          "reasons reasons reasons";
+
+        /* Named places only here: a grid-area name the grid doesn't define
+           would stack every tile in the same spot on small screens */
+        & > .why-us-about { grid-area: about; }
+        & > .why-us-facts { grid-area: facts; }
+        & > .why-us-reasons { grid-area: reasons; }
+      }
+    }
+
+    /* About tile: a soft light in the top-left corner, cyan border */
+    .why-us-about {
+      display: grid;
+      align-content: start;
+      gap: var(--space-4);
+      padding: clamp(var(--space-6), 4vw, var(--space-8));
+      border: 1px solid var(--color-why-about-border);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(60% 80% at 0% 0%, var(--color-why-about-glow), transparent 70%),
+        var(--color-why-card-bg);
+    }
+
+    .why-us-logo {
+      inline-size: auto;
+      block-size: 2.75rem;
+      filter: drop-shadow(0 0 1.1rem var(--color-why-about-glow));
+    }
+
+    .why-us-about-text {
+      max-inline-size: 60ch;
+      font-size: clamp(var(--fs-base), 0.95rem + 0.2vw, var(--fs-lg));
+    }
+
+    /* Place on the left, button on the right; they wrap on narrow screens */
+    .why-us-about-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3) var(--space-5);
+      margin-block-start: var(--space-2);
+    }
+
+    .why-us-place {
+      padding: var(--space-1) var(--space-3);
+      border: 1px solid var(--color-why-card-border);
+      border-radius: var(--radius-full);
+      font-size: var(--fs-sm);
+      color: var(--color-text-muted);
+    }
+
+    /* Facts tile: three short rows + the tool pills */
+    .why-us-facts {
+      display: grid;
+      align-content: start;
+      gap: var(--space-4);
+      padding: var(--space-6);
+      border: 1px solid var(--color-why-card-border);
+      border-radius: var(--radius-xl);
+      background-color: var(--color-why-card-bg);
+    }
+
+    .why-us-fact-list {
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    /* Value and label on one line when they fit, else the label wraps under */
+    .why-us-fact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-0-5) var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--color-why-card-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .why-us-fact-value {
+      font-family: var(--font-heading);
+      font-size: var(--fs-lg);
+      font-weight: var(--fw-bold);
+      color: var(--color-why-fact-value);
+    }
+
+    .why-us-fact-label {
+      font-size: var(--fs-sm);
+      color: var(--color-text-muted);
+    }
+
+    .why-us-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+
+      li {
+        padding: var(--space-1) var(--space-3);
+        border: 1px solid var(--color-why-icon-border);
+        border-radius: var(--radius-full);
+        background-color: var(--color-why-icon-bg);
+        font-size: var(--fs-xs);
+        font-weight: var(--fw-semibold);
+        color: var(--color-why-icon);
+      }
+    }
+
+    /* Six reasons: 1 column on phones, 2 from sm, 3 from lg */
+    .why-us-reasons {
+      display: grid;
+      gap: var(--space-4);
+
+      @media (min-width: 640px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @media (min-width: 1024px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* A reason card. On hover it lifts a little, the border lights up and a
+       blurred light (::before) fades in from the bottom-right corner. */
+    .why-us-reason {
+      position: relative;
+      overflow: hidden; /* keeps the blurred light inside the rounded card */
+      display: grid;
+      align-content: start;
+      gap: var(--space-3);
+      padding: var(--space-6);
+      border: 1px solid var(--color-why-card-border);
+      border-radius: var(--radius-card);
+      background-color: var(--color-why-card-bg);
+      transition:
+        translate var(--duration-base) ease,
+        border-color var(--duration-base) ease;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: auto -30% -50% auto;
+        inline-size: 14rem;
+        aspect-ratio: 1;
+        border-radius: var(--radius-full);
+        background-color: var(--color-why-card-glow);
+        filter: blur(3.5rem);
+        opacity: 0;
+        transition: opacity var(--duration-base) ease;
+        pointer-events: none;
+      }
+
+      &:hover {
+        translate: 0 calc(-1 * var(--space-1));
+        border-color: var(--color-why-card-border-hover);
+
+        &::before {
+          opacity: 1;
+        }
+      }
+    }
+
+    .why-us-reason-icon {
+      display: grid;
+      place-items: center;
+      inline-size: 3rem;
+      block-size: 3rem;
+      border: 1px solid var(--color-why-icon-border);
+      border-radius: var(--radius-lg);
+      background-color: var(--color-why-icon-bg);
+      color: var(--color-why-icon);
+
+      svg {
+        inline-size: 1.4rem;
+        block-size: 1.4rem;
+      }
+    }
+
+    .why-us-reason-title {
+      font-size: var(--fs-lg);
+      font-weight: var(--fw-bold);
+    }
+
+    .why-us-reason-desc {
+      font-size: var(--fs-sm);
+      color: var(--color-text-muted);
+    }
+  }
+
+  /* Tiles and cards fade up as they scroll into view (CSS only). Each element
+     follows its own position in the viewport (view()), so cards in a row come
+     one after another by themselves. Only with support and without reduced motion. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .why-us-section :is(.why-us-about, .why-us-facts, .why-us-reason) {
+        /* backwards, not both: after the reveal the animation lets go of
+           translate, so the hover lift still works (a held animation value
+           would beat the :hover rule) */
+        animation: why-us-reveal linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  @keyframes why-us-reveal {
+    from {
+      opacity: 0;
+      translate: 0 1.75rem;
+    }
+  }
+}

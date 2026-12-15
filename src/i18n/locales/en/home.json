@@ -86,5 +86,30 @@
       "updatesTime": "2 days ago",
       "updates": "Updates installed"
     }
+  },
+  "whyUs": {
+    "badge": "Why Web Hub Studio",
+    "title": "You talk to the person who writes the code",
+    "intro": "Web design and development for small businesses in Burlington, Oakville and Hamilton, with no sales team and no handoffs.",
+    "about": [
+      "Web Hub Studio is me, Radojko, a web developer with 5+ years of experience building websites and web apps, including work in an in-house development team.",
+      "I answer your emails, design your pages and write the code. If something breaks, you call the same person."
+    ],
+    "place": "Burlington, ON",
+    "cta": "Book a free call",
+    "facts": [
+      { "value": "5+ years", "label": "writing code for the web" },
+      { "value": "In-house team", "label": "worked on a company web app with other developers" },
+      { "value": "Full stack", "label": "frontend, backend and APIs" }
+    ],
+    "stackLabel": "Technologies I work with",
+    "reasons": [
+      { "title": "You talk to the developer", "desc": "Your questions go straight to the person building your site, not to a salesperson who passes them on." },
+      { "title": "Fast on mobile data", "desc": "Pages are built to open quickly on a phone with a weak signal, and Google can read every word on them." },
+      { "title": "Checked on small screens", "desc": "Every page is checked on phone sizes before you see it, with buttons big enough for a thumb." },
+      { "title": "Ready for Google at launch", "desc": "Basic SEO is part of the build: page titles, descriptions and Search Console are set up before the site goes live, not sold later as an extra." },
+      { "title": "Price before work starts", "desc": "You get an estimate within 24 hours of our call and know the full price before any work begins." },
+      { "title": "Still here after launch", "desc": "Updates, hosting and fixes stay with me, so you always know who to call." }
+    ]
   }
 }

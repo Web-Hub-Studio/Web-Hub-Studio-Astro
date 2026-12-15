@@ -1,0 +1,90 @@
+---
+// Home: why us + about me in ONE section (decided 2026-12-13), mockup variant
+// B2 (decided 2026-12-15). No photo: the studio logo stands in for it. No
+// resume-style job list: three short facts + the tech stack show the coding
+// background. The place line is per language (EN Burlington, SR Čačak).
+// Layout: about tile (2/3) + facts tile (1/3) on top, six reasons below.
+import "./WhyUsSection.css";
+import { Image } from "astro:assets";
+import Badge from "@/components/shared/Badge/Badge.astro";
+import LinkBtn from "@/components/shared/LinkBtn/LinkBtn.astro";
+import WhsLogo from "@/assets/images/logos/web-hub-studio-logo-light.png";
+import UserIcon from "@/assets/icons/user.svg";
+import ZapIcon from "@/assets/icons/zap.svg";
+import SmartphoneIcon from "@/assets/icons/smartphone.svg";
+import SearchIcon from "@/assets/icons/search.svg";
+import FileTextIcon from "@/assets/icons/file-text.svg";
+import ShieldCheckIcon from "@/assets/icons/shield-check.svg";
+import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang).home.whyUs;
+
+// One icon per reason, in the same order as `reasons` in the translation files
+// (talk to the developer, fast, small screens, Google, price, after launch).
+const reasonIcons = [UserIcon, ZapIcon, SmartphoneIcon, SearchIcon, FileTextIcon, ShieldCheckIcon];
+
+// Tool names, the same in both languages, so they live here and not in the
+// translation files.
+const stack = ["React", "TypeScript", "Angular", "Next.js", "Astro", "Node.js", ".NET Web API", "WordPress", "Shopify"];
+---
+
+<section class="why-us-section" aria-labelledby="whyUsSectionTitle">
+  <div class="container">
+    <header class="section-header">
+      <Badge>{t.badge}</Badge>
+      <h2 id="whyUsSectionTitle" class="section-title">{t.title}</h2>
+      <p class="section-intro">{t.intro}</p>
+    </header>
+
+    <div class="why-us-grid">
+      {/* About: the logo stands for the studio, the text says who is behind it */}
+      <article class="why-us-about">
+        <Image class="why-us-logo" src={WhsLogo} alt="Web Hub Studio" height={44} densities={[2]} />
+        {t.about.map((paragraph) => <p class="why-us-about-text">{paragraph}</p>)}
+        <div class="why-us-about-footer">
+          <p class="why-us-place">{t.place}</p>
+          <LinkBtn href={getPath("contact", lang)} variant="filled">
+            {t.cta}
+          </LinkBtn>
+        </div>
+      </article>
+
+      {/* Facts + stack: proof of the coding background, without a job list */}
+      <div class="why-us-facts">
+        <ul class="why-us-fact-list" role="list">
+          {t.facts.map(({ value, label }) => (
+            <li class="why-us-fact">
+              <strong class="why-us-fact-value">{value}</strong>
+              <span class="why-us-fact-label">{label}</span>
+            </li>
+          ))}
+        </ul>
+        <ul class="why-us-stack" role="list" aria-label={t.stackLabel}>
+          {stack.map((tool) => <li>{tool}</li>)}
+        </ul>
+      </div>
+
+      <ul class="why-us-reasons" role="list">
+        {t.reasons.map(({ title, desc }, i) => {
+          const Icon = reasonIcons[i];
+          return (
+            <li class="why-us-reason">
+              <span class="why-us-reason-icon" aria-hidden="true">
+                {Icon && <Icon />}
+              </span>
+              <h3 class="why-us-reason-title">{title}</h3>
+              <p class="why-us-reason-desc">{desc}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>

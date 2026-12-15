@@ -1,7 +1,7 @@
 /* 404 page. The `_` prefix keeps this file out of routing (Astro docs: "Excluding pages"). */
 @layer components {
   .not-found {
-    min-block-size: 100dvh;
+    min-block-size: 100svh; /* stable on phones, see PageHeader.css */
     display: grid;
     place-content: center;
     justify-items: center;

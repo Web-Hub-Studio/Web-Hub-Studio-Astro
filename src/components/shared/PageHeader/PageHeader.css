@@ -52,7 +52,10 @@
 
     /* Home: full screen height, a bit more space around the title */
     &[data-header-height="full"] {
-      min-block-size: 100dvh;
+      /* svh = the screen height with the browser bars shown. It never changes,
+         unlike dvh, which grows when the address bar hides on the first scroll
+         on phones and pushes the whole page down (the "jump"). */
+      min-block-size: 100svh;
 
       .title {
         margin-block: var(--space-10) var(--space-12);

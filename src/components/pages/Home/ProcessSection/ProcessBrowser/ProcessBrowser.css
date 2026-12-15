@@ -42,6 +42,22 @@
       background-color: var(--color-surface-darkest);
       font-size: var(--fs-sm);
       color: var(--color-text-muted);
+      display: grid; /* placeholder and address share one cell */
+
+      & > * {
+        grid-area: 1 / 1;
+        justify-self: start; /* as wide as the text, for the typing reveal */
+      }
+    }
+
+    /* The finished state (phone, reduced motion): the real address, no
+       placeholder. The scroll story shows the placeholder until step 4. */
+    .process-browser-url-placeholder {
+      opacity: 0;
+    }
+
+    .process-browser-url-address {
+      color: var(--color-text-light);
     }
 
     .process-browser-live {
@@ -75,9 +91,12 @@
       }
     }
 
-    /* Same ratio as the screenshots (1280x800 = 16/10) */
+    /* Same ratio as the screenshots (1280x800 = 16/10). The scenes are laid
+       over it, and its width is the measure for their sizes (cqi). */
     .process-browser-body {
+      position: relative;
       aspect-ratio: 16 / 10;
+      container-type: inline-size;
     }
 
     /* Fills the body like background-size: cover; if anything is cut, keep the top
@@ -88,6 +107,579 @@
       object-fit: cover;
       object-position: top;
     }
+
+    /* A scene covers the whole body, on top of the screenshot. Its font size
+       follows the window width (1.5cqi = 1.5% of the body), and every size
+       inside is in em, so the scene shrinks like a picture on small screens.
+       max(): never below 0.5rem (8px), or the text on phones is only dots. */
+    .process-scene {
+      position: absolute;
+      inset: 0;
+      padding: 1.25em;
+      font-size: max(1.5cqi, 0.5rem);
+      /* solid: the see-through window color let the screenshot shine through */
+      background-color: var(--color-surface-darkest-solid);
+    }
+
+    /* Scene 2: wireframe = a sketch of THIS screenshot (Izo Decor Glass,
+       1280×800), so the Launch wipe turns the sketch into the real page.
+       Every block is placed in % of the body, measured on the screenshot:
+       nav 0–10% high, hero picture below it, the vertical banner on the left,
+       the title box in the bottom-right quarter. */
+    .process-scene-wireframe {
+      padding: 0;
+    }
+
+    .process-wire {
+      position: relative;
+      block-size: 100%;
+
+      & > * {
+        position: absolute;
+      }
+    }
+
+    .process-wire-nav {
+      inset: 0 0 90% 0;
+      display: flex;
+      align-items: center;
+      padding-inline: 1.7%;
+      border-block-end: 1px dashed var(--color-wire-border);
+    }
+
+    .process-wire-logo {
+      inline-size: 17%;
+      block-size: 1.4em;
+      border-radius: 0.25em;
+      background-color: var(--color-wire-line);
+    }
+
+    /* Five menu items, from 30% to 90% of the width */
+    .process-wire-links {
+      display: flex;
+      gap: 4%;
+      inline-size: 60%;
+      margin-inline: auto 9.6%;
+
+      .process-wire-line {
+        flex: 1;
+      }
+    }
+
+    /* A line of text: a thin bar */
+    .process-wire-line {
+      block-size: 0.6em;
+      border-radius: var(--radius-full);
+      background-color: var(--color-wire-line);
+    }
+
+    /* Picture placeholder: the classic wireframe X. Two gradients draw the
+       diagonals: transparent, a 1px line in the middle, transparent again. */
+    .process-wire-img {
+      inset: 10% 0 0 0;
+      background:
+        linear-gradient(to top right, transparent calc(50% - 0.5px), var(--color-wire-border) 50%, transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--color-wire-border) 50%, transparent calc(50% + 0.5px)),
+        var(--color-wire-fill);
+    }
+
+    /* Vertical banner on the left with the name written top to bottom */
+    .process-wire-banner {
+      inset: 22.5% auto 0 3.5%;
+      inline-size: 9.2%;
+      border: 1px dashed var(--color-wire-border);
+      border-block-end: 0;
+      background-color: var(--color-surface-darkest-solid);
+
+      .process-wire-line {
+        position: absolute;
+        inset: 6% 33% 17% 32%;
+        block-size: auto;
+      }
+    }
+
+    /* Title box in the bottom-right quarter: title, an accent bar on its
+       right, then the subtitle with a bar on its left */
+    .process-wire-title-box {
+      inset: 60% 0 0 50%;
+      border: 1px dashed var(--color-wire-border);
+      border-inline-end: 0;
+      border-block-end: 0;
+      background-color: var(--color-surface-darkest-solid);
+
+      & > * {
+        position: absolute;
+      }
+    }
+
+    .process-wire-title {
+      inset: 15.6% auto auto 6.7%;
+      inline-size: 83.6%;
+      block-size: 17%;
+    }
+
+    .process-wire-subtitle {
+      inset: 53% auto auto 12%;
+      inline-size: 52%;
+      block-size: 9.4%;
+    }
+
+    .process-wire-bar {
+      inline-size: 0.35em;
+      border-radius: var(--radius-full);
+      background-color: var(--color-wire-border);
+
+      &[data-bar="title"] {
+        inset: 7.8% auto auto 96.6%;
+        block-size: 33%;
+      }
+
+      &[data-bar="subtitle"] {
+        inset: 43.7% auto auto 7.5%;
+        block-size: 27%;
+      }
+    }
+
+    /* Scene 3: code editor over the whole body (no padding: the editor is the
+       window's content, like an IDE in full screen) */
+    .process-scene-code {
+      padding: 0;
+      background-color: var(--color-code-bg);
+    }
+
+    .process-code {
+      block-size: 100%;
+      font-family: var(--font-mono);
+    }
+
+    /* File tab on top of the editor */
+    .process-code-tab {
+      display: block;
+      padding: 0.6em 1.2em;
+      border-block-end: 1px solid var(--color-code-border);
+      font-size: 0.85em;
+      color: var(--color-code-punct);
+    }
+
+    /* Lines are counted by a CSS counter: no numbers in the HTML */
+    .process-code-lines {
+      display: grid;
+      padding-block: 1em;
+      counter-reset: code-line;
+      line-height: 1.6;
+    }
+
+    .process-code-line {
+      justify-self: start; /* as wide as its text, so the typing reveal has no empty run */
+      white-space: pre; /* keeps the indent spaces */
+      color: var(--color-code-text);
+
+      /* Line number in a fixed-width gutter on the left; it also keeps the
+         empty line 5 one line tall */
+      &::before {
+        counter-increment: code-line;
+        content: counter(code-line);
+        display: inline-block;
+        inline-size: 3em;
+        padding-inline-end: 1.2em;
+        text-align: end;
+        color: var(--color-code-gutter);
+      }
+    }
+
+    /* Syntax colors, one per kind of piece (data-token in the markup) */
+    [data-token="fence"] { color: var(--color-code-gutter); }
+    [data-token="keyword"] { color: var(--color-code-keyword); }
+    [data-token="string"] { color: var(--color-code-string); }
+    [data-token="tag"] { color: var(--color-code-tag); }
+    [data-token="attr"] { color: var(--color-code-attr); }
+    [data-token="punct"] { color: var(--color-code-punct); }
+
+    /* Without the scroll story (reduced motion, browsers without
+       scroll-driven animations) the window shows the END of the
+       story: the finished site with its status cards. The story scenes
+       (chat, wireframe, code) are hidden here and shown again inside the
+       scroll wrapper below. visibility, not display: their own display
+       (flex, grid) stays untouched. */
+    .process-scene:not(.process-scene-chips) {
+      visibility: hidden;
+    }
+
+    /* Scene 5: status cards over the finished site. The scene is
+       see-through, so the screenshot stays visible around the cards.
+       The two quiet cards step aside on phones. */
+    .process-scene-chips {
+      background-color: transparent;
+      pointer-events: none;
+
+      @media (max-width: 639px) {
+        /* below sm */
+        .process-chip:is([data-chip="backup"], [data-chip="updates"]) {
+          display: none;
+        }
+      }
+    }
+
+    .process-chips {
+      position: relative;
+      block-size: 100%;
+    }
+
+    /* A card: a green "all good" dot on the left, label + time/value on the right.
+       Frosted glass: half see-through background + backdrop-filter blur, so
+       the site behind stays recognizable but the text is readable. */
+    .process-chip {
+      position: absolute;
+      display: grid;
+      row-gap: 0.15em;
+      padding: 0.8em 1.1em 0.8em 2.4em; /* room on the left for the dot */
+      border: 1px solid var(--color-chip-border);
+      border-radius: 0.75em;
+      background-color: var(--color-chip-bg);
+      backdrop-filter: blur(0.5em);
+      box-shadow: var(--shadow-xl);
+
+      /* Places measured on the screenshot: over the glass picture, away from
+         the vertical banner (left) and the title box (bottom right) */
+      &[data-chip="uptime"] {
+        inset: 18% 6% auto auto;
+      }
+
+      &[data-chip="speed"] {
+        inset: 17% auto auto 17%;
+      }
+
+      &[data-chip="backup"] {
+        inset: 44% auto auto 26%;
+      }
+
+      &[data-chip="updates"] {
+        inset: auto auto 9% 22%;
+      }
+
+      &[data-chip="indexed"] {
+        inset: 40% 7% auto auto;
+      }
+
+      /* The dot with a soft glow, centered on the left for any number of
+         text rows (2 or 3) */
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: 1.1em;
+        translate: 0 -50%;
+        inline-size: 0.6em;
+        aspect-ratio: 1;
+        border-radius: var(--radius-full);
+        background-color: var(--color-chip-dot);
+        box-shadow: 0 0 0.6em var(--color-chip-dot);
+      }
+    }
+
+    .process-chip-label {
+      font-weight: var(--fw-semibold);
+      color: var(--color-text-light);
+    }
+
+    .process-chip-meta {
+      font-size: 0.85em;
+      color: var(--color-text-muted);
+    }
+
+    .process-chip-value {
+      font-family: var(--font-heading);
+      font-size: 1.6em;
+      font-weight: var(--fw-bold);
+      line-height: 1.1;
+      color: var(--color-chip-value);
+    }
+
+    /* Scene 1: messages start near the top of the window, a bit lower than
+       the side padding */
+    .process-scene-chat {
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+      padding-block-start: 4.5em;
+
+      @media (max-width: 639px) {
+        /* below sm: the 8px minimum makes the chat taller, so less room on top */
+        padding-block-start: 1.25em;
+      }
+    }
+
+    .process-chat {
+      display: grid;
+      gap: 0.75em;
+    }
+
+    /* Client on the left, studio on the right (data-from in the markup) */
+    .process-chat-message {
+      display: grid;
+      gap: 0.3em;
+      max-inline-size: 78%;
+      justify-items: start;
+
+      &[data-from="studio"] {
+        justify-self: end;
+        justify-items: end;
+      }
+    }
+
+    .process-chat-name {
+      font-size: 0.75em;
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0.04em;
+      color: var(--color-chat-name);
+
+      [data-from="studio"] > & {
+        color: var(--color-chat-studio-name);
+      }
+    }
+
+    /* Bubble; the corner nearest the speaker is sharp, like a speech tail */
+    .process-chat-text {
+      padding: 0.6em 0.9em;
+      border: 1px solid transparent;
+      border-radius: 1em;
+      border-end-start-radius: 0.25em;
+      background-color: var(--color-chat-client-bg);
+      line-height: 1.4;
+
+      [data-from="studio"] > & {
+        border-color: var(--color-chat-studio-border);
+        border-end-start-radius: 1em;
+        border-end-end-radius: 0.25em;
+        background-color: var(--color-chat-studio-bg);
+      }
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .process-browser .process-chat-message:nth-child(2) {
+        --m: 1;
+      }
+      .process-browser .process-chat-message:nth-child(3) {
+        --m: 2;
+      }
+      .process-browser .process-chat-message:nth-child(4) {
+        --m: 3;
+      }
+
+      .process-browser .process-chat-message {
+        --m: 0;
+        animation-name: chat-message-in;
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
+        animation-timeline: --process;
+        animation-range: contain calc(var(--m) * 4% - 5%) contain
+          calc(var(--m) * 4% + 5%);
+      }
+
+      /* The story scenes are back (hidden outside the story, see above).
+         Same selector as there, so this later rule wins. */
+      .process-browser .process-scene:not(.process-scene-chips) {
+        visibility: visible;
+      }
+
+      /* Scroll ranges of the scanner wipes, in ONE place: the cut and the line
+         read the same value, so they can't drift apart.
+         Steps: 1 = 0–20%, 2 = 20–40%, 3 = 40–60%, 4 = 60–80%, 5 = 80–100% */
+      .process-browser {
+        --wipe-1: contain 22% contain 36%; /* down: chat → wireframe */
+        --wipe-2: contain 40% contain 52%; /* up: wireframe → code */
+        --wipe-3: contain 64% contain 75%; /* left → right: code → the real site (step 4) */
+      }
+
+      /* At the end of step 1 the chat is cut away from the top down */
+      .process-browser .process-scene-chat {
+        animation-name: scene-wipe-out;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --process;
+        animation-range: var(--wipe-1);
+      }
+
+      /* The editor: uncovered from the bottom up at the start of step 3,
+         cut away from left to right in step 4. Two animations on the same
+         property, so each one fills only on its own side: the 1st keeps the
+         editor hidden BEFORE wipe 2 (backwards), the 2nd keeps it cut AFTER
+         wipe 3 (forwards). In between, neither applies: editor fully visible. */
+      .process-browser .process-scene-code {
+        animation-name: scene-wipe-in-up, scene-wipe-out-x;
+        animation-timing-function: linear;
+        animation-fill-mode: backwards, forwards;
+        animation-timeline: --process;
+        animation-range: var(--wipe-2), var(--wipe-3);
+      }
+
+      /* The wireframe goes with the editor in wipe 3 (it lies under it), so
+         the screenshot under both is uncovered */
+      .process-browser .process-scene-wireframe {
+        animation-name: scene-wipe-out-x;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --process;
+        animation-range: var(--wipe-3);
+      }
+
+      /* Each code line is typed right behind the scanner line as it goes up
+         through wipe 2 (40–52%), so the bottom lines come first. Line --l sits
+         at about (4.1em + --l × 1.6em) of the 41.7em-high body; the scanner
+         passes height y at 52% − 12% × y, so line --l starts at
+         50.8% − --l × 0.46% and is typed over 1.2%. steps() moves in jumps
+         instead of smoothly, like letters appearing. */
+      .process-browser .process-code-line {
+        --l: 0;
+        animation-name: type-in;
+        animation-timing-function: steps(8, end);
+        animation-fill-mode: both;
+        animation-timeline: --process;
+        animation-range: contain calc(50.8% - var(--l) * 0.46%) contain calc(52% - var(--l) * 0.46%);
+      }
+      .process-browser .process-code-line:nth-child(2) { --l: 1; }
+      .process-browser .process-code-line:nth-child(3) { --l: 2; }
+      .process-browser .process-code-line:nth-child(4) { --l: 3; }
+      .process-browser .process-code-line:nth-child(5) { --l: 4; }
+      .process-browser .process-code-line:nth-child(6) { --l: 5; }
+      .process-browser .process-code-line:nth-child(7) { --l: 6; }
+      .process-browser .process-code-line:nth-child(8) { --l: 7; }
+      .process-browser .process-code-line:nth-child(9) { --l: 8; }
+      .process-browser .process-code-line:nth-child(10) { --l: 9; }
+      .process-browser .process-code-line:nth-child(11) { --l: 10; }
+      .process-browser .process-code-line:nth-child(12) { --l: 11; }
+      .process-browser .process-code-line:nth-child(13) { --l: 12; }
+      .process-browser .process-code-line:nth-child(14) { --l: 13; }
+      .process-browser .process-code-line:nth-child(15) { --l: 14; }
+      .process-browser .process-code-line:nth-child(16) { --l: 15; }
+      .process-browser .process-code-line:nth-child(17) { --l: 16; }
+      .process-browser .process-code-line:nth-child(18) { --l: 17; }
+      .process-browser .process-code-line:nth-child(19) { --l: 18; }
+      .process-browser .process-code-line:nth-child(20) { --l: 19; }
+      .process-browser .process-code-line:nth-child(21) { --l: 20; }
+
+      /* The wipe line: the bottom edge of a body-sized layer, moved with the cut */
+      .process-browser .process-browser-body::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+  /* 1. the line: 2px at the bottom */
+          linear-gradient(to right, var(--color-highlight), var(--color-cta))
+            bottom / 100% 2px no-repeat,
+          /* 2. soft light trail above it, fading upward */
+            linear-gradient(
+              to top,
+              color-mix(in srgb, var(--color-highlight) 18%, transparent),
+              transparent
+            )
+            bottom / 100% 3em no-repeat;
+        filter: drop-shadow(0 0 6px var(--color-highlight));
+        opacity: 0; /* hidden between the wipes */
+        /* ONE line, one animation per wipe (lists, matched by position):
+           1st = down with wipe 1, 2nd = the same keyframes played backwards
+           (up) with wipe 2. No fill: with "both", the 2nd animation's start
+           frame would cover the 1st all the time; without it, the line just
+           falls back to opacity 0 between the wipes. */
+        animation-name: wipe-line, wipe-line;
+        animation-direction: normal, reverse;
+        animation-timing-function: linear;
+        animation-fill-mode: none;
+        animation-timeline: --process;
+        animation-range: var(--wipe-1), var(--wipe-2);
+      }
+
+      /* Wipe 3 (Launch) runs sideways, so it needs a standing line: the same
+         idea turned 90°, on the body's other pseudo-element. The line is the
+         RIGHT edge of a body-sized layer, moved from the left edge to the right.
+         ::before comes first in the body, under the scenes, so z-index: 1
+         lifts it above them (the scenes have no z-index). */
+      .process-browser .process-browser-body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          /* 1. the line: 2px at the right edge */
+          linear-gradient(var(--color-highlight), var(--color-cta))
+            right / 2px 100% no-repeat,
+          /* 2. soft light trail behind it, fading to the left */
+          linear-gradient(
+              to left,
+              color-mix(in srgb, var(--color-highlight) 18%, transparent),
+              transparent
+            )
+            right / 3em 100% no-repeat;
+        filter: drop-shadow(0 0 6px var(--color-highlight));
+        opacity: 0;
+        animation-name: wipe-line-x;
+        animation-timing-function: linear;
+        animation-fill-mode: none;
+        animation-timeline: --process;
+        animation-range: var(--wipe-3);
+      }
+
+      /* Step 4, Launch: the placeholder in the bar goes away (60–61%), the
+         address is typed (61–64%, same reveal as the code lines), and right
+         after it the page loads: wipe 3 starts at 64% */
+      .process-browser .process-browser-url-placeholder {
+        opacity: 1;
+        animation-name: fade-out;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --process;
+        animation-range: contain 60% contain 61%;
+      }
+
+      .process-browser .process-browser-url-address {
+        animation-name: type-in;
+        animation-timing-function: steps(16, end);
+        animation-fill-mode: both;
+        animation-timeline: --process;
+        animation-range: contain 61% contain 64%;
+      }
+
+      /* After the page has loaded (wipe 3), the site is "Live" */
+      .process-browser .process-browser-live {
+        animation-name: live-on;
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
+        animation-timeline: --process;
+        animation-range: contain 76% contain 79%;
+      }
+
+      /* Step 5, Support (80–100%): the cards pop in one by one (--c), then
+         keep floating. Two animations, two timelines: the pop follows the
+         scroll, the float follows the clock ("auto" = time) and never ends.
+         They change different properties (opacity + scale vs translate), so
+         they don't fight. --c = card number; the delay staggers the floats. */
+      .process-browser .process-chip {
+        --c: 0;
+        animation-name: chip-in, chip-float;
+        animation-timing-function: ease-out, ease-in-out;
+        animation-fill-mode: both, none;
+        animation-timeline: --process, auto;
+        animation-range: contain calc(81% + var(--c) * 4%) contain calc(84% + var(--c) * 4%), normal;
+        animation-duration: auto, 4s;
+        animation-iteration-count: 1, infinite;
+        animation-direction: normal, alternate;
+        animation-delay: 0s, calc(var(--c) * -1.3s);
+      }
+      .process-browser .process-chip:nth-child(2) { --c: 1; }
+      .process-browser .process-chip:nth-child(3) { --c: 2; }
+      .process-browser .process-chip:nth-child(4) { --c: 3; }
+
+      /* The Search Console card comes earlier, at the end of step 4, right
+         after "Live" (only the scroll range changes; the float keeps going) */
+      .process-browser .process-chip[data-chip="indexed"] {
+        --c: 4;
+        animation-range: contain 78% contain 81%, normal;
+      }
+    }
   }
 
   /* Top level: @keyframes can't be nested inside a selector */
@@ -97,6 +689,119 @@
     to {
       box-shadow: 0 0 0 8px
         color-mix(in srgb, var(--color-accent) 0%, transparent);
+    }
+  }
+
+  @keyframes chat-message-in {
+    from {
+      opacity: 0;
+      translate: 0 1em;
+    }
+  }
+
+  /* A scene is cut away from the top down (both ends in the same form,
+     "none" can't be animated to a shape) */
+  @keyframes scene-wipe-out {
+    from {
+      clip-path: inset(0 0 0 0);
+    }
+    to {
+      clip-path: inset(100% 0 0 0);
+    }
+  }
+
+  /* A scene is cut away from left to right: the left cut grows */
+  @keyframes scene-wipe-out-x {
+    from {
+      clip-path: inset(0 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+
+  /* A scene is uncovered from the bottom up: the top cut shrinks to 0 */
+  @keyframes scene-wipe-in-up {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* Typing: text revealed from left to right (the right cut shrinks);
+     code lines and the address */
+  @keyframes type-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes wipe-line {
+    from {
+      translate: 0 -100%;
+      opacity: 0;
+    }
+    10%,
+    90% {
+      opacity: 1;
+    }
+    to {
+      translate: 0 0;
+      opacity: 0;
+    }
+  }
+
+  /* The sideways line: from the left edge to the right edge */
+  @keyframes wipe-line-x {
+    from {
+      translate: -100% 0;
+      opacity: 0;
+    }
+    10%,
+    90% {
+      opacity: 1;
+    }
+    to {
+      translate: 0 0;
+      opacity: 0;
+    }
+  }
+
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* A status card pops in */
+  @keyframes chip-in {
+    from {
+      opacity: 0;
+      scale: 0.85;
+    }
+  }
+
+  /* A status card floats up and down, slowly (alternate plays it back) */
+  @keyframes chip-float {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 -0.6em;
+    }
+  }
+
+  /* "Live" appears with a small pop */
+  @keyframes live-on {
+    from {
+      opacity: 0;
+      scale: 0.8;
     }
   }
 }

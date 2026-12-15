@@ -13,15 +13,60 @@ const { lang } = Astro.props;
 const { home } = getTranslations(lang);
 const t = home.process;
 
-const projectId = lang === "sr" ? "izo-decor-glass" : "travels-with-drea";
-const project = await getEntry("projects", projectId);
+// Same small-business project on both languages (decided 2026-12-15);
+// swap the id when there is a Canadian small-business project
+const project = await getEntry("projects", "izo-decor-glass");
 const screenshot = project?.data.screenshot;
+// Address for the bar, as people type it: no protocol, no trailing slash
+const address = project?.data.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+// Scene 5 (step "Support"): numbers on the cards, the same in both languages,
+// so they live here and not in the translation files. pageSpeedScore: the
+// mobile Performance score of the project's site (PageSpeed Insights);
+// update it when the project changes.
+const uptime = "99.9%";
+const pageSpeedScore = "100";
+
+// Scene 3 (step "Build"): a short Astro page for the project, as code.
+// Each line is a list of [kind, text] pieces; the kind sets the color in CSS
+// (data-token). Code, not copy, so it is the same in both languages.
+type TokenKind = "fence" | "keyword" | "plain" | "string" | "tag" | "attr" | "punct";
+type CodeLine = [TokenKind, string][];
+
+const codeLines: CodeLine[] = [
+  [["fence", "---"]],
+  [["keyword", "import "], ["plain", "Layout "], ["keyword", "from "], ["string", '"@/layouts/Layout.astro"'], ["punct", ";"]],
+  [["keyword", "import "], ["plain", "Hero "], ["keyword", "from "], ["string", '"@/components/Hero.astro"'], ["punct", ";"]],
+  [["keyword", "import "], ["plain", "Services "], ["keyword", "from "], ["string", '"@/components/Services.astro"'], ["punct", ";"]],
+  [["keyword", "import "], ["plain", "heroImage "], ["keyword", "from "], ["string", '"@/assets/glass.webp"'], ["punct", ";"]],
+  [["keyword", "import "], ["punct", "{ "], ["plain", "getCollection "], ["punct", "} "], ["keyword", "from "], ["string", '"astro:content"'], ["punct", ";"]],
+  [],
+  [["keyword", "const "], ["plain", "services "], ["punct", "= "], ["keyword", "await "], ["plain", "getCollection"], ["punct", "("], ["string", '"services"'], ["punct", ");"]],
+  [["fence", "---"]],
+  [],
+  [["punct", "<"], ["tag", "Layout "], ["attr", "title"], ["punct", "="], ["string", '"Izo Decor Glass"'], ["punct", ">"]],
+  [["plain", "  "], ["punct", "<"], ["tag", "Nav "], ["punct", "/>"]],
+  [["plain", "  "], ["punct", "<"], ["tag", "Hero"]],
+  [["plain", "    "], ["attr", "image"], ["punct", "={"], ["plain", "heroImage"], ["punct", "}"]],
+  [["plain", "    "], ["attr", "cta"], ["punct", "="], ["string", '"/kontakt"']],
+  [["plain", "  "], ["punct", "/>"]],
+  [["plain", "  "], ["punct", "<"], ["tag", "Services "], ["attr", "items"], ["punct", "={"], ["plain", "services"], ["punct", "} "], ["attr", "columns"], ["punct", "={"], ["plain", "3"], ["punct", "} />"]],
+  [["plain", "  "], ["punct", "<"], ["tag", "Gallery "], ["punct", "/>"]],
+  [["plain", "  "], ["punct", "<"], ["tag", "Contact "], ["punct", "/>"]],
+  [["plain", "  "], ["punct", "<"], ["tag", "Footer "], ["punct", "/>"]],
+  [["punct", "</"], ["tag", "Layout"], ["punct", ">"]],
+];
 ---
 
 <div class="process-browser">
   <div class="process-browser-bar">
     <span class="process-browser-dots"></span>
-    <span class="process-browser-url">{t.browser.newProject}</span>
+    {/* Placeholder and address in the same cell: the address is typed over
+        the placeholder at the start of step 4 */}
+    <span class="process-browser-url">
+      <span class="process-browser-url-placeholder">{t.browser.newProject}</span>
+      {address && <span class="process-browser-url-address">{address}</span>}
+    </span>
     <span class="process-browser-live">{t.browser.live}</span>
   </div>
   <div class="process-browser-body">
@@ -34,5 +79,90 @@ const screenshot = project?.data.screenshot;
         alt=""
       />
     )}
+    {/* Scenes stack over the body; a later one in the HTML lies on top, so the
+        order is the reverse of the story: the chat (first) is last. */}
+
+    {/* Scene 2 (step "Plan & design"): a wireframe of the project's page,
+        grey blocks only, no text, laid out like the screenshot under it */}
+    <div class="process-scene process-scene-wireframe">
+      <div class="process-wire">
+        <div class="process-wire-img"></div>
+        <div class="process-wire-nav">
+          <span class="process-wire-logo"></span>
+          <span class="process-wire-links">
+            <span class="process-wire-line"></span>
+            <span class="process-wire-line"></span>
+            <span class="process-wire-line"></span>
+            <span class="process-wire-line"></span>
+            <span class="process-wire-line"></span>
+          </span>
+        </div>
+        <div class="process-wire-banner">
+          <span class="process-wire-line"></span>
+        </div>
+        <div class="process-wire-title-box">
+          <span class="process-wire-line process-wire-title"></span>
+          <span class="process-wire-bar" data-bar="title"></span>
+          <span class="process-wire-bar" data-bar="subtitle"></span>
+          <span class="process-wire-line process-wire-subtitle"></span>
+        </div>
+      </div>
+    </div>
+
+    {/* Scene 3 (step "Build"): a code editor over the whole window; the
+        scanner line uncovers it from the bottom up, then the lines are typed */}
+    <div class="process-scene process-scene-code">
+      <div class="process-code">
+        <span class="process-code-tab">index.astro</span>
+        <code class="process-code-lines">
+          {codeLines.map((line) => (
+            <span class="process-code-line">{line.map(([kind, text]) => <span data-token={kind}>{text}</span>)}</span>
+          ))}
+        </code>
+      </div>
+    </div>
+
+    {/* Scene 5 (step "Support"): status cards floating over the finished
+        site. The scene is see-through; each card has its own place (data-chip). */}
+    <div class="process-scene process-scene-chips">
+      <ul class="process-chips">
+        <li class="process-chip" data-chip="uptime">
+          <span class="process-chip-label">{t.chips.uptime}</span>
+          <span class="process-chip-value">{uptime}</span>
+        </li>
+        <li class="process-chip" data-chip="speed">
+          <span class="process-chip-label">{t.chips.pageSpeed}</span>
+          <span class="process-chip-value">{pageSpeedScore}</span>
+          <span class="process-chip-meta">{t.chips.performance}</span>
+        </li>
+        <li class="process-chip" data-chip="backup">
+          <span class="process-chip-label">{t.chips.backup}</span>
+          <span class="process-chip-meta">{t.chips.backupTime}</span>
+        </li>
+        <li class="process-chip" data-chip="updates">
+          <span class="process-chip-label">{t.chips.updates}</span>
+          <span class="process-chip-meta">{t.chips.updatesTime}</span>
+        </li>
+        {/* Shown already in step 4 (Launch): the site is connected to Search Console */}
+        <li class="process-chip" data-chip="indexed">
+          <span class="process-chip-label">{t.chips.searchConsole}</span>
+          <span class="process-chip-meta">{t.chips.indexed}</span>
+        </li>
+      </ul>
+    </div>
+
+    {/* Scene 1 (step "Let's talk"): a short chat */}
+    <div class="process-scene process-scene-chat">
+      <ol class="process-chat">
+        {t.chat.messages.map((message) => (
+          <li class="process-chat-message" data-from={message.from}>
+            <span class="process-chat-name">
+              {message.from === "studio" ? t.chat.studio : t.chat.client}
+            </span>
+            <p class="process-chat-text">{message.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </div>

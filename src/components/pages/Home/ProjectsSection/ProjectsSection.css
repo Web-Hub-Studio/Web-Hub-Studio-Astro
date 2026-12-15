@@ -17,10 +17,15 @@
       max-inline-size: 36rem; /* one column: keep cards from getting huge on tablets */
       margin-inline: auto;
 
+      @media (min-width: 768px) {
+        /* md (tablets): the cards turn sideways (see .project-card), so they
+           can use the full width instead of a narrow column */
+        max-inline-size: none;
+      }
+
       @media (min-width: 1024px) {
         /* lg: three in a row */
         grid-template-columns: repeat(3, 1fr);
-        max-inline-size: none;
       }
 
       > li {
@@ -44,6 +49,22 @@
         translate var(--duration-base) ease,
         border-color var(--duration-base) ease,
         box-shadow var(--duration-base) ease;
+
+      @media (min-width: 768px) and (max-width: 1023px) {
+        /* md only (tablets): screenshot left, text right; three short rows
+           instead of three tall cards. From lg the cards stand in a row again. */
+        flex-direction: row;
+        align-items: center;
+
+        .project-card-window {
+          flex: 1 1 55%;
+          align-self: stretch;
+        }
+
+        .project-card-body {
+          flex: 1 1 45%;
+        }
+      }
 
       &:is(:hover, :focus-visible) {
         translate: 0 -0.5rem;

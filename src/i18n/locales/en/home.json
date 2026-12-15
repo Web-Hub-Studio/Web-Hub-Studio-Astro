@@ -62,16 +62,20 @@
     ],
     "cta": "Start with a free call",
     "chat": {
-      "client1": "We need more customers from Google.",
-      "client2": "And a fast site that works on phones, so people can call or book in one tap.",
-      "reply": "Got it. Let's plan it on a free call."
+      "client": "Client",
+      "studio": "Web Hub Studio",
+      "messages": [
+        { "from": "client", "text": "Most of my work comes from referrals, but online, nobody can find me." },
+        { "from": "studio", "text": "Then the site has to turn a quick look into a call. What do people ask for most?" },
+        { "from": "client", "text": "Custom glass and shower doors. And a quote form that works on a phone." },
+        { "from": "studio", "text": "Got it. You'll have a plan within 24 hours." }
+      ]
     },
     "browser": {
       "newProject": "new project…",
       "live": "Live"
     },
     "chips": {
-      "designSystem": "Design system",
       "pageSpeed": "PageSpeed",
       "performance": "Performance",
       "searchConsole": "Google Search Console",

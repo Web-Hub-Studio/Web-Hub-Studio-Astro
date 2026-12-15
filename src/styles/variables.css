@@ -14,7 +14,8 @@
   --color-highlight: #22d3ee; /* old cyan-400: hover titles, arrows, "All services" */
   --color-accent: #99f6e4; /* old teal-200 */
   --color-surface-dark: #0f172a;
-  --color-surface-darkest: #020617f2; /* old slate-950/95 */
+  --color-surface-darkest-solid: #020617; /* old slate-950 */
+  --color-surface-darkest: color-mix(in srgb, var(--color-surface-darkest-solid) 95%, transparent); /* old slate-950/95 */
   --color-text-light: #f1f5f9;
   --color-text-muted: #94a3b8; /* old slate-400: intros, descriptions on dark */
   --color-text-subtle: #475569; /* old slate-600: quiet icons, window dots */
@@ -71,6 +72,35 @@
   --color-project-title-hover: var(--color-highlight);
   --color-projects-glow: color-mix(in srgb, var(--color-primary) 15%, transparent);
 
+  /* Process window (Home): chat scene */
+  --color-chat-client-bg: color-mix(in srgb, var(--color-text-muted) 14%, transparent);
+  --color-chat-studio-bg: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  --color-chat-studio-border: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  --color-chat-name: var(--color-text-muted);
+  --color-chat-studio-name: var(--color-accent);
+
+  /* Process window (Home): wireframe scene */
+  --color-wire-fill: color-mix(in srgb, var(--color-text-muted) 8%, transparent);
+  --color-wire-border: color-mix(in srgb, var(--color-text-muted) 35%, transparent);
+  --color-wire-line: color-mix(in srgb, var(--color-text-muted) 30%, transparent);
+
+  /* Process window (Home): code scene (syntax colors from the palette) */
+  --color-code-bg: var(--color-surface-dark);
+  --color-code-border: var(--color-divider);
+  --color-code-gutter: var(--color-text-subtle); /* line numbers, the --- fences */
+  --color-code-text: var(--color-text-light);
+  --color-code-punct: var(--color-text-muted);
+  --color-code-keyword: var(--color-primary);
+  --color-code-tag: var(--color-highlight);
+  --color-code-attr: var(--color-accent);
+  --color-code-string: var(--color-cta);
+
+  /* Process window (Home): support status cards */
+  --color-chip-bg: color-mix(in srgb, var(--color-surface-dark) 88%, transparent);
+  --color-chip-border: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  --color-chip-dot: var(--color-cta); /* "all good" */
+  --color-chip-value: var(--color-accent);
+
   /* CTA accent (decided 2026-12-10): only for the main call to action
      (filled LinkBtn). Use sparingly: 1–2 elements per screen. */
   --color-cta: #a3e635; /* lime-400, 11.8:1 with the dark text on it */
@@ -79,7 +109,7 @@
   --color-cta-focus: #4d7c0f; /* lime-700 */
 
   /* Mega menu (services + products dropdown) */
-  --color-mega-menu-bg: #020617f7; /* old slate-950/97 (more solid than surface-darkest) */
+  --color-mega-menu-bg: color-mix(in srgb, var(--color-surface-darkest-solid) 97%, transparent); /* old slate-950/97 (more solid than surface-darkest) */
   --color-mega-menu-border: color-mix(in srgb, var(--color-accent) 20%, transparent);
   --color-mega-menu-divider: var(--color-divider); /* line between columns */
   --color-mega-menu-muted: var(--color-text-muted); /* group titles, descriptions */
@@ -110,6 +140,7 @@
   /* Typography: families (fonts are loaded by the Astro Fonts API) */
   --font-body: var(--font-inter);
   --font-heading: var(--font-space-grotesk);
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace; /* system fonts, nothing to load */
 
   /* Typography: sizes — same steps and values as Tailwind (text-xs … text-5xl) */
   --fs-2xs: 0.6875rem; /* 11px: tiny uppercase labels ("Live"); don't go lower */

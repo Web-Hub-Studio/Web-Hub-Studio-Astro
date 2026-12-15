@@ -62,16 +62,20 @@
     ],
     "cta": "Zakažite besplatan razgovor",
     "chat": {
-      "client1": "Treba nam više klijenata sa Google-a.",
-      "client2": "I brz sajt koji radi na telefonu, da nas ljudi pozovu ili zakažu jednim klikom.",
-      "reply": "Važi. Isplanirajmo to na besplatnom razgovoru."
+      "client": "Klijent",
+      "studio": "Web Hub Studio",
+      "messages": [
+        { "from": "client", "text": "Posao mi stiže preko preporuka, ali kad me neko izgugla, nema me nigde." },
+        { "from": "studio", "text": "Onda ti treba sajt koji ih ubedi da pozovu. Šta ljudi najčešće traže?" },
+        { "from": "client", "text": "Tuš kabine i staklo po meri. I da mi mere pošalju sa telefona." },
+        { "from": "studio", "text": "Važi. Plan ti šaljem za 24h." }
+      ]
     },
     "browser": {
       "newProject": "novi projekat…",
       "live": "Online"
     },
     "chips": {
-      "designSystem": "Dizajn sistem",
       "pageSpeed": "PageSpeed",
       "performance": "Performanse",
       "searchConsole": "Google Search Console",

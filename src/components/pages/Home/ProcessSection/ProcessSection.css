@@ -17,28 +17,38 @@
       }
     }
 
-    /* Title + steps + window; this whole block is what stays on screen */
-    .process-pin {
-      @media (min-width: 1024px) {
-        /* lg: pinned just under the compact nav while the track scrolls */
-        position: sticky;
-        inset-block-start: calc(var(--nav-height-compact) + var(--space-4));
-      }
-    }
-
-    .process-track {
-      @media (min-width: 1024px) {
-        /* lg: tall track; the pin inside stays on screen while it scrolls */
-        block-size: 450svh;
-        view-timeline-name: --process; /* name of this track's scroll timeline */
-      }
-    }
+    /* .process-track (tall scroll track) and .process-pin (title + steps +
+       window, the block that stays on screen) only get their size and
+       stickiness inside the scroll story below: without the story there is
+       nothing to pin, and a 450svh track would be empty scrolling. */
 
     /* Steps + button; the gap keeps the shared LinkBtn free of outside margins */
     .process-content {
       display: grid;
       gap: var(--space-10);
       justify-items: start;
+
+      /* The contact button lines up with the step texts (same indent as the
+         list), so the timeline line can bend into its left side */
+      & > .link-btn {
+        position: relative;
+        margin-inline-start: var(--space-8);
+
+        /* The end of the timeline: from the button's top edge down to its
+           middle, a rounded corner, then right into the button. An "L" drawn
+           with two borders; border-end-start-radius rounds the corner. It
+           starts on the line's x: back over the indent and the 1px border. */
+        &::before {
+          content: "";
+          position: absolute;
+          inset-block: 0 50%;
+          inset-inline-start: calc(-1 * var(--space-8) - 1px);
+          inline-size: var(--space-8);
+          border-inline-start: 2px solid var(--color-cta);
+          border-block-end: 2px solid var(--color-cta);
+          border-end-start-radius: var(--radius-md);
+        }
+      }
     }
 
     .process-list {
@@ -46,35 +56,21 @@
       display: grid;
       gap: var(--space-8);
       padding-inline-start: var(--space-8); /* room for the line on the left */
-
-      /* Two lines in the same place: a quiet track (::before) and the colored
-         fill on top (::after). The fill grows with the scroll on lg; elsewhere
-         it is simply full. */
-      &::before,
-      &::after {
-        content: "";
-        position: absolute;
-        /* starts at the center of the first ring (ring top + half the ring),
-           so nothing sticks out above it */
-        inset-block: calc(var(--space-0-5) + 0.5rem) 0;
-        inset-inline-start: 0;
-        inline-size: 2px;
-      }
-
-      &::before {
-        background-color: var(--color-divider);
-      }
-
-      &::after {
-        background-image: linear-gradient(var(--color-highlight), var(--color-cta));
-      }
     }
 
+    /* Each step's number (0–4): the line colors and the scroll animations
+       read it. Outside the scroll wrapper, so the phone line gets its colors too. */
     .process-step {
+      --i: 0;
       position: relative;
-      z-index: 1; /* above the list's lines, so the ring covers them */
+      z-index: 1; /* own layer: its line (z-index -1) stays under its ring */
       display: grid;
       gap: var(--space-2);
+
+      &:nth-child(2) { --i: 1; }
+      &:nth-child(3) { --i: 2; }
+      &:nth-child(4) { --i: 3; }
+      &:nth-child(5) { --i: 4; }
 
       /* Ring on the line, in front of each step */
       &::before {
@@ -91,6 +87,39 @@
         background-color: var(
           --color-surface-dark
         ); /* hides the line inside the ring */
+      }
+
+      /* Line from this ring down to the next ring: one element is both the grey
+         track (background color) and the colored fill (gradient layer on top).
+         Each step owns its piece, so the line always ends on the next ring,
+         however tall the step is while its text opens and closes. */
+      &::after {
+        content: "";
+        position: absolute;
+        z-index: -1; /* under this step's own ring */
+        /* from the center of this ring (2px + half the ring) … */
+        inset-block-start: calc(var(--space-0-5) + 0.5rem);
+        /* … past the list gap, to the center of the next ring */
+        inset-block-end: calc(-1 * (var(--space-8) + var(--space-0-5) + 0.5rem));
+        inset-inline-start: calc(-1 * var(--space-8)); /* back over the list padding */
+        inline-size: 2px;
+        /* The cyan → lime blend is split over the 5 pieces: piece --i goes from
+           (--i × 20%) lime to ((--i + 1) × 20%) lime, so together they read as
+           one gradient from the first ring down to the contact button */
+        background:
+          linear-gradient(
+              color-mix(in oklab, var(--color-cta) calc(var(--i) * 20%), var(--color-highlight)),
+              color-mix(in oklab, var(--color-cta) calc((var(--i) + 1) * 20%), var(--color-highlight))
+            )
+            top / 100% 100% no-repeat,
+          var(--color-divider);
+      }
+
+      /* The last step has no next ring: its line goes on, past the gap of
+         .process-content, and ends on the top of the contact button (both sit
+         on the same left edge), so the story ends at "Start with a free call" */
+      &:last-child::after {
+        inset-block-end: calc(-1 * var(--space-10));
       }
     }
 
@@ -124,17 +153,27 @@
     }
   }
 
-  /* Scroll story (lg): only where the browser supports scroll-driven animations
+  /* Scroll story: only where the browser supports scroll-driven animations
      and the user has not asked for less motion. Elsewhere the section stays
-     static: all step texts visible, finished site in the window. */
+     static: all step texts visible, finished site in the window.
+     Every screen size gets the story (like the demo); the steps part differs:
+     lg = the timeline on the left, smaller screens = one step at a time under
+     the window with a horizontal progress bar. */
   @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-      /* Each step's number (0–4): its animations read it to find their fifth of the track */
-      .process-section .process-step:nth-child(2) { --i: 1; }
-      .process-section .process-step:nth-child(3) { --i: 2; }
-      .process-section .process-step:nth-child(4) { --i: 3; }
-      .process-section .process-step:nth-child(5) { --i: 4; }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Tall track: the pin inside stays on screen while it scrolls */
+      .process-section .process-track {
+        block-size: 450svh;
+        view-timeline-name: --process; /* name of this track's scroll timeline */
+      }
 
+      /* Pinned while the track scrolls. It sits 4rem higher than the compact
+         nav's bottom edge, so the badge (with its gap, about 4–5rem) slides
+         under the nav and the title + steps + window get the room */
+      .process-section .process-pin {
+        position: sticky;
+        inset-block-start: calc(var(--nav-height-compact) - var(--space-16));
+      }
 
       /* The window straightens up while it scrolls into view (before the pin) */
       .process-section .process-browser {
@@ -145,55 +184,152 @@
         animation-range: entry 40% contain 8%;
       }
 
-      /* Coming steps are dimmed (label, ring, title); a step lights up when
-         its turn comes and stays lit after you pass it */
-      .process-section .process-step {
-        --i: 0;
-        opacity: 0.4;
-        animation-name: process-step-on;
-        animation-timing-function: linear;
-        animation-fill-mode: both; /* keeps opacity 1 after the step is passed */
-        animation-timeline: --process; /* follow the track, not the step itself */
-        /* lights up at the start of its fifth */
-        animation-range: contain calc(var(--i) * 20%) contain calc(var(--i) * 20% + 4%);
-      }
-
-      /* The line fills from the top over the whole pinned scroll */
-      .process-section .process-list::after {
-        transform-origin: top;
-        scale: 1 0; /* full width, zero height: empty at the start */
-        animation-name: process-line-fill;
-        animation-timing-function: linear;
+      /* At the very end the contact button starts to glow */
+      .process-section .process-content > .link-btn {
+        animation-name: process-cta-glow;
+        animation-timing-function: ease-out;
         animation-fill-mode: both;
         animation-timeline: --process;
-        animation-range: contain 0% contain 100%;
-      }
-      /* Closed text: no height and invisible; height "auto" can't be animated,
-         so the open state animates max-block-size to a value above the text */
-      .process-section .process-step-desc {
-        max-block-size: 0;
-        opacity: 0;
-        overflow: hidden;
-        animation-name: process-desc-open;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: --process;
-        /* open for its step's whole fifth (--i is inherited from the step) */
-        animation-range: contain calc(var(--i) * 20%) contain calc((var(--i) + 1) * 20%);
+        animation-range: contain 98% contain 100%;
       }
 
-      /* No empty start or end: step 1 is lit and open when the section pins,
-         step 5 stays open until the section scrolls away. Only the animation
-         name changes; timeline and range come from the rules above. */
-      .process-section .process-step:first-child {
-        opacity: 1;
-        animation-name: none; /* lit from the start, nothing to animate */
+      /* ---------- lg: the timeline on the left ---------- */
+      @media (min-width: 1024px) {
+        /* Coming steps are dimmed (label, ring, title); a step lights up when
+           its turn comes and stays lit after you pass it */
+        .process-section .process-step {
+          opacity: 0.4;
+          animation-name: process-step-on;
+          animation-timing-function: linear;
+          animation-fill-mode: both; /* keeps opacity 1 after the step is passed */
+          animation-timeline: --process; /* follow the track, not the step itself */
+          /* lights up at the start of its fifth */
+          animation-range: contain calc(var(--i) * 20%) contain calc(var(--i) * 20% + 4%);
+        }
+
+        /* Each step's piece of line fills during its own fifth and reaches the
+           next ring exactly when the next step lights up (--i comes from the step) */
+        .process-section .process-step::after {
+          animation-name: process-line-fill;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: --process;
+          animation-range: contain calc(var(--i) * 20%) contain calc((var(--i) + 1) * 20%);
+        }
+
+        /* The last piece reaches the button a bit earlier (96%), so the bend
+           into the button has the last 4% … */
+        .process-section .process-step:last-child::after {
+          animation-range: contain 80% contain 96%;
+        }
+
+        /* … where the "L" is drawn: first down, then the corner and to the right
+           (the button glows from 98%, see above) */
+        .process-section .process-content > .link-btn::before {
+          animation-name: process-line-bend;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: --process;
+          animation-range: contain 96% contain 99%;
+        }
+
+        /* Closed text: no height and invisible; height "auto" can't be animated,
+           so the open state animates max-block-size to a value above the text */
+        .process-section .process-step-desc {
+          max-block-size: 0;
+          opacity: 0;
+          overflow: hidden;
+          animation-name: process-desc-open;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: --process;
+          /* open for its step's whole fifth (--i is inherited from the step) */
+          animation-range: contain calc(var(--i) * 20%) contain calc((var(--i) + 1) * 20%);
+        }
+
+        /* No empty start or end: step 1 is lit and open when the section pins,
+           step 5 stays open until the section scrolls away. Only the animation
+           name changes; timeline and range come from the rules above. */
+        .process-section .process-step:first-child {
+          opacity: 1;
+          animation-name: none; /* lit from the start, nothing to animate */
+        }
+        .process-section .process-step:first-child .process-step-desc {
+          animation-name: process-desc-first;
+        }
+        .process-section .process-step:last-child .process-step-desc {
+          animation-name: process-desc-last;
+        }
       }
-      .process-section .process-step:first-child .process-step-desc {
-        animation-name: process-desc-first;
-      }
-      .process-section .process-step:last-child .process-step-desc {
-        animation-name: process-desc-last;
+
+      /* ---------- phones + tablets: one step at a time ---------- */
+      @media (max-width: 1023px) {
+        /* All steps in the same grid cell, on top of each other; only the
+           active one is visible. No rings and no vertical line: a horizontal
+           progress bar above the steps shows how far you are. */
+        .process-section .process-list {
+          padding: var(--space-5) 0 0;
+
+          /* the bar: grey track (::before) + colored fill (::after) */
+          &::before,
+          &::after {
+            content: "";
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline: 0;
+            block-size: 2px;
+            border-radius: var(--radius-full);
+          }
+
+          &::before {
+            background-color: var(--color-divider);
+          }
+
+          &::after {
+            background-image: linear-gradient(to right, var(--color-highlight), var(--color-cta));
+            transform-origin: left;
+            animation-name: process-bar-fill;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: --process;
+            animation-range: contain 0% contain 100%;
+          }
+        }
+
+        /* Each step shows during its own fifth: comes up, stays, goes up and away */
+        .process-section .process-step {
+          grid-area: 1 / 1;
+          animation-name: process-step-only;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: --process;
+          animation-range: contain calc(var(--i) * 20%) contain calc((var(--i) + 1) * 20%);
+
+          /* ring and line piece belong to the lg timeline */
+          &::before,
+          &::after {
+            display: none;
+          }
+        }
+
+        /* Step 1 is already there when the section pins; step 5 stays */
+        .process-section .process-step:first-child {
+          animation-name: process-step-first;
+        }
+        .process-section .process-step:last-child {
+          animation-name: process-step-last;
+        }
+
+        /* The button: centered under the step, no indent and no bend
+           without the vertical line */
+        .process-section .process-content > .link-btn {
+          justify-self: center;
+          margin-inline-start: 0;
+
+          &::before {
+            display: none;
+          }
+        }
       }
     }
   }
@@ -207,6 +343,57 @@
     }
   }
 
+  /* Phones/tablets: the progress bar grows from the left */
+  @keyframes process-bar-fill {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+
+  /* Phones/tablets: a step comes up, stays, then goes up and away */
+  @keyframes process-step-only {
+    0% {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+    15%,
+    85% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0;
+      translate: 0 -0.75rem;
+    }
+  }
+
+  @keyframes process-step-first {
+    0%,
+    85% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0;
+      translate: 0 -0.75rem;
+    }
+  }
+
+  @keyframes process-step-last {
+    0% {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+    15%,
+    100% {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
   /* A step lights up and stays lit (fill-mode keeps the end state) */
   @keyframes process-step-on {
     to {
@@ -214,10 +401,40 @@
     }
   }
 
-  /* The colored line grows to full height */
-  @keyframes process-line-fill {
+  /* The bend into the button, drawn by a clip that grows in two moves:
+     0% nothing (a 2px column, no height), 60% the whole left column down to
+     the corner, 100% everything (the line runs right into the button).
+     All three frames are inset() with 4 values, so each move is smooth. */
+  @keyframes process-line-bend {
+    0% {
+      clip-path: inset(0 calc(100% - 2px) 100% 0);
+    }
+    60% {
+      clip-path: inset(0 calc(100% - var(--radius-md) - 2px) 0 0);
+    }
+    100% {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* The contact button lights up when the line arrives */
+  @keyframes process-cta-glow {
+    from {
+      box-shadow: 0 0 0 transparent;
+    }
     to {
-      scale: 1 1;
+      box-shadow: 0 0 1.5rem color-mix(in srgb, var(--color-cta) 55%, transparent);
+    }
+  }
+
+  /* The colored fill (first background layer) grows down over the grey track;
+     both ends written, "auto" is the size of the second layer (the grey color) */
+  @keyframes process-line-fill {
+    from {
+      background-size: 100% 0%, auto;
+    }
+    to {
+      background-size: 100% 100%, auto;
     }
   }
 
@@ -248,9 +465,4 @@
     }
   }
 
-  /* TEMP: hidden while we build the scenes (Task 5); remove in Task 6 */
-  .process-browser-img,
-  .process-browser-live {
-    visibility: hidden;
-  }
 }

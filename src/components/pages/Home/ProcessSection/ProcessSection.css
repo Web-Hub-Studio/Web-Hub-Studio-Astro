@@ -13,7 +13,7 @@
       @media (min-width: 1024px) {
         /* lg: steps left (4 parts), window right (7 parts) */
         grid-template-columns: 4fr 7fr;
-        align-items: center;
+        align-items: start; /* the window stays put while step texts open and close */
       }
     }
 
@@ -131,7 +131,6 @@
       border: 1px solid var(--color-divider);
       border-radius: var(--radius-card);
       background-color: var(--color-surface-darkest);
-      transform: rotateX(14deg) rotateY(-18deg) scale(0.88);
     }
 
     .process-browser-bar {
@@ -223,6 +222,16 @@
       .process-section .process-step:nth-child(4) { --i: 3; }
       .process-section .process-step:nth-child(5) { --i: 4; }
 
+
+      /* The window straightens up while it scrolls into view (before the pin) */
+      .process-section .process-browser {
+        animation-name: process-browser-tilt;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --process;
+        animation-range: entry 40% contain 8%;
+      }
+
       /* Coming steps are dimmed (label, ring, title); a step lights up when
          its turn comes and stays lit after you pass it */
       .process-section .process-step {
@@ -259,10 +268,32 @@
         /* open for its step's whole fifth (--i is inherited from the step) */
         animation-range: contain calc(var(--i) * 20%) contain calc((var(--i) + 1) * 20%);
       }
+
+      /* No empty start or end: step 1 is lit and open when the section pins,
+         step 5 stays open until the section scrolls away. Only the animation
+         name changes; timeline and range come from the rules above. */
+      .process-section .process-step:first-child {
+        opacity: 1;
+        animation-name: none; /* lit from the start, nothing to animate */
+      }
+      .process-section .process-step:first-child .process-step-desc {
+        animation-name: process-desc-first;
+      }
+      .process-section .process-step:last-child .process-step-desc {
+        animation-name: process-desc-last;
+      }
     }
   }
 
   /* Top level: @keyframes can't be nested inside a selector */
+
+  /* The window starts turned and smaller, then straightens up */
+  @keyframes process-browser-tilt {
+    from {
+      transform: rotateX(14deg) rotateY(-18deg) scale(0.88);
+    }
+  }
+
   @keyframes live-ping {
     to {
       box-shadow: 0 0 0 8px
@@ -288,6 +319,24 @@
   @keyframes process-desc-open {
     15%,
     85% {
+      max-block-size: 6rem;
+      opacity: 1;
+    }
+  }
+
+  /* Step 1: already open when the section pins, closes at the end of its fifth */
+  @keyframes process-desc-first {
+    0%,
+    85% {
+      max-block-size: 6rem;
+      opacity: 1;
+    }
+  }
+
+  /* Step 5: opens and stays open until the section scrolls away */
+  @keyframes process-desc-last {
+    15%,
+    100% {
       max-block-size: 6rem;
       opacity: 1;
     }

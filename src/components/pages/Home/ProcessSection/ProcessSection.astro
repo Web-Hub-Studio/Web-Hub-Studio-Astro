@@ -27,47 +27,55 @@ const screenshot = project?.data.screenshot;
 
 <section class="process-section" aria-labelledby="processSectionTitle">
   <div class="container">
-    <header class="section-header">
-      <Badge>{t.badge}</Badge>
-      <h2 id="processSectionTitle" class="section-title">
-        {t.title}
-      </h2>
-      <p class="section-intro">{t.intro}</p>
-    </header>
-    <div class="process-layout">
-      <div class="process-content">
-        <ol class="process-list" role="list">
-          {t.steps.map((step, i) => (
-            <li class="process-step">
-              <span class="process-step-label" aria-hidden="true">
-                {t.stepLabel} {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 class="process-step-title">{step.title}</h3>
-              <p class="process-step-desc">{step.desc}</p>
-            </li>
-          ))}
-        </ol>
-        <LinkBtn href={getPath("contact", lang)} variant="filled" width="lg">
-          {t.cta}
-        </LinkBtn>
-      </div>
-      <div class="process-stage" aria-hidden="true">
-        <div class="process-browser">
-          <div class="process-browser-bar">
-            <span class="process-browser-dots"></span>
-            <span class="process-browser-url">{t.browser.newProject}</span>
-            <span class="process-browser-live">{t.browser.live}</span>
+    {/* Tall scroll track: one screen per step (lg) */}
+    <div class="process-track">
+      {/* Sticky part: title + steps + window stay on screen while the track scrolls (lg) */}
+      <div class="process-pin">
+        <header class="section-header">
+          <Badge>{t.badge}</Badge>
+          <h2 id="processSectionTitle" class="section-title">
+            {t.title}
+          </h2>
+          <p class="section-intro">{t.intro}</p>
+        </header>
+        <div class="process-layout">
+          {/* Left: steps + button */}
+          <div class="process-content">
+            <ol class="process-list" role="list">
+              {t.steps.map((step, i) => (
+                <li class="process-step">
+                  <span class="process-step-label" aria-hidden="true">
+                    {t.stepLabel} {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 class="process-step-title">{step.title}</h3>
+                  <p class="process-step-desc">{step.desc}</p>
+                </li>
+              ))}
+            </ol>
+            <LinkBtn href={getPath("contact", lang)} variant="filled" width="lg">
+              {t.cta}
+            </LinkBtn>
           </div>
-          <div class="process-browser-body">
-            {screenshot && (
-              <Image
-                class="process-browser-img"
-                src={screenshot}
-                widths={[480, 800, 1280]}
-                sizes="(min-width: 1024px) 50vw, 96vw"
-                alt=""
-              />
-            )}
+          {/* Right: browser window (decoration, hidden from screen readers) */}
+          <div class="process-stage" aria-hidden="true">
+            <div class="process-browser">
+              <div class="process-browser-bar">
+                <span class="process-browser-dots"></span>
+                <span class="process-browser-url">{t.browser.newProject}</span>
+                <span class="process-browser-live">{t.browser.live}</span>
+              </div>
+              <div class="process-browser-body">
+                {screenshot && (
+                  <Image
+                    class="process-browser-img"
+                    src={screenshot}
+                    widths={[480, 800, 1280]}
+                    sizes="(min-width: 1024px) 50vw, 96vw"
+                    alt=""
+                  />
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>

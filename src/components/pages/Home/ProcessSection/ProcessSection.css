@@ -17,6 +17,23 @@
       }
     }
 
+    /* Title + steps + window; this whole block is what stays on screen */
+    .process-pin {
+      @media (min-width: 1024px) {
+        /* lg: pinned just under the compact nav while the track scrolls */
+        position: sticky;
+        inset-block-start: calc(var(--nav-height-compact) + var(--space-4));
+      }
+    }
+
+    .process-track {
+      @media (min-width: 1024px) {
+        /* lg: tall track; the pin inside stays on screen while it scrolls */
+        block-size: 450svh;
+        view-timeline-name: --process; /* name of this track's scroll timeline */
+      }
+    }
+
     /* Steps + button; the gap keeps the shared LinkBtn free of outside margins */
     .process-content {
       display: grid;
@@ -30,19 +47,32 @@
       gap: var(--space-8);
       padding-inline-start: var(--space-8); /* room for the line on the left */
 
-      /* Vertical line, full height of the list */
-      &::before {
+      /* Two lines in the same place: a quiet track (::before) and the colored
+         fill on top (::after). The fill grows with the scroll on lg; elsewhere
+         it is simply full. */
+      &::before,
+      &::after {
         content: "";
         position: absolute;
-        inset-block: 0;
+        /* starts at the center of the first ring (ring top + half the ring),
+           so nothing sticks out above it */
+        inset-block: calc(var(--space-0-5) + 0.5rem) 0;
         inset-inline-start: 0;
         inline-size: 2px;
-        background-color: var(--color-primary);
+      }
+
+      &::before {
+        background-color: var(--color-divider);
+      }
+
+      &::after {
+        background-image: linear-gradient(var(--color-highlight), var(--color-cta));
       }
     }
 
     .process-step {
       position: relative;
+      z-index: 1; /* above the list's lines, so the ring covers them */
       display: grid;
       gap: var(--space-2);
 
@@ -50,7 +80,8 @@
       &::before {
         content: "";
         position: absolute;
-        inset-block-start: var(--space-1);
+        /* centered on the label line: 20px line, 16px ring → 2px from the top */
+        inset-block-start: var(--space-0-5);
         /* back over the list padding, then half the ring, plus half the line */
         inset-inline-start: calc(-1 * var(--space-8) - 0.5rem + 1px);
         inline-size: 1rem;
@@ -72,7 +103,7 @@
     }
 
     .process-step-title {
-      font-size: clamp(var(--fs-xl), 1rem + 1vw, var(--fs-3xl));
+      font-size: clamp(var(--fs-lg), 0.9rem + 0.6vw, var(--fs-2xl)); /* 18px phone → 24px desktop */
       font-weight: var(--fw-bold);
     }
 
@@ -88,6 +119,7 @@
       @media (min-width: 1024px) {
         /* lg: back to its HTML place, the right column */
         order: 0;
+        perspective: 1200px;
       }
     }
 
@@ -99,6 +131,7 @@
       border: 1px solid var(--color-divider);
       border-radius: var(--radius-card);
       background-color: var(--color-surface-darkest);
+      transform: rotateX(14deg) rotateY(-18deg) scale(0.88);
     }
 
     .process-browser-bar {
@@ -179,10 +212,90 @@
     }
   }
 
+  /* Scroll story (lg): only where the browser supports scroll-driven animations
+     and the user has not asked for less motion. Elsewhere the section stays
+     static: all step texts visible, finished site in the window. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+      /* Each step's number (0–4): its animations read it to find their fifth of the track */
+      .process-section .process-step:nth-child(2) { --i: 1; }
+      .process-section .process-step:nth-child(3) { --i: 2; }
+      .process-section .process-step:nth-child(4) { --i: 3; }
+      .process-section .process-step:nth-child(5) { --i: 4; }
+
+      /* Coming steps are dimmed (label, ring, title); a step lights up when
+         its turn comes and stays lit after you pass it */
+      .process-section .process-step {
+        --i: 0;
+        opacity: 0.4;
+        animation-name: process-step-on;
+        animation-timing-function: linear;
+        animation-fill-mode: both; /* keeps opacity 1 after the step is passed */
+        animation-timeline: --process; /* follow the track, not the step itself */
+        /* lights up at the start of its fifth */
+        animation-range: contain calc(var(--i) * 20%) contain calc(var(--i) * 20% + 4%);
+      }
+
+      /* The line fills from the top over the whole pinned scroll */
+      .process-section .process-list::after {
+        transform-origin: top;
+        scale: 1 0; /* full width, zero height: empty at the start */
+        animation-name: process-line-fill;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --process;
+        animation-range: contain 0% contain 100%;
+      }
+      /* Closed text: no height and invisible; height "auto" can't be animated,
+         so the open state animates max-block-size to a value above the text */
+      .process-section .process-step-desc {
+        max-block-size: 0;
+        opacity: 0;
+        overflow: hidden;
+        animation-name: process-desc-open;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --process;
+        /* open for its step's whole fifth (--i is inherited from the step) */
+        animation-range: contain calc(var(--i) * 20%) contain calc((var(--i) + 1) * 20%);
+      }
+    }
+  }
+
   /* Top level: @keyframes can't be nested inside a selector */
   @keyframes live-ping {
     to {
-      box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 0%, transparent);
+      box-shadow: 0 0 0 8px
+        color-mix(in srgb, var(--color-accent) 0%, transparent);
     }
+  }
+
+  /* A step lights up and stays lit (fill-mode keeps the end state) */
+  @keyframes process-step-on {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* The colored line grows to full height */
+  @keyframes process-line-fill {
+    to {
+      scale: 1 1;
+    }
+  }
+
+  /* Only the active step shows its text: it opens, stays open, then closes */
+  @keyframes process-desc-open {
+    15%,
+    85% {
+      max-block-size: 6rem;
+      opacity: 1;
+    }
+  }
+
+  /* TEMP: hidden while we build the scenes (Task 5); remove in Task 6 */
+  .process-browser-img,
+  .process-browser-live {
+    visibility: hidden;
   }
 }

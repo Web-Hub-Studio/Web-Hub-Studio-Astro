@@ -1,0 +1,38 @@
+---
+import "./ProcessBrowser.css";
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import type { Lang } from "@/i18n/ui";
+import { getTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { home } = getTranslations(lang);
+const t = home.process;
+
+const projectId = lang === "sr" ? "izo-decor-glass" : "travels-with-drea";
+const project = await getEntry("projects", projectId);
+const screenshot = project?.data.screenshot;
+---
+
+<div class="process-browser">
+  <div class="process-browser-bar">
+    <span class="process-browser-dots"></span>
+    <span class="process-browser-url">{t.browser.newProject}</span>
+    <span class="process-browser-live">{t.browser.live}</span>
+  </div>
+  <div class="process-browser-body">
+    {screenshot && (
+      <Image
+        class="process-browser-img"
+        src={screenshot}
+        widths={[480, 800, 1280]}
+        sizes="(min-width: 1024px) 50vw, 96vw"
+        alt=""
+      />
+    )}
+  </div>
+</div>

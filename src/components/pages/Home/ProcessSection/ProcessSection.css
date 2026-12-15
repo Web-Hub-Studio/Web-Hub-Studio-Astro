@@ -122,93 +122,6 @@
         perspective: 1200px;
       }
     }
-
-    /* Browser window; overflow cuts the body (and later the screenshot) to the radius */
-    .process-browser {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid var(--color-divider);
-      border-radius: var(--radius-card);
-      background-color: var(--color-surface-darkest);
-    }
-
-    .process-browser-bar {
-      display: flex;
-      align-items: center; /* dots, url and label on one middle line */
-      gap: var(--space-4); /* same space between every part */
-      padding: var(--space-4);
-      border-block-end: 1px solid var(--color-divider);
-      background-color: var(--color-surface-dark);
-    }
-
-    /* Red dot; yellow and green are box-shadow copies, which take no space */
-    .process-browser-dots {
-      flex-shrink: 0; /* the url (flex: 1) must not squeeze the dots */
-      inline-size: 0.8rem;
-      block-size: 0.8rem;
-      margin-inline-end: 2.2rem; /* room for the two copies */
-      border-radius: var(--radius-full);
-      background-color: #ff5f57;
-      box-shadow:
-        1.1rem 0 0 #febc2e,
-        2.2rem 0 0 #28c840;
-    }
-
-    .process-browser-url {
-      flex: 1; /* takes the free space in the bar */
-      max-inline-size: 24rem; /* grows, but not across the whole bar on desktop */
-      padding: var(--space-1) var(--space-3);
-      border-radius: var(--radius-md);
-      background-color: var(--color-surface-darkest);
-      font-size: var(--fs-sm);
-      color: var(--color-text-muted);
-    }
-
-    .process-browser-live {
-      display: inline-flex; /* makes ::before a flex item, so its size works */
-      flex-shrink: 0;
-      align-items: center;
-      gap: var(--space-1);
-      margin-inline-start: auto; /* eats the free space, pushes the label to the end */
-      padding: var(--space-0-5) var(--space-3);
-      border: 1px solid var(--color-accent);
-      border-radius: var(--radius-full);
-      font-size: var(--fs-2xs);
-      font-weight: var(--fw-bold);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--color-accent);
-
-      /* Status dot with a ring that grows and fades, like a signal */
-      &::before {
-        content: "";
-        inline-size: 0.5rem;
-        block-size: 0.5rem;
-        border-radius: var(--radius-full);
-        background-color: var(--color-accent);
-        box-shadow: 0 0 0 0 var(--color-accent);
-        animation: live-ping 1.8s ease-out infinite;
-
-        @media (prefers-reduced-motion: reduce) {
-          animation: none;
-        }
-      }
-    }
-
-    /* Same ratio as the screenshots (1280x800 = 16/10) */
-    .process-browser-body {
-      aspect-ratio: 16 / 10;
-    }
-
-    /* Fills the body like background-size: cover; if anything is cut, keep the top
-       of the site (header + hero) and cut the bottom */
-    .process-browser-img {
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
-      object-position: top;
-    }
   }
 
   /* Scroll story (lg): only where the browser supports scroll-driven animations
@@ -291,13 +204,6 @@
   @keyframes process-browser-tilt {
     from {
       transform: rotateX(14deg) rotateY(-18deg) scale(0.88);
-    }
-  }
-
-  @keyframes live-ping {
-    to {
-      box-shadow: 0 0 0 8px
-        color-mix(in srgb, var(--color-accent) 0%, transparent);
     }
   }
 

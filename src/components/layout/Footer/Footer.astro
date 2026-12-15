@@ -26,20 +26,18 @@ const year = new Date().getFullYear();
   <h2>{t.slogan}</h2>
 
   <ul class="social-links" role="list">
-    {
-      socialLinks.map(({ label, url, Icon }) => (
-        <li>
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={label}
-          >
-            <Icon aria-hidden="true" />
-          </a>
-        </li>
-      ))
-    }
+    {socialLinks.map(({ label, url, Icon }) => (
+      <li>
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+        >
+          <Icon aria-hidden="true" />
+        </a>
+      </li>
+    ))}
   </ul>
 
   <ContactInfo />
@@ -53,7 +51,13 @@ const year = new Date().getFullYear();
   />
 
   <p class="copyright">
-    Copyright &copy; {year} <span class="brand"> {site.name} </span>
+    Copyright &copy; <span id="footerYear">2022</span>{" "}
+    <span class="brand"> {site.name} </span>
     {t.rights}
   </p>
 </footer>
+
+<script>
+  const yearEl = document.getElementById("footerYear");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+</script>

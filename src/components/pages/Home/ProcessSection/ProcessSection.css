@@ -179,7 +179,7 @@
         inset-block-start: calc(var(--nav-height-compact) - var(--space-16));
       }
 
-      /* Phones: the square window is too tall to pin together with the
+      /* Phones: the (almost) square window is too tall to pin together with the
          title. display: contents removes the pin's box, so the title scrolls
          away under the nav and only the window + steps (.process-layout)
          stick, right under the compact nav. Their sticky box is now the whole

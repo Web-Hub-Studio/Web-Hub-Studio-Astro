@@ -107,11 +107,12 @@
       aspect-ratio: 16 / 10;
       container-type: inline-size;
 
-      /* below sm: a square window with the phone capture. In 16/10 the
+      /* below sm: an almost square window (9/10, a bit taller than wide)
+         with the phone capture. In 16/10 the
          window is too low on phones: with the 8px text minimum the chat
          and the code did not fit. */
       @media (max-width: 639px) {
-        aspect-ratio: 1;
+        aspect-ratio: 9 / 10;
       }
     }
 
@@ -262,7 +263,7 @@
       }
     }
 
-    /* Phone wireframe: a sketch of the phone capture (390x390). Nav 0–20.5%
+    /* Phone wireframe: a sketch of the phone capture (390x433). Nav 0–18.5%
        high with the logo on the left and a hamburger on the right, the glass
        picture under it, the round chat button in the bottom-right corner.
        No menu links, banner or title box: the phone page has none in view. */
@@ -273,7 +274,7 @@
 
     @media (max-width: 639px) {
       .process-wire-nav {
-        inset: 0 0 79.5% 0;
+        inset: 0 0 81.5% 0;
         padding-inline: 5.6% 3.2%;
       }
 
@@ -303,12 +304,12 @@
       }
 
       .process-wire-img {
-        inset: 20.5% 0 0 0;
+        inset: 18.5% 0 0 0;
       }
 
       .process-wire-bubble {
         display: block;
-        inset: 79.5% auto auto 77.7%;
+        inset: 81.5% auto auto 77.7%;
         inline-size: 15.4%;
         aspect-ratio: 1;
         border: 1px dashed var(--color-wire-border);
@@ -395,7 +396,7 @@
           display: none;
         }
 
-        /* Places on the square phone capture: over the glass, under the nav,
+        /* Places on the phone capture: over the glass, under the nav,
            away from the chat button (bottom right) */
         .process-chip[data-chip="speed"] {
           inset: 27% auto auto 6%;

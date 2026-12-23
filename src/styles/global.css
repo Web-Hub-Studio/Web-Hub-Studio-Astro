@@ -85,6 +85,33 @@
     }
   }
 
+  /* Text link with an arrow that moves on hover (Services hub, service pages) */
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--fw-semibold);
+    color: var(--color-svc-link);
+    text-decoration: none;
+
+    svg {
+      flex-shrink: 0;
+      inline-size: 1.1rem;
+      block-size: 1.1rem;
+      transition: translate var(--duration-base) ease;
+    }
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+
+      svg {
+        translate: var(--space-1) 0;
+      }
+    }
+  }
+
   /* The short text under a section title */
   .section-intro {
     max-inline-size: 40ch;

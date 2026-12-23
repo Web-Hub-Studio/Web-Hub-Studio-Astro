@@ -1,0 +1,59 @@
+@layer components {
+  .service-intro {
+    padding-block: var(--space-16);
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-light);
+
+    /* Phone: text, then the project. lg: side by side */
+    .service-intro-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-10) var(--space-16);
+
+      @media (min-width: 1024px) {
+        /* lg */
+        grid-template-columns: 5fr 6fr;
+      }
+    }
+
+    .service-intro-text {
+      display: grid;
+      justify-items: start;
+      gap: var(--space-5);
+
+      p {
+        max-inline-size: 55ch;
+        font-size: clamp(var(--fs-base), 0.95rem + 0.2vw, var(--fs-lg));
+        color: var(--color-text-muted);
+      }
+    }
+
+    /* The phone stands on the bottom-left corner of the desktop picture and
+       hangs below it; the padding keeps room for the part that sticks out */
+    .service-intro-media {
+      position: relative;
+      padding-block-end: var(--space-8);
+    }
+
+    .service-intro-desktop {
+      inline-size: 100%;
+      border: 1px solid var(--color-divider);
+      border-radius: var(--radius-card);
+    }
+
+    .service-intro-phone {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: var(--space-4);
+      inline-size: 21%;
+    }
+
+    /* Under the picture, on the right: the phone takes the left corner */
+    figcaption {
+      display: flex;
+      justify-content: flex-end;
+      margin-block-start: var(--space-3);
+    }
+  }
+}

@@ -4,6 +4,10 @@
   "image": "../../assets/images/projects/izo-decor-glass.webp",
   "screenshot": "../../assets/images/projects/izo-decor-glass-desktop.webp",
   "screenshotMobile": "../../assets/images/projects/izo-decor-glass-mobile.webp",
+  "screenshotPhone": {
+    "en": "../../assets/images/projects/izo-decor-glass-phone.webp",
+    "sr": "../../assets/images/projects/izo-decor-glass-phone.webp"
+  },
   "title": { "en": "Izo Decor Glass", "sr": "Izo Decor Glass" },
   "summary": {
     "en": "A fully responsive website for a glass processing workshop based in Kraljevo, Serbia, specializing in custom-made decorative glass.",

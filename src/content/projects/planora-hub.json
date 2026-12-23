@@ -2,6 +2,10 @@
   "featured": 1,
   "url": "https://planorahub.com",
   "image": "../../assets/images/projects/planora-hub.webp",
+  "screenshotPhone": {
+    "en": "../../assets/images/projects/planora-hub-phone.webp",
+    "sr": "../../assets/images/projects/planora-hub-phone-sr.webp"
+  },
   "title": { "en": "Planora Hub", "sr": "Planora Hub" },
   "summary": {
     "en": "Our own SaaS product, built from scratch for small businesses that need to keep track of important deadlines.",

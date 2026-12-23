@@ -3,6 +3,84 @@
     "badge": "WEB DESIGN STUDIO",
     "title": "Custom web design",
     "titleHighlight": "that drives results",
-    "slogan": "User-focused website design that builds trust, looks sharp on every device and turns visitors into customers, because good design should bring in business."
+    "slogan": "I design websites that build trust, look sharp on every device and turn visitors into customers."
+  },
+  "intro": {
+    "title": "Website design that starts with your customers",
+    "text": "In a few seconds a visitor should see what you do, where you work and how to reach you. I plan the design around that, for businesses in Burlington, Oakville, Mississauga, Hamilton and across the GTA.",
+    "link": "See how I build websites",
+    "caption": "Visit the Izo Decor Glass website"
+  },
+  "topics": {
+    "title": "What I look after in every design",
+    "intro": "I design logos too. The logos of all the projects on this website are my work.",
+    "phoneAlt": "{project} website on a phone",
+    "items": {
+      "responsiveDesign": {
+        "title": "Mobile-friendly web design",
+        "text": "I start with the phone, because that is where most people open a website first. Text reads without zooming and one tap starts a call."
+      },
+      "uiUxDesign": {
+        "title": "Design that turns visitors into inquiries",
+        "text": "Every page has one main step: a call, a quote request or a booking. That button stands out and the rest stays quiet."
+      },
+      "customDesign": {
+        "title": "Website redesign that fits your brand",
+        "text": "The logo and colors people know you by stay, or I design a new logo if you need one. Page addresses are kept or redirected, so Google still finds you."
+      }
+    }
+  },
+  "steps": {
+    "title": "How your website design comes together",
+    "intro": "You see the design and approve it before I write any code.",
+    "items": [
+      {
+        "title": "We talk",
+        "text": "What you do, who your customers are and what you like."
+      },
+      {
+        "title": "I plan the layout",
+        "text": "What goes on each page, starting with the phone."
+      },
+      {
+        "title": "You see the design",
+        "text": "The whole page, with your colors and photos. You tell me what to change."
+      },
+      {
+        "title": "I build what you approved",
+        "text": "I write code only after you approve the look."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions about web design",
+    "intro": "What people usually ask before we start on the design.",
+    "items": [
+      {
+        "q": "Do you use ready-made templates?",
+        "a": "No. I plan the layout around your business and your content. On WordPress I use proven tools for editing, but the look of the pages is made for you."
+      },
+      {
+        "q": "Will I see the design before you build the website?",
+        "a": "Yes. You get the design of the whole page, look at it on your own time and tell me what to change. I start writing code after you approve it."
+      },
+      {
+        "q": "Will a redesign hurt my Google rankings?",
+        "a": "Rankings can move for a while after any bigger change, and nobody can promise they won't. I lower the risk by keeping the page addresses and the texts that already bring visitors, and by redirecting every address that has to change."
+      },
+      {
+        "q": "What if I don't have a logo or brand colors?",
+        "a": "I can make them for you. Along with web design I do logo design, and I designed the logos for all the projects shown on this website. We choose the colors together, so the logo and the website match from the start."
+      },
+      {
+        "q": "Can my website be in two languages?",
+        "a": "Yes. Each language gets its own pages and addresses, so Google can show the right version to the right people. The design leaves room for texts that are longer in one language."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "Want to see what your website could look like?",
+    "text": "Send me a link to your current website, or a few sentences about your business if you don't have one. You get my suggestions and an estimate within 24 hours.",
+    "button": "Get a free estimate"
   }
 }

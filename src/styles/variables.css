@@ -136,6 +136,11 @@
   --color-svc-link: var(--color-highlight);
   --color-svc-city-border: color-mix(in srgb, var(--color-accent) 30%, transparent);
 
+  /* Phone with a project site on the screen (PhoneFrame) */
+  --color-phone-body: var(--color-surface-darkest-solid);
+  --color-phone-edge: var(--color-text-subtle);
+  --color-phone-shadow: color-mix(in srgb, var(--color-surface-darkest-solid) 60%, transparent);
+
   /* Contact CTA (Home): the last card before the footer */
   --color-cta-card-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
   --color-cta-card-glow-cyan: color-mix(in srgb, var(--color-secondary) 18%, transparent);

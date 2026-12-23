@@ -1,8 +1,86 @@
 {
   "header": {
     "badge": "WEB DIZAJN STUDIO",
-    "title": "Moderan web dizajn",
+    "title": "Web dizajn po meri",
     "titleHighlight": "koji donosi rezultate",
-    "slogan": "Dizajniramo sajtove prilagođene korisnicima, koji grade poverenje, odlično izgledaju na svakom uređaju i pretvaraju posetioce u kupce, jer dobar dizajn treba da donosi posao."
+    "slogan": "Dizajniram sajtove koji grade poverenje, odlično izgledaju na svakom uređaju i pretvaraju posetioce u kupce."
+  },
+  "intro": {
+    "title": "Web dizajn koji polazi od vaših kupaca",
+    "text": "Posetilac za nekoliko sekundi treba da vidi čime se bavite, gde radite i kako da vas dobije. Oko toga planiram dizajn sajtova za firme iz Čačka, Kraljeva, Gornjeg Milanovca, Kragujevca i cele Srbije.",
+    "link": "Pogledajte kako izrađujem sajtove",
+    "caption": "Pogledajte sajt Izo Decor Glass"
+  },
+  "topics": {
+    "title": "Na šta pazim u svakom dizajnu",
+    "intro": "Dizajniram i logo. Logotipi svih projekata na ovom sajtu su moj rad.",
+    "phoneAlt": "Sajt {project} na telefonu",
+    "items": {
+      "responsiveDesign": {
+        "title": "Sajt prilagođen mobilnim telefonima",
+        "text": "Krećem od telefona, jer većina ljudi tu prvo otvori sajt. Slova se čitaju bez zumiranja, a za poziv je dovoljan jedan dodir."
+      },
+      "uiUxDesign": {
+        "title": "Dizajn koji posetioca vodi do upita",
+        "text": "Svaka stranica ima jedan glavni korak: poziv, upit ili zakazivanje. To dugme se ističe, a ostalo je u drugom planu."
+      },
+      "customDesign": {
+        "title": "Redizajn sajta u skladu sa vašim brendom",
+        "text": "Ostaju logo i boje po kojima vas prepoznaju, ili pravim nov logo ako vam treba. Adrese stranica čuvam ili preusmeravam, da vas Google i dalje nalazi."
+      }
+    }
+  },
+  "steps": {
+    "title": "Kako nastaje dizajn vašeg sajta",
+    "intro": "Dizajn vidite i odobrite pre nego što počnem da pišem kod.",
+    "items": [
+      {
+        "title": "Razgovaramo",
+        "text": "Čime se bavite, ko su vam kupci i šta vam se dopada."
+      },
+      {
+        "title": "Planiram raspored",
+        "text": "Šta ide na koju stranicu, prvo na telefonu."
+      },
+      {
+        "title": "Vidite dizajn",
+        "text": "Celu stranicu, sa vašim bojama i slikama. Kažete šta da promenim."
+      },
+      {
+        "title": "Pravim ono što ste odobrili",
+        "text": "Kod pišem tek kada odobrite izgled."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pitanja o web dizajnu",
+    "intro": "Šta ljudi obično pitaju pre nego što krenemo sa dizajnom.",
+    "items": [
+      {
+        "q": "Da li koristite gotove šablone?",
+        "a": "Ne. Raspored planiram prema vašem poslu i vašem sadržaju. U WordPress-u koristim proverene alate za uređivanje, ali izgled stranica je napravljen za vas."
+      },
+      {
+        "q": "Da li vidim dizajn pre nego što krene izrada sajta?",
+        "a": "Da. Dobijate izgled cele stranice, pogledate ga na miru i kažete šta da promenim. Kod počinjem da pišem tek kada odobrite dizajn."
+      },
+      {
+        "q": "Da li ću posle redizajna izgubiti pozicije na Google-u?",
+        "a": "Posle svake veće promene pozicije mogu neko vreme da se pomeraju i niko ne može da obeća da neće. Rizik smanjujem tako što zadržavam adrese stranica i tekstove koji već dovode posetioce, a svaku adresu koja mora da se promeni preusmeravam na novu."
+      },
+      {
+        "q": "Šta ako nemam logo ili boje firme?",
+        "a": "Napraviću vam ih. Uz web dizajn radim i dizajn logoa, a logo sam dizajnirao za sve projekte prikazane na ovom sajtu. Boje biramo zajedno, pa logo i sajt od početka idu jedno uz drugo."
+      },
+      {
+        "q": "Može li sajt da bude na dva jezika?",
+        "a": "Može. Svaki jezik dobija svoje stranice i adrese, pa Google može pravim ljudima da prikaže pravu verziju. Dizajn ostavlja mesta za tekstove koji su na jednom jeziku duži."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "Želite da vidite kako bi vaš sajt mogao da izgleda?",
+    "text": "Pošaljite mi link sadašnjeg sajta, ili nekoliko rečenica o firmi ako sajt nemate. Predloge i procenu dobijate u roku od 24 sata.",
+    "button": "Zatražite besplatnu procenu"
   }
 }

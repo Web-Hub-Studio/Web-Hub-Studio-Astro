@@ -1,0 +1,30 @@
+---
+// How the service goes, step by step. A real <ol>, because the order matters;
+// the big numbers are drawn with a CSS counter.
+import "./ServiceSteps.css";
+
+interface Props {
+  title: string;
+  intro: string;
+  items: readonly { title: string; text: string }[];
+}
+
+const { title, intro, items } = Astro.props;
+---
+
+<section class="service-steps" aria-labelledby="serviceStepsTitle">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="serviceStepsTitle" class="section-title">{title}</h2>
+      <p class="section-intro">{intro}</p>
+    </header>
+    <ol class="service-steps-list" role="list">
+      {items.map((step) => (
+        <li>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

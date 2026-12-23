@@ -35,7 +35,7 @@ const allServices = [...webServices, ...aiServices];
             <ul class="services-catalog-points" role="list">
               {item.points.map((point) => <li>{point}</li>)}
             </ul>
-            <a class="services-catalog-more" href={getPath(pageId, lang)}>
+            <a class="arrow-link services-catalog-more" href={getPath(pageId, lang)}>
               {item.more}
               <ArrowRightIcon aria-hidden="true" />
             </a>

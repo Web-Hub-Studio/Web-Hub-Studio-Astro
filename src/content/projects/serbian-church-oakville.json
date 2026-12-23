@@ -2,6 +2,10 @@
   "featured": 2,
   "url": "https://serbianchurchoakville.ca/en/",
   "image": "../../assets/images/projects/serbian-church-oakville.webp",
+  "screenshotPhone": {
+    "en": "../../assets/images/projects/serbian-church-oakville-phone.webp",
+    "sr": "../../assets/images/projects/serbian-church-oakville-phone-sr.webp"
+  },
   "title": { "en": "Serbian Orthodox Church Oakville", "sr": "Srpska pravoslavna crkva Oakville" },
   "summary": {
     "en": "A modern WordPress website for the Serbian Orthodox Church in Oakville, Ontario, with a strong and accessible online presence for the church community.",

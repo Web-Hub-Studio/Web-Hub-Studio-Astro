@@ -2,6 +2,10 @@
   "url": "https://travelswithdrea.com/",
   "image": "../../assets/images/projects/travels-with-drea.webp",
   "screenshot": "../../assets/images/projects/travels-with-drea-desktop.webp",
+  "screenshotPhone": {
+    "en": "../../assets/images/projects/travels-with-drea-phone.webp",
+    "sr": "../../assets/images/projects/travels-with-drea-phone.webp"
+  },
   "title": { "en": "Travels With Drea", "sr": "Travels With Drea" },
   "summary": {
     "en": "We developed a modern and functional travel blog using the WordPress platform.",

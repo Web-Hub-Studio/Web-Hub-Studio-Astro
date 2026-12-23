@@ -27,6 +27,10 @@ const projects = defineCollection({
       // Phone capture, 9/10 (390x433 at 2x), for the same window on phones,
       // where the window turns almost square so the scenes fit.
       screenshotMobile: image().optional(),
+      // Whole phone screen at 2x: a 390x844 capture with 32px added on top in the
+      // colors of the site (status bar, room for the camera). For PhoneFrame.
+      // One per language; a site in one language uses the same file twice.
+      screenshotPhone: z.object({ en: image(), sr: image() }).optional(),
       title: localized,
       summary: localized, // one sentence for cards
       alt: localized,

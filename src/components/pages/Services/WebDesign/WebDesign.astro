@@ -1,9 +1,16 @@
 ---
 // Web design service page, shared by /en/services/web-design and /sr/usluge/web-dizajn.
 // The sections are listed only here; the locale files in src/pages just render <WebDesign />.
+// Order: intro + project → three topics → steps → FAQ → CTA.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
+import FaqSection from "@/components/shared/FaqSection/FaqSection.astro";
+import ContactCtaSection from "@/components/shared/ContactCtaSection/ContactCtaSection.astro";
+import ServiceIntro from "../sections/ServiceIntro/ServiceIntro.astro";
+import ServiceTopics from "../sections/ServiceTopics/ServiceTopics.astro";
+import ServiceSteps from "../sections/ServiceSteps/ServiceSteps.astro";
 import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
 import type { Lang } from "@/i18n/ui";
 
 interface Props {
@@ -12,6 +19,15 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang).webDesign;
+const items = t.topics.items;
+
+// The ids are the same as on the old site, so old links (#responsiveDesign)
+// still land on the right card. projectId = the site shown on the phone.
+const topics = [
+  { id: "responsiveDesign", projectId: "travels-with-drea", ...items.responsiveDesign },
+  { id: "uiUxDesign", projectId: "planora-hub", ...items.uiUxDesign },
+  { id: "customDesign", projectId: "serbian-church-oakville", ...items.customDesign },
+];
 ---
 
 <BaseLayout pageId="webDesign">
@@ -21,4 +37,22 @@ const t = getTranslations(lang).webDesign;
     titleHighlight={t.header.titleHighlight}
     slogan={t.header.slogan}
   />
+  <ServiceIntro
+    lang={lang}
+    title={t.intro.title}
+    text={t.intro.text}
+    link={{ href: getPath("webDevelopment", lang), text: t.intro.link }}
+    projectId="izo-decor-glass"
+    caption={t.intro.caption}
+  />
+  <ServiceTopics
+    lang={lang}
+    title={t.topics.title}
+    intro={t.topics.intro}
+    phoneAlt={t.topics.phoneAlt}
+    topics={topics}
+  />
+  <ServiceSteps {...t.steps} />
+  <FaqSection {...t.faq} />
+  <ContactCtaSection lang={lang} {...t.contactCta} />
 </BaseLayout>

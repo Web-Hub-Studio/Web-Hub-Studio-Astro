@@ -1,0 +1,56 @@
+---
+// Three cards: one topic each, with a real project on a phone, a title (a
+// phrase people search for) and two or three sentences.
+// The ids are targets for links from other pages (#responsiveDesign).
+import "./ServiceTopics.css";
+import { getEntry } from "astro:content";
+import PhoneFrame from "@/components/shared/PhoneFrame/PhoneFrame.astro";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  intro?: string;
+  phoneAlt: string; // "{project}" is replaced with the project name
+  topics: readonly { id: string; title: string; text: string; projectId: string }[];
+}
+
+const { lang, title, intro, phoneAlt, topics } = Astro.props;
+
+const cards = await Promise.all(
+  topics.map(async (topic) => {
+    const project = await getEntry("projects", topic.projectId);
+    const screen = project?.data.screenshotPhone?.[lang];
+    if (!project || !screen) {
+      throw new Error(`ServiceTopics: "${topic.projectId}" has no screenshotPhone`);
+    }
+    return { ...topic, screen, project: project.data.title[lang] };
+  }),
+);
+---
+
+<section class="service-topics" aria-labelledby="serviceTopicsTitle">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="serviceTopicsTitle" class="section-title">{title}</h2>
+      {intro && <p class="section-intro">{intro}</p>}
+    </header>
+    <div class="service-topics-list">
+      {cards.map(({ id, title, text, screen, project }) => (
+        <article id={id} class="service-topic">
+          <div class="service-topic-media">
+            <PhoneFrame
+              src={screen}
+              alt={phoneAlt.replace("{project}", project)}
+              sizes="13rem"
+            />
+          </div>
+          <div class="service-topic-text">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -101,29 +101,7 @@
     }
 
     .services-catalog-more {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
       margin-block-start: var(--space-2);
-      font-weight: var(--fw-semibold);
-      color: var(--color-svc-link);
-      text-decoration: none;
-
-      svg {
-        inline-size: 1.1rem;
-        block-size: 1.1rem;
-        transition: translate var(--duration-base) ease;
-      }
-
-      &:hover,
-      &:focus-visible {
-        text-decoration: underline;
-        text-underline-offset: 0.25em;
-
-        svg {
-          translate: var(--space-1) 0;
-        }
-      }
     }
 
     /* Side card: darkest, with a soft light in the top-right corner */

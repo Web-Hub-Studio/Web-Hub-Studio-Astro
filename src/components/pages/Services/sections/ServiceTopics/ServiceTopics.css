@@ -1,0 +1,63 @@
+@layer components {
+  .service-topics {
+    padding-block: var(--space-16);
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-light);
+
+    /* Phone: one column. md: cards sideways (phone left, text right).
+       lg: three in a row */
+    .service-topics-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+
+      @media (min-width: 1024px) {
+        /* lg */
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .service-topic {
+      overflow: hidden; /* cuts the phone at the card's rounded edge */
+      border: 1px solid var(--color-svc-card-border);
+      border-radius: var(--radius-xl);
+      background-color: var(--color-svc-card-bg);
+      /* A jump to #id stops below the fixed nav, not under it */
+      scroll-margin-block-start: calc(var(--nav-height-compact) + var(--space-4));
+
+      @media (min-width: 768px) and (max-width: 1023px) {
+        /* md only */
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        align-items: center;
+      }
+    }
+
+    /* A window onto the top part of the phone: the rest is cut off */
+    .service-topic-media {
+      overflow: hidden;
+      block-size: 21rem;
+      padding-block-start: var(--space-8);
+      background: radial-gradient(80% 80% at 100% 0%, var(--color-svc-side-glow), transparent 70%);
+
+      .phone-frame {
+        inline-size: 13rem;
+        margin-inline: auto;
+      }
+    }
+
+    .service-topic-text {
+      padding: var(--space-6);
+
+      h3 {
+        margin-block-end: var(--space-3);
+        font-size: var(--fs-xl);
+        line-height: 1.25;
+      }
+
+      p {
+        color: var(--color-text-muted);
+      }
+    }
+  }
+}

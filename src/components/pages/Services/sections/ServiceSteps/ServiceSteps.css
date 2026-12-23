@@ -1,0 +1,51 @@
+@layer components {
+  .service-steps {
+    padding-block: var(--space-16);
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-light);
+
+    /* Phone: one column, sm: two, xl: all four in a row */
+    .service-steps-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-10) var(--space-8);
+      counter-reset: service-step; /* starts at 0 */
+
+      @media (min-width: 640px) {
+        /* sm */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @media (min-width: 1280px) {
+        /* xl */
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      li {
+        counter-increment: service-step; /* +1 for every step */
+        padding-block-start: var(--space-5);
+        border-block-start: 2px solid var(--color-svc-side-border);
+      }
+
+      li::before {
+        content: counter(service-step);
+        display: block;
+        margin-block-end: var(--space-3);
+        font-family: var(--font-heading);
+        font-size: var(--fs-4xl);
+        font-weight: var(--fw-bold);
+        color: var(--color-svc-label);
+      }
+
+      h3 {
+        margin-block-end: var(--space-2);
+        font-size: var(--fs-xl);
+      }
+
+      p {
+        max-inline-size: 45ch;
+        color: var(--color-text-muted);
+      }
+    }
+  }
+}

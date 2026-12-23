@@ -14,6 +14,8 @@
   "topics": {
     "title": "Na šta pazim u svakom dizajnu",
     "intro": "Dizajniram i logo. Logotipi svih projekata na ovom sajtu su moj rad.",
+    "projectsLink": "Pogledajte sve projekte",
+    "seoLink": "Pogledajte SEO optimizaciju",
     "phoneAlt": "Sajt {project} na telefonu",
     "items": {
       "responsiveDesign": {
@@ -57,6 +59,10 @@
     "intro": "Šta ljudi obično pitaju pre nego što krenemo sa dizajnom.",
     "items": [
       {
+        "q": "Šta je uključeno u web dizajn?",
+        "a": "Plan rasporeda stranica, izgled za telefon i za računar, izbor boja i fontova i mesto za vaše fotografije i tekstove. Pre izrade vidite celu stranicu i kažete šta da promenim. Ako imate stari sajt, prvo pogledam šta na njemu vredi zadržati."
+      },
+      {
         "q": "Da li koristite gotove šablone?",
         "a": "Ne. Raspored planiram prema vašem poslu i vašem sadržaju. U WordPress-u koristim proverene alate za uređivanje, ali izgled stranica je napravljen za vas."
       },
@@ -69,8 +75,8 @@
         "a": "Posle svake veće promene pozicije mogu neko vreme da se pomeraju i niko ne može da obeća da neće. Rizik smanjujem tako što zadržavam adrese stranica i tekstove koji već dovode posetioce, a svaku adresu koja mora da se promeni preusmeravam na novu."
       },
       {
-        "q": "Šta ako nemam logo ili boje firme?",
-        "a": "Napraviću vam ih. Uz web dizajn radim i dizajn logoa, a logo sam dizajnirao za sve projekte prikazane na ovom sajtu. Boje biramo zajedno, pa logo i sajt od početka idu jedno uz drugo."
+        "q": "Da li radite i dizajn logoa?",
+        "a": "Da. Uz web dizajn radim i dizajn logoa, a logo sam dizajnirao za sve projekte prikazane na ovom sajtu. Ako nemate ni boje firme, biramo ih zajedno, pa logo i sajt od početka idu jedno uz drugo."
       },
       {
         "q": "Može li sajt da bude na dva jezika?",

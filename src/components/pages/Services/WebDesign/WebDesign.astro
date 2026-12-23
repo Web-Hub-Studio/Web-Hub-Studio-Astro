@@ -51,6 +51,10 @@ const topics = [
     intro={t.topics.intro}
     phoneAlt={t.topics.phoneAlt}
     topics={topics}
+    links={[
+      { href: getPath("projects", lang), text: t.topics.projectsLink },
+      { href: getPath("seoOptimization", lang), text: t.topics.seoLink },
+    ]}
   />
   <ServiceSteps {...t.steps} />
   <FaqSection {...t.faq} />

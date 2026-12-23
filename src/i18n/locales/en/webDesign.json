@@ -14,6 +14,8 @@
   "topics": {
     "title": "What I look after in every design",
     "intro": "I design logos too. The logos of all the projects on this website are my work.",
+    "projectsLink": "See all projects",
+    "seoLink": "See SEO optimization",
     "phoneAlt": "{project} website on a phone",
     "items": {
       "responsiveDesign": {
@@ -57,6 +59,10 @@
     "intro": "What people usually ask before we start on the design.",
     "items": [
       {
+        "q": "What is included in web design?",
+        "a": "A plan of the page layout, the look on phones and on computers, a choice of colors and fonts, and a place for your photos and texts. You see the whole page before I build it and tell me what to change. If you have an old website, I first look at what is worth keeping."
+      },
+      {
         "q": "Do you use ready-made templates?",
         "a": "No. I plan the layout around your business and your content. On WordPress I use proven tools for editing, but the look of the pages is made for you."
       },
@@ -69,8 +75,8 @@
         "a": "Rankings can move for a while after any bigger change, and nobody can promise they won't. I lower the risk by keeping the page addresses and the texts that already bring visitors, and by redirecting every address that has to change."
       },
       {
-        "q": "What if I don't have a logo or brand colors?",
-        "a": "I can make them for you. Along with web design I do logo design, and I designed the logos for all the projects shown on this website. We choose the colors together, so the logo and the website match from the start."
+        "q": "Do you design logos too?",
+        "a": "Yes. Along with web design I do logo design, and I designed the logos for all the projects shown on this website. If you don't have brand colors either, we choose them together, so the logo and the website match from the start."
       },
       {
         "q": "Can my website be in two languages?",

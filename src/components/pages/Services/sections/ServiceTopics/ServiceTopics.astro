@@ -4,6 +4,7 @@
 // The ids are targets for links from other pages (#responsiveDesign).
 import "./ServiceTopics.css";
 import { getEntry } from "astro:content";
+import ArrowRightIcon from "@/assets/icons/arrow-right.svg";
 import PhoneFrame from "@/components/shared/PhoneFrame/PhoneFrame.astro";
 import type { Lang } from "@/i18n/ui";
 
@@ -13,9 +14,10 @@ interface Props {
   intro?: string;
   phoneAlt: string; // "{project}" is replaced with the project name
   topics: readonly { id: string; title: string; text: string; projectId: string }[];
+  links?: readonly { href: string; text: string }[]; // related pages, under the cards
 }
 
-const { lang, title, intro, phoneAlt, topics } = Astro.props;
+const { lang, title, intro, phoneAlt, topics, links = [] } = Astro.props;
 
 const cards = await Promise.all(
   topics.map(async (topic) => {
@@ -52,5 +54,15 @@ const cards = await Promise.all(
         </article>
       ))}
     </div>
+    {links.length > 0 && (
+      <div class="service-topics-links">
+        {links.map(({ href, text }) => (
+          <a class="arrow-link" href={href}>
+            {text}
+            <ArrowRightIcon aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    )}
   </div>
 </section>

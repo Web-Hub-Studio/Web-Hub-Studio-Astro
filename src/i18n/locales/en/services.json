@@ -39,7 +39,7 @@
         "Mobile-first design, then desktop",
         "Layouts that lead visitors to call or ask for a quote",
         "Redesign of an existing website",
-        "Design that matches your logo and brand colors"
+        "Logo design, or a website that matches the logo you have"
       ],
       "more": "More about web design",
       "side": [
@@ -140,7 +140,7 @@
       { "q": "Can I get only SEO, without a new website?", "a": "Yes. I do SEO on existing websites too. I first check the website and Search Console, then tell you what can be fixed and what needs bigger changes." },
       { "q": "Does the hosting have to be with you?", "a": "No. I can put the website on your own hosting. If it is hosted with me, the build costs less, and I take care of the server, the certificate and the backups." },
       { "q": "Can I edit the website myself?", "a": "On a WordPress website, yes: you change texts, photos and prices yourself. A custom-coded website can also get a simple editing panel (a headless CMS such as Sanity) for a somewhat higher investment. Without a panel I make the changes, and small ones are done quickly." },
-      { "q": "What do I need to get started?", "a": "Your logo, a few photos and a few sentences about what you do. If you don't have the texts, I help you write them so both customers and Google understand them." },
+      { "q": "What do I need to get started?", "a": "Your logo, a few photos and a few sentences about what you do. If you don't have a logo, I can design one, and if you don't have the texts, I help you write them so both customers and Google understand them." },
       { "q": "Do you maintain websites you didn't build?", "a": "Yes. I look at the website, tell you what state it is in and what should be fixed, then we agree whether I maintain it or it's better to build a new one." }
     ]
   },

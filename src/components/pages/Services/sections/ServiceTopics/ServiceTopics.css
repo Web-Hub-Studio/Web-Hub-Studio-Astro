@@ -17,6 +17,14 @@
       }
     }
 
+    .service-topics-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-4) var(--space-10);
+      margin-block-start: var(--space-10);
+    }
+
     .service-topic {
       overflow: hidden; /* cuts the phone at the card's rounded edge */
       border: 1px solid var(--color-svc-card-border);

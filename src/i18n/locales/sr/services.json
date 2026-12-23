@@ -39,7 +39,7 @@
         "Dizajn prvo za telefon, pa za računar",
         "Raspored koji vodi posetioca do poziva ili upita",
         "Redizajn postojećeg sajta",
-        "Dizajn u skladu sa vašim logom i bojama"
+        "Dizajn logoa, ili sajt u skladu sa logom koji već imate"
       ],
       "more": "Više o web dizajnu",
       "side": [
@@ -140,7 +140,7 @@
       { "q": "Mogu li da uzmem samo SEO, bez novog sajta?", "a": "Da. SEO radim i na postojećem sajtu. Prvo proverim sajt i Search Console, pa vam kažem šta se može popraviti, a šta traži veće izmene." },
       { "q": "Da li hosting mora da bude kod vas?", "a": "Ne mora. Sajt mogu da postavim i na vaš hosting. Ako je hostovan kod mene, izrada košta manje, a o serveru, sertifikatu i kopijama brinem ja." },
       { "q": "Da li mogu sam da menjam sadržaj sajta?", "a": "Na WordPress sajtu da: tekstove, slike i cene menjate sami. I sajt pisan u kodu može da dobije jednostavan panel za uređivanje (headless CMS, na primer Sanity), uz malo veće ulaganje. Bez panela izmene radim ja, a manje izmene su brzo gotove." },
-      { "q": "Šta mi treba za početak?", "a": "Logo, nekoliko fotografija i par rečenica o tome čime se bavite. Ako nemate tekstove, pomažem da ih napišete tako da ih razume i kupac i Google." },
+      { "q": "Šta mi treba za početak?", "a": "Logo, nekoliko fotografija i par rečenica o tome čime se bavite. Ako nemate logo, mogu da ga dizajniram, a ako nemate tekstove, pomažem da ih napišete tako da ih razume i kupac i Google." },
       { "q": "Da li održavate sajtove koje niste vi pravili?", "a": "Da. Pogledam sajt, kažem vam u kakvom je stanju i šta bi trebalo popraviti, pa se dogovorimo da li ga održavam ili je bolje napraviti novi." }
     ]
   },

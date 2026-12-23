@@ -1,9 +1,23 @@
 ---
-// SEO optimization service page, shared by /en/services/seo-optimization and /sr/usluge/seo-optimizacija.
+// SEO service page, shared by /en/services/seo-optimization and /sr/usluge/seo-optimizacija.
 // The sections are listed only here; the locale files in src/pages just render <SeoOptimization />.
+// Order: intro + panel → topics → steps → FAQ → CTA.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
+import FaqSection from "@/components/shared/FaqSection/FaqSection.astro";
+import ContactCtaSection from "@/components/shared/ContactCtaSection/ContactCtaSection.astro";
+import ServiceIntro from "../sections/ServiceIntro/ServiceIntro.astro";
+import ServicePanel from "../sections/ServicePanel/ServicePanel.astro";
+import ServiceTopics from "../sections/ServiceTopics/ServiceTopics.astro";
+import ServiceSteps from "../sections/ServiceSteps/ServiceSteps.astro";
+import ChartIcon from "@/assets/icons/chart.svg";
+import CodeIcon from "@/assets/icons/code.svg";
+import FileTextIcon from "@/assets/icons/file-text.svg";
+import MapPinIcon from "@/assets/icons/map-pin.svg";
+import PhoneIcon from "@/assets/icons/phone.svg";
+import SearchIcon from "@/assets/icons/search.svg";
 import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
 import type { Lang } from "@/i18n/ui";
 
 interface Props {
@@ -12,13 +26,46 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang).seoOptimization;
+const items = t.topics.items;
+const rows = t.panel.items;
+
+// The ids are the same as on the old site, so old links still land on the right card.
+const topics = [
+  { id: "onPageSeo", icon: FileTextIcon, ...items.onPage },
+  { id: "technicalSeo", icon: CodeIcon, ...items.technicalSEO },
+  { id: "localSeo", icon: MapPinIcon, ...items.googleMaps },
+  { id: "analyticsSeo", icon: ChartIcon, ...items.SEOAnalytics },
+];
+
+const panel = [
+  { icon: SearchIcon, ...rows.search },
+  { icon: MapPinIcon, ...rows.maps },
+  { icon: FileTextIcon, ...rows.page },
+  { icon: PhoneIcon, ...rows.call },
+];
 ---
 
 <BaseLayout pageId="seoOptimization">
-  <PageHeader
-    badge={t.header.badge}
-    title={t.header.title}
-    titleHighlight={t.header.titleHighlight}
-    slogan={t.header.slogan}
+  <PageHeader {...t.header} />
+  <ServiceIntro
+    lang={lang}
+    title={t.intro.title}
+    text={t.intro.text}
+    link={{ href: getPath("webDevelopment", lang), text: t.intro.link }}
+  >
+    <ServicePanel title={t.panel.title} items={panel} flow />
+  </ServiceIntro>
+  <ServiceTopics
+    lang={lang}
+    title={t.topics.title}
+    intro={t.topics.intro}
+    topics={topics}
+    links={[
+      { href: getPath("webDesign", lang), text: t.topics.designLink },
+      { href: getPath("webHosting", lang), text: t.topics.hostingLink },
+    ]}
   />
+  <ServiceSteps {...t.steps} />
+  <FaqSection {...t.faq} />
+  <ContactCtaSection lang={lang} {...t.contactCta} />
 </BaseLayout>

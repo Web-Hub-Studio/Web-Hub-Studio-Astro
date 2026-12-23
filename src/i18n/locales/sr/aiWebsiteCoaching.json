@@ -3,6 +3,113 @@
     "badge": "AI OBUKA",
     "title": "Napravite svoj sajt uz AI,",
     "titleHighlight": "uz podršku profesionalca",
-    "slogan": "AI alati mogu za nekoliko minuta da prikažu sajt na ekranu. Mi vas učimo principima zbog kojih je taj sajt brz, siguran i razumljiv Google-u."
+    "slogan": "AI alati mogu za nekoliko minuta da prikažu sajt na ekranu. Ja vas učim principima zbog kojih je taj sajt brz, siguran i razumljiv Google-u."
+  },
+  "intro": {
+    "title": "Izrada sajta pomoću AI alata, a da ne lutate sami",
+    "text": "Prva verzija sajta je danas lak deo. Teže je znati da li je dobra. Radimo na vašem pravom sajtu, jedan na jedan: vi ga pravite, a ja vam pokazujem šta da tražite od AI-ja i šta posle da proverite. Ne morate da znate programiranje.",
+    "link": "Radije bih da ga vi napravite: izrada sajtova"
+  },
+  "panel": {
+    "title": "Šta proveravamo pre objave",
+    "items": {
+      "phone": {
+        "title": "Telefon",
+        "text": "Tekst se čita bez zumiranja, dugmad rade."
+      },
+      "speed": {
+        "title": "Brzina",
+        "text": "Slike su lagane i nema suvišnog koda."
+      },
+      "google": {
+        "title": "Google",
+        "text": "Naslovi, opisi i raspored imaju smisla."
+      },
+      "security": {
+        "title": "Sigurnost",
+        "text": "Lozinke i ključevi nisu vidljivi u kodu."
+      }
+    }
+  },
+  "topics": {
+    "title": "Šta ćete naučiti",
+    "intro": "Ono što AI sam ne kaže, objašnjeno običnim jezikom.",
+    "designLink": "Pogledajte web dizajn",
+    "seoLink": "Pogledajte SEO optimizaciju",
+    "items": {
+      "fundamentals": {
+        "title": "Osnove koje AI preskače",
+        "text": "Kako izgleda uredna stranica, šta su pravi naslovi i kako da prepoznate kod koji ničemu ne služi."
+      },
+      "wordpress": {
+        "title": "WordPress uz AI, bez gomile dodataka",
+        "text": "Svaki dodatak usporava sajt i traži ažuriranje. Biramo samo one koji vam trebaju i laganu temu."
+      },
+      "security": {
+        "title": "Sigurnost sajta",
+        "text": "Lozinke, prijava u dva koraka, rezervne kopije i SSL. Proveravamo i da AI nije ostavio ključeve u kodu."
+      },
+      "launchReview": {
+        "title": "Provera pre objave",
+        "text": "Prolazimo ceo sajt i šaljemo probnu poruku sa forme. Dobijate spisak šta da popravite i pomoć oko toga."
+      }
+    }
+  },
+  "steps": {
+    "title": "Kako izgleda obuka",
+    "intro": "Online, uz deljenje ekrana, na srpskom ili engleskom.",
+    "items": [
+      {
+        "title": "Vidimo dokle ste stigli",
+        "text": "Od prazne stranice ili od sajta koji je zapeo."
+      },
+      {
+        "title": "Napravimo plan",
+        "text": "Koji alat, koje stranice i koliko susreta."
+      },
+      {
+        "title": "Radimo na vašem sajtu",
+        "text": "Posle svakog susreta znate šta je sledeće."
+      },
+      {
+        "title": "Proverimo i objavite",
+        "text": "Sajt ide na internet tek kada prođe proveru."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pitanja o AI obuci",
+    "intro": "Za one koji vole da urade sami.",
+    "items": [
+      {
+        "q": "Da li mi treba znanje programiranja?",
+        "a": "Ne. Nećete učiti da programirate. Naučićete dovoljno da razumete šta je AI napravio i da procenite da li je to dobro."
+      },
+      {
+        "q": "Sa kojim AI alatima radite?",
+        "a": "Nisam vezan za jedan. Može AI alat za pravljenje sajtova, WordPress uz AI ili AI asistent za pisanje koda. Ako ste već izabrali, radimo sa onim što imate."
+      },
+      {
+        "q": "Da li je sajt napravljen uz AI siguran?",
+        "a": "Može da bude, ali ne sam od sebe. AI gleda da sajt radi, a ne da ga zaštiti. Nijedan sajt nije potpuno siguran, ali osnovne mere zaustavljaju najčešće napade."
+      },
+      {
+        "q": "Može li takav sajt da se nađe na Google-u?",
+        "a": "Može. Google gleda da li je stranica korisna i uredna, a ne čime je napravljena. Potrebni su jasna struktura, brzina i vaš tekst o vašem poslu, a ne opšte rečenice koje AI napiše svakome."
+      },
+      {
+        "q": "Koliko susreta će mi trebati?",
+        "a": "Nekome je dovoljna samo provera pre objave, a neko želi pomoć od prvog koraka. Broj dogovorimo na početku, kada vidim dokle ste stigli."
+      },
+      {
+        "q": "Šta ako zapnem ili nemam vremena da završim?",
+        "a": "Mogu da preuzmem i završim sajt. Sve što ste do tada napravili ostaje vaše."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "Dokle ste stigli sa svojim sajtom?",
+    "text": "Pošaljite mi link ili opišite ideju. U roku od 24 sata predložiću kako da ga završite.",
+    "button": "Pišite mi"
   }
 }

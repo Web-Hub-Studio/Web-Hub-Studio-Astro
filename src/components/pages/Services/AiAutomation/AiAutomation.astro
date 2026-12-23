@@ -1,9 +1,23 @@
 ---
 // AI automation service page, shared by /en/services/ai-automation and /sr/usluge/ai-automatizacija.
 // The sections are listed only here; the locale files in src/pages just render <AiAutomation />.
+// Order: intro + panel → topics → steps → FAQ → CTA.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
+import FaqSection from "@/components/shared/FaqSection/FaqSection.astro";
+import ContactCtaSection from "@/components/shared/ContactCtaSection/ContactCtaSection.astro";
+import ServiceIntro from "../sections/ServiceIntro/ServiceIntro.astro";
+import ServicePanel from "../sections/ServicePanel/ServicePanel.astro";
+import ServiceTopics from "../sections/ServiceTopics/ServiceTopics.astro";
+import ServiceSteps from "../sections/ServiceSteps/ServiceSteps.astro";
+import BellIcon from "@/assets/icons/bell.svg";
+import BotIcon from "@/assets/icons/bot.svg";
+import CalendarIcon from "@/assets/icons/calendar.svg";
+import EmailIcon from "@/assets/icons/email.svg";
+import FileTextIcon from "@/assets/icons/file-text.svg";
+import TableIcon from "@/assets/icons/table.svg";
 import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
 import type { Lang } from "@/i18n/ui";
 
 interface Props {
@@ -12,13 +26,46 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang).aiAutomation;
+const items = t.topics.items;
+const rows = t.panel.items;
+
+// The ids are the same as on the old site, so old links still land on the right card.
+const topics = [
+  { id: "emailDocs", icon: EmailIcon, ...items.emailDocs },
+  { id: "leads", icon: FileTextIcon, ...items.leads },
+  { id: "bookings", icon: CalendarIcon, ...items.bookings },
+  { id: "assistants", icon: BotIcon, ...items.assistants },
+];
+
+const panel = [
+  { icon: FileTextIcon, ...rows.inquiry },
+  { icon: EmailIcon, ...rows.reply },
+  { icon: TableIcon, ...rows.table },
+  { icon: BellIcon, ...rows.notify },
+];
 ---
 
 <BaseLayout pageId="aiAutomation">
-  <PageHeader
-    badge={t.header.badge}
-    title={t.header.title}
-    titleHighlight={t.header.titleHighlight}
-    slogan={t.header.slogan}
+  <PageHeader {...t.header} />
+  <ServiceIntro
+    lang={lang}
+    title={t.intro.title}
+    text={t.intro.text}
+    link={{ href: getPath("aiWebsiteCoaching", lang), text: t.intro.link }}
+  >
+    <ServicePanel title={t.panel.title} items={panel} flow />
+  </ServiceIntro>
+  <ServiceTopics
+    lang={lang}
+    title={t.topics.title}
+    intro={t.topics.intro}
+    topics={topics}
+    links={[
+      { href: getPath("webDevelopment", lang), text: t.topics.developmentLink },
+      { href: getPath("products", lang), text: t.topics.productsLink },
+    ]}
   />
+  <ServiceSteps {...t.steps} />
+  <FaqSection {...t.faq} />
+  <ContactCtaSection lang={lang} {...t.contactCta} />
 </BaseLayout>

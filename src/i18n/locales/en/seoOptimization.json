@@ -3,6 +3,113 @@
     "badge": "SEO SERVICES",
     "title": "SEO optimization",
     "titleHighlight": "that gets you found",
-    "slogan": "Proven SEO strategies that lift your website on Google, bring in organic traffic and turn searches into new customers."
+    "slogan": "I fix your website, your page content and your Google Business Profile, so people already searching for what you do can find you."
+  },
+  "intro": {
+    "title": "SEO services for businesses that depend on local customers",
+    "text": "Most customers don't search for your business by name. They search for a service and a city. SEO helps Google understand your website and show it at that moment. I work with businesses in Burlington, Oakville, Mississauga, Hamilton and across Ontario.",
+    "link": "No website yet? See website development"
+  },
+  "panel": {
+    "title": "From a search to a phone call",
+    "items": {
+      "search": {
+        "title": "Someone needs a service",
+        "text": "For example “roof repair Burlington”."
+      },
+      "maps": {
+        "title": "They see you on the map",
+        "text": "A complete profile, correct hours and reviews."
+      },
+      "page": {
+        "title": "They open the right page",
+        "text": "A page about that exact service, and it loads fast."
+      },
+      "call": {
+        "title": "They call you",
+        "text": "The number is at the top, one tap away."
+      }
+    }
+  },
+  "topics": {
+    "title": "What SEO optimization covers",
+    "intro": "I start with whatever holds you back the most.",
+    "designLink": "See web design",
+    "hostingLink": "See web hosting",
+    "items": {
+      "onPage": {
+        "title": "On-page SEO",
+        "text": "Each service gets its own page, with a title and text that match what people type into Google."
+      },
+      "technicalSEO": {
+        "title": "Technical SEO",
+        "text": "Speed, phone layout, sitemap, broken links and structured data. The parts visitors don't see but Google reads."
+      },
+      "googleMaps": {
+        "title": "Local SEO and Google Maps",
+        "text": "I set up your Google Business Profile: categories, services, photos and details that match the website. I also show you how to ask for reviews."
+      },
+      "SEOAnalytics": {
+        "title": "Tracking and reports",
+        "text": "Once a month you get a Search Console report in plain language: what people search for, where you stand and what I do next."
+      }
+    }
+  },
+  "steps": {
+    "title": "How I do SEO",
+    "intro": "I check first and change things second.",
+    "items": [
+      {
+        "title": "Website review",
+        "text": "I look at the website, Search Console and your Google Business Profile."
+      },
+      {
+        "title": "Plan",
+        "text": "You get a list: what to fix now and what can wait."
+      },
+      {
+        "title": "Changes",
+        "text": "I fix the technical side, the pages and the profile."
+      },
+      {
+        "title": "Measuring",
+        "text": "We see what moved, and that decides the next step."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions about SEO",
+    "intro": "Honest answers about timing and promises.",
+    "items": [
+      {
+        "q": "How long does SEO take to work?",
+        "a": "The first changes usually show after a few months. It depends on your competition and the state of your website. Searches in one city often move faster than those covering the whole GTA."
+      },
+      {
+        "q": "What is local SEO?",
+        "a": "Work that helps nearby people find you, for example when they search for “plumber Oakville”. It covers your Google Business Profile, the same contact details everywhere online, and pages that clearly say where you work."
+      },
+      {
+        "q": "Can you guarantee first place on Google?",
+        "a": "No, and don't trust anyone who does. Google decides the order. What I can promise is work done properly and a report that shows you what changed."
+      },
+      {
+        "q": "What do you need from me to start?",
+        "a": "Access to your website, Search Console and Google Business Profile. If you don't have them, I help you set them up. I also need a list of the services that bring you the most work."
+      },
+      {
+        "q": "Is SEO a one-time job?",
+        "a": "Technical problems can often be fixed once. Content, reviews and competitors keep changing, so a good position is easier to keep with some regular work. After the first review I tell you what is enough in your case."
+      },
+      {
+        "q": "What is the difference between SEO and Google Ads?",
+        "a": "An ad shows while you pay for it. SEO results come more slowly, but they don't disappear the day you stop paying for clicks. The two can also work together."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "Want to know why you don't show up on Google?",
+    "text": "Send me your website address and the city you work in. Within 24 hours you get my first observations and an estimate.",
+    "button": "Get a free estimate"
   }
 }

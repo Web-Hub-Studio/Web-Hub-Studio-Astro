@@ -3,6 +3,90 @@
     "badge": "IZRADA SAJTOVA",
     "title": "Izrada sajtova po meri",
     "titleHighlight": "koji rade za vas",
-    "slogan": "Pravimo brze i sigurne sajtove i web aplikacije od čistog koda, jednostavne za održavanje i spremne da rastu zajedno sa vašim poslom."
+    "slogan": "Pravim brze i sigurne sajtove i web aplikacije od čistog koda, jednostavne za održavanje i spremne da rastu zajedno sa vašim poslom."
+  },
+  "intro": {
+    "title": "Izrada sajta prema onome što vam zaista treba",
+    "text": "Nekome je dovoljna jedna stranica sa telefonom i cenovnikom, a nekome treba prodavnica ili aplikacija. Prvo vidimo šta sajt treba da radi, pa biram tehnologiju. Radim za firme iz Čačka, Kraljeva, Gornjeg Milanovca, Kragujevca i cele Srbije.",
+    "link": "Pogledajte kako dizajniram sajtove",
+    "caption": "Pogledajte sajt crkve u Oakville-u"
+  },
+  "topics": {
+    "title": "Tri načina da napravim vaš sajt",
+    "intro": "Sva tri sajta na slikama su moj rad.",
+    "projectsLink": "Pogledajte sve projekte",
+    "hostingLink": "Pogledajte web hosting",
+    "phoneAlt": "Sajt {project} na telefonu",
+    "items": {
+      "wordPressDevelopment": {
+        "title": "Izrada WordPress sajta",
+        "text": "Za firme koje žele same da menjaju tekstove, slike i cene. Postavljam samo dodatke koji su zaista potrebni, da sajt ostane brz."
+      },
+      "customWebDevelopment": {
+        "title": "Sajt pisan u kodu",
+        "text": "Kada su najvažniji brzina i izgled bez ograničenja. Nema dodataka koje stalno treba ažurirati, pa je i održavanje manje."
+      },
+      "webApplications": {
+        "title": "Web aplikacije po meri",
+        "text": "Prijava korisnika, podsetnici, ponude u PDF-u. Planora Hub je moja aplikacija, napravljena od nule u Next.js-u."
+      }
+    }
+  },
+  "steps": {
+    "title": "Kako teče izrada sajta",
+    "intro": "U svakom trenutku znate dokle sam stigao.",
+    "items": [
+      {
+        "title": "Dogovor i procena",
+        "text": "Šta sajt treba da radi, koliko košta i kada je gotov."
+      },
+      {
+        "title": "Dizajn",
+        "text": "Vidite izgled stranica i kažete šta da promenim."
+      },
+      {
+        "title": "Izrada i provera",
+        "text": "Pišem kod i proveravam sajt na telefonu, tabletu i računaru."
+      },
+      {
+        "title": "Objava",
+        "text": "Povezujem domen i Search Console, pa vam pokazujem kako se sajt koristi."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pitanja o izradi sajta",
+    "intro": "Tehnička pitanja, bez tehničkog jezika.",
+    "items": [
+      {
+        "q": "Šta je uključeno u izradu sajta?",
+        "a": "Raspored i izgled stranica, izrada, prilagođavanje telefonu, kontakt forma, osnovni SEO i objava na vašem domenu. Sve što vaš sajt dobija piše u proceni, pre početka rada."
+      },
+      {
+        "q": "U kojim tehnologijama pravite sajtove?",
+        "a": "U WordPress-u, Astro-u, React-u i Next.js-u. Astro je odličan za brze prezentacione sajtove, a React i Next.js za aplikacije. Vi ne morate da birate: objasnim šta predlažem i zašto."
+      },
+      {
+        "q": "Da li pravite online prodavnice?",
+        "a": "Da, u WooCommerce-u ili Shopify-u. WooCommerce radi u okviru WordPress-a i daje više slobode, a Shopify je jednostavniji za vođenje, uz mesečnu pretplatu koju plaćate njima."
+      },
+      {
+        "q": "Može li sajt da se poveže sa alatima koje već koristim?",
+        "a": "Najčešće može: online zakazivanje, kalendar, newsletter, Google Analytics ili tabela u koju stižu upiti. Ako gotova veza ne postoji, a alat dozvoljava povezivanje, napišem je sam."
+      },
+      {
+        "q": "Možete li da ubrzate moj WordPress sajt?",
+        "a": "Obično može. Najčešći razlozi su prevelike slike, previše dodataka i teška tema. Prvo izmerim sajt, pa vam kažem šta vredi popraviti, a kada je isplativije napraviti novi."
+      },
+      {
+        "q": "Šta mi treba, sajt ili web aplikacija?",
+        "a": "Sajt predstavlja firmu i dovodi upite. Aplikacija je alat u kome se nešto radi: korisnici se prijavljuju, unose podatke i vraćaju im se. Ako niste sigurni, opišite mi šta ljudi treba da urade i reći ću vam."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "Kakav sajt vam treba?",
+    "text": "Napišite mi čime se bavite i šta sajt treba da radi. Predlog i procenu dobijate u roku od 24 sata.",
+    "button": "Zatražite besplatnu procenu"
   }
 }

@@ -1,0 +1,50 @@
+@layer components {
+  .service-panel {
+    padding: var(--space-6);
+    border: 1px solid var(--color-svc-side-border);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(80% 80% at 100% 0%, var(--color-svc-side-glow), transparent 70%),
+      var(--color-svc-side-bg);
+
+    @media (min-width: 640px) {
+      /* sm */
+      padding: var(--space-8);
+    }
+
+    .service-panel-title {
+      margin-block-end: var(--space-6);
+      font-size: var(--fs-xl);
+    }
+
+    .service-panel-list {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    h4 {
+      font-size: var(--fs-base);
+    }
+
+    p {
+      color: var(--color-text-muted);
+    }
+
+    /* The line from one icon to the next: starts under the tile (3rem) and
+       covers the rest of the row plus the gap */
+    &[data-flow="true"] li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset-block: calc(50% + 1.5rem) calc(-50% - var(--space-6) + 1.5rem);
+      inset-inline-start: 1.5rem;
+      border-inline-start: 2px solid var(--color-icon-tile-border);
+    }
+  }
+}

@@ -1,9 +1,16 @@
 ---
-// Web development service page, shared by /en/services/web-development and /sr/usluge/izrada-web-sajtova.
+// Website development service page, shared by /en/services/web-development and /sr/usluge/izrada-web-sajtova.
 // The sections are listed only here; the locale files in src/pages just render <WebDevelopment />.
+// Order: intro + project → topics → steps → FAQ → CTA.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
+import FaqSection from "@/components/shared/FaqSection/FaqSection.astro";
+import ContactCtaSection from "@/components/shared/ContactCtaSection/ContactCtaSection.astro";
+import ServiceIntro from "../sections/ServiceIntro/ServiceIntro.astro";
+import ServiceTopics from "../sections/ServiceTopics/ServiceTopics.astro";
+import ServiceSteps from "../sections/ServiceSteps/ServiceSteps.astro";
 import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
 import type { Lang } from "@/i18n/ui";
 
 interface Props {
@@ -12,13 +19,39 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang).webDevelopment;
+const items = t.topics.items;
+
+// The first two ids are the same as on the old site, so old links still land
+// on the right card. projectId = the site shown on the phone.
+const topics = [
+  { id: "wordPressDevelopment", projectId: "travels-with-drea", ...items.wordPressDevelopment },
+  { id: "customWebDevelopment", projectId: "izo-decor-glass", ...items.customWebDevelopment },
+  { id: "webApplications", projectId: "planora-hub", ...items.webApplications },
+];
 ---
 
 <BaseLayout pageId="webDevelopment">
-  <PageHeader
-    badge={t.header.badge}
-    title={t.header.title}
-    titleHighlight={t.header.titleHighlight}
-    slogan={t.header.slogan}
+  <PageHeader {...t.header} />
+  <ServiceIntro
+    lang={lang}
+    title={t.intro.title}
+    text={t.intro.text}
+    link={{ href: getPath("webDesign", lang), text: t.intro.link }}
+    projectId="serbian-church-oakville"
+    caption={t.intro.caption}
   />
+  <ServiceTopics
+    lang={lang}
+    title={t.topics.title}
+    intro={t.topics.intro}
+    phoneAlt={t.topics.phoneAlt}
+    topics={topics}
+    links={[
+      { href: getPath("projects", lang), text: t.topics.projectsLink },
+      { href: getPath("webHosting", lang), text: t.topics.hostingLink },
+    ]}
+  />
+  <ServiceSteps {...t.steps} />
+  <FaqSection {...t.faq} />
+  <ContactCtaSection lang={lang} {...t.contactCta} />
 </BaseLayout>

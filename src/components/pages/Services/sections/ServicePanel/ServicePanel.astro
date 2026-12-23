@@ -1,0 +1,32 @@
+---
+// Picture replacement for service pages that have no website to show (SEO,
+// hosting, AI): a small panel with rows of icon + title + text. Goes into the
+// slot of <ServiceIntro>. `flow` joins the icons with a line, for lists where
+// one thing leads to the next (then it is an <ol>).
+import "./ServicePanel.css";
+import type { SvgComponent } from "astro/types";
+
+interface Props {
+  title: string;
+  items: readonly { icon: SvgComponent; title: string; text: string }[];
+  flow?: boolean;
+}
+
+const { title, items, flow = false } = Astro.props;
+const List = flow ? "ol" : "ul"; // dynamic tag: the variable must start with a capital
+---
+
+<div class="service-panel" data-flow={flow}>
+  <h3 class="service-panel-title">{title}</h3>
+  <List class="service-panel-list" role="list">
+    {items.map(({ icon: Icon, title, text }) => (
+      <li>
+        <span class="icon-tile"><Icon aria-hidden="true" /></span>
+        <div>
+          <h4>{title}</h4>
+          <p>{text}</p>
+        </div>
+      </li>
+    ))}
+  </List>
+</div>

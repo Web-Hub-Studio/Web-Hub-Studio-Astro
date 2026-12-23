@@ -3,6 +3,113 @@
     "badge": "AI WEBSITE COACHING",
     "title": "Build your own website with AI,",
     "titleHighlight": "with a pro by your side",
-    "slogan": "AI tools can put a website on your screen in minutes. We teach you the principles that make it fast, secure and easy for Google to understand."
+    "slogan": "AI tools can put a website on your screen in minutes. I teach you the principles that make it fast, secure and easy for Google to understand."
+  },
+  "intro": {
+    "title": "AI website coaching, so you're not guessing on your own",
+    "text": "The first version of a website is the easy part now. Knowing whether it is any good is harder. We work one-on-one on your real website: you build it, and I show you what to ask the AI for and what to check afterwards. You don't need to know how to code.",
+    "link": "Rather have it built for you? See website development"
+  },
+  "panel": {
+    "title": "What we check before launch",
+    "items": {
+      "phone": {
+        "title": "Phone",
+        "text": "Text reads without zooming and the buttons work."
+      },
+      "speed": {
+        "title": "Speed",
+        "text": "Images are light and there is no leftover code."
+      },
+      "google": {
+        "title": "Google",
+        "text": "Titles, descriptions and structure make sense."
+      },
+      "security": {
+        "title": "Security",
+        "text": "No passwords or keys are visible in the code."
+      }
+    }
+  },
+  "topics": {
+    "title": "What you will learn",
+    "intro": "The things AI won't tell you, in plain language.",
+    "designLink": "See web design",
+    "seoLink": "See SEO optimization",
+    "items": {
+      "fundamentals": {
+        "title": "The basics AI skips",
+        "text": "What a tidy page looks like, what real headings are and how to spot code that does nothing."
+      },
+      "wordpress": {
+        "title": "WordPress with AI, without plugin overload",
+        "text": "Every plugin slows the website down and needs updates. We pick only the ones you need and a light theme."
+      },
+      "security": {
+        "title": "Website security",
+        "text": "Passwords, two-step login, backups and SSL. We also check that AI left no keys in the code."
+      },
+      "launchReview": {
+        "title": "Review before launch",
+        "text": "We go through the whole website and send a test message from the form. You get a list of fixes and help with them."
+      }
+    }
+  },
+  "steps": {
+    "title": "How coaching works",
+    "intro": "Online, with screen sharing, in English or Serbian.",
+    "items": [
+      {
+        "title": "We see where you are",
+        "text": "A blank page or a website that got stuck."
+      },
+      {
+        "title": "We make a plan",
+        "text": "Which tool, which pages and how many sessions."
+      },
+      {
+        "title": "We work on your website",
+        "text": "After every session you know what comes next."
+      },
+      {
+        "title": "We review and you launch",
+        "text": "The website goes live once it passes the review."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions about AI website coaching",
+    "intro": "For people who like doing things themselves.",
+    "items": [
+      {
+        "q": "Do I need to know how to code?",
+        "a": "No. You won't learn to program. You learn enough to understand what AI has built and to judge whether it is good."
+      },
+      {
+        "q": "Which AI tools do you work with?",
+        "a": "I'm not tied to one. It can be an AI website builder, WordPress with AI or an AI coding assistant. If you have already chosen, we work with what you have."
+      },
+      {
+        "q": "Is a website built with AI secure?",
+        "a": "It can be, but not by default. AI tries to make the website work, not to protect it. No website is completely safe, but the basic measures stop the most common attacks."
+      },
+      {
+        "q": "Can a website built with AI show up on Google?",
+        "a": "Yes. Google looks at whether a page is useful and well organized, not at what it was made with. You need a clear structure, speed and your own words about your business, not the general sentences AI writes for everyone."
+      },
+      {
+        "q": "How many sessions will I need?",
+        "a": "Some people only need a review before launch, others want help from the first step. We agree on the number at the start, once I see where you are."
+      },
+      {
+        "q": "What if I get stuck or run out of time?",
+        "a": "I can take over and finish the website. Everything you have built so far stays yours."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "How far along is your website?",
+    "text": "Send me a link or describe the idea. Within 24 hours I'll suggest how to finish it.",
+    "button": "Write to me"
   }
 }

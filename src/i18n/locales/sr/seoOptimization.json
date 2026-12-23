@@ -3,6 +3,113 @@
     "badge": "SEO USLUGE",
     "title": "SEO optimizacija sajta",
     "titleHighlight": "za bolje mesto na Google-u",
-    "slogan": "Dokazanim SEO strategijama podižemo vaš sajt na Google-u, dovodimo organske posete i pretvaramo pretrage u nove klijente."
+    "slogan": "Sređujem sajt, tekstove i Google Business profil, da vas pronađu ljudi koji već traže ono što radite."
+  },
+  "intro": {
+    "title": "SEO usluge za firme koje žive od svog grada",
+    "text": "Većina kupaca ne traži vašu firmu po imenu, nego uslugu i grad. SEO optimizacija sajta radi na tome da vas Google tada razume i prikaže. Radim za firme iz Čačka, Kraljeva, Gornjeg Milanovca, Kragujevca i cele Srbije.",
+    "link": "Nemate sajt? Pogledajte izradu sajtova"
+  },
+  "panel": {
+    "title": "Put od pretrage do poziva",
+    "items": {
+      "search": {
+        "title": "Neko traži uslugu",
+        "text": "Na primer „popravka krova Čačak“."
+      },
+      "maps": {
+        "title": "Vidi vas na mapi",
+        "text": "Uređen profil, tačno radno vreme i ocene."
+      },
+      "page": {
+        "title": "Otvori pravu stranicu",
+        "text": "Stranicu baš o toj usluzi, koja se brzo učita."
+      },
+      "call": {
+        "title": "Pozove vas",
+        "text": "Broj je na vrhu i dovoljan je jedan dodir."
+      }
+    }
+  },
+  "topics": {
+    "title": "Šta obuhvata SEO optimizacija",
+    "intro": "Krećem od onoga što vas najviše koči.",
+    "designLink": "Pogledajte web dizajn",
+    "hostingLink": "Pogledajte web hosting",
+    "items": {
+      "onPage": {
+        "title": "On-page SEO",
+        "text": "Svaka usluga dobija svoju stranicu, sa naslovom i tekstom koji odgovaraju onome što ljudi kucaju u Google."
+      },
+      "technicalSEO": {
+        "title": "Tehnički SEO",
+        "text": "Brzina, prikaz na telefonu, mapa sajta, neispravni linkovi i strukturirani podaci. Ono što posetilac ne vidi, a Google čita."
+      },
+      "googleMaps": {
+        "title": "Lokalni SEO i Google mape",
+        "text": "Sređujem Google Business profil: kategorije, usluge, slike i podatke koji se slažu sa sajtom. Pokazujem vam i kako da tražite ocene."
+      },
+      "SEOAnalytics": {
+        "title": "Praćenje i izveštaji",
+        "text": "Jednom mesečno dobijate izveštaj iz Search Console-a, objašnjen običnim jezikom: šta ljudi kucaju, gde ste i šta radim sledeće."
+      }
+    }
+  },
+  "steps": {
+    "title": "Kako radim SEO",
+    "intro": "Prvo proverim, pa tek onda menjam.",
+    "items": [
+      {
+        "title": "Pregled sajta",
+        "text": "Gledam sajt, Search Console i Google Business profil."
+      },
+      {
+        "title": "Plan",
+        "text": "Dobijate spisak: šta popraviti odmah, a šta može da sačeka."
+      },
+      {
+        "title": "Izmene",
+        "text": "Sređujem tehniku, stranice i profil."
+      },
+      {
+        "title": "Merenje",
+        "text": "Pratimo šta se pomerilo i prema tome biram sledeći korak."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pitanja o SEO optimizaciji",
+    "intro": "Iskreno o rokovima i obećanjima.",
+    "items": [
+      {
+        "q": "Za koliko vremena SEO daje rezultate?",
+        "a": "Prvi pomaci se obično vide posle nekoliko meseci. Zavisi od konkurencije i od stanja sajta. Lokalne pretrage u manjim gradovima najčešće se pomeraju brže od onih za celu Srbiju."
+      },
+      {
+        "q": "Šta je lokalni SEO?",
+        "a": "Rad na tome da vas pronađu ljudi iz okoline, na primer kada traže „vodoinstalater Kraljevo“. Obuhvata Google Business profil, iste kontakt podatke svuda na internetu i stranice koje jasno kažu gde radite."
+      },
+      {
+        "q": "Možete li da garantujete prvo mesto na Google-u?",
+        "a": "Ne, i ne verujte nikome ko to obeća. Redosled određuje Google. Mogu da obećam posao koji je urađen kako treba i izveštaj iz koga vidite šta se promenilo."
+      },
+      {
+        "q": "Šta vam treba od mene za početak?",
+        "a": "Pristup sajtu, Search Console-u i Google Business profilu. Ako ih nemate, pomažem vam da ih otvorite. Treba mi i spisak usluga koje vam donose najviše posla."
+      },
+      {
+        "q": "Da li je SEO jednokratan posao?",
+        "a": "Tehničke greške se često srede jednom. Tekstovi, ocene i konkurencija se stalno menjaju, pa se dobro mesto lakše zadrži uz povremeni rad. Posle prvog pregleda kažem vam šta je dovoljno za vaš slučaj."
+      },
+      {
+        "q": "Koja je razlika između SEO-a i Google oglasa?",
+        "a": "Oglas se prikazuje dok ga plaćate. Rezultati od SEO-a dolaze sporije, ali ne nestaju onog dana kada prestanete da plaćate klikove. Mogu da rade i zajedno."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "Želite da znate zašto vas nema na Google-u?",
+    "text": "Pošaljite mi adresu sajta i grad u kome radite. Javljam se u roku od 24 sata sa prvim zapažanjima i procenom.",
+    "button": "Zatražite besplatnu procenu"
   }
 }

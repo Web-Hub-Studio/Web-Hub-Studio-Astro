@@ -3,6 +3,116 @@
     "badge": "WEB HOSTING",
     "title": "Brz i siguran",
     "titleHighlight": "web hosting",
-    "slogan": "Više od hostinga: dizajniramo, pravimo i hostujemo vaš sajt na brzim serverima sa jakom zaštitom, da uvek radi, brzo se učitava i da ne morate da brinete o tome."
+    "slogan": "Vaš sajt držim na brzom serveru, pravim rezervne kopije i brinem o sertifikatu, da vi o tome ne morate da mislite."
+  },
+  "intro": {
+    "title": "Web hosting za firme, sa čovekom koga možete da pozovete",
+    "text": "Hosting, sajt i mejl su na jednom mestu i kod jedne osobe. Kada nešto zapne, ne objašnjavate problem iznova svakom operateru. Hosting držim za firme iz Čačka, Kraljeva, Gornjeg Milanovca, Kragujevca i cele Srbije.",
+    "link": "Treba vam i sajt? Pogledajte izradu sajtova"
+  },
+  "panel": {
+    "title": "O čemu brinem umesto vas",
+    "items": {
+      "server": {
+        "title": "Server",
+        "text": "Brz SSD disk, podešen za vaš sajt."
+      },
+      "ssl": {
+        "title": "SSL sertifikat",
+        "text": "Katanac u pregledaču, uključen u hosting."
+      },
+      "backup": {
+        "title": "Rezervne kopije",
+        "text": "Svake nedelje, da ima šta da se vrati."
+      },
+      "email": {
+        "title": "Mejl na vašem domenu",
+        "text": "Na primer info@vasafirma.rs."
+      }
+    }
+  },
+  "topics": {
+    "title": "Šta dobijate uz hosting",
+    "seoLink": "Pogledajte SEO optimizaciju",
+    "designLink": "Pogledajte web dizajn",
+    "items": {
+      "whatIsWebHosting": {
+        "title": "Šta je web hosting?",
+        "text": "Prostor na računaru koji je stalno uključen i povezan na internet. Na njemu stoje fajlovi vašeg sajta. Domen je adresa, a hosting je mesto na koje ta adresa vodi."
+      },
+      "ourWebHosting": {
+        "title": "Hosting i sajt zajedno",
+        "text": "Kada sajt pravim i hostujem ja, server je podešen baš za njega. Izrada tada košta manje, a za sve zovete jedan broj."
+      },
+      "securePlatform": {
+        "title": "Sigurnost i rezervne kopije",
+        "text": "Svaki sajt radi preko HTTPS-a. Ako nešto pođe po zlu, vraćam ga iz nedeljne kopije."
+      },
+      "cPanelHosting": {
+        "title": "cPanel kontrolna tabla",
+        "text": "Imate svoj pristup: mejl adrese, fajlovi i domeni na jednom mestu. Ako ne želite da ulazite u to, radim ja."
+      }
+    }
+  },
+  "steps": {
+    "title": "Kako prebacujem sajt na novi hosting",
+    "intro": "Stari sajt radi sve dok novi nije proveren.",
+    "items": [
+      {
+        "title": "Pogledam šta imate",
+        "text": "Sajt, mejl adrese i gde je registrovan domen."
+      },
+      {
+        "title": "Kopiram sajt",
+        "text": "Prebacujem fajlove, bazu i mejl na novi server."
+      },
+      {
+        "title": "Proverim",
+        "text": "Otvaram stranice i šaljem probnu poruku sa forme."
+      },
+      {
+        "title": "Preusmerim domen",
+        "text": "Tek kada sve radi. Stari hosting gasite posle toga."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pitanja o web hostingu",
+    "intro": "Domen, mejl i selidba sajta.",
+    "items": [
+      {
+        "q": "Šta je uključeno u hosting?",
+        "a": "SSD prostor po dogovoru, SSL sertifikat, nedeljne rezervne kopije, cPanel, FTP pristup i mejl adrese na vašem domenu. Veličinu biramo prema tome koliko sajtova, slika i mejlova imate, pa ne plaćate prostor koji vam ne treba."
+      },
+      {
+        "q": "Mogu li da držim više sajtova na jednom hostingu?",
+        "a": "Da. Na jednom hostingu može da stoji više sajtova, svaki na svom domenu i sa svojim mejl adresama. Kažete mi koliko ih imate, pa prema tome dogovorimo veličinu."
+      },
+      {
+        "q": "Mogu li da prebacim postojeći sajt kod vas?",
+        "a": "Da. Prebacujem i sajt i mejl, i proveravam da sve radi pre nego što se domen preusmeri."
+      },
+      {
+        "q": "Da li će sajt biti nedostupan tokom selidbe?",
+        "a": "Selidba se radi tako da stari sajt ostane uključen dok se domen ne preusmeri. Ta promena se širi internetom od nekoliko minuta do dan ili dva, a posetioci za to vreme vide staru ili novu kopiju sajta."
+      },
+      {
+        "q": "Koja je razlika između domena i hostinga?",
+        "a": "Domen je adresa, na primer vasafirma.rs, i registruje se svake godine. Hosting je prostor na kome sajt stoji. Trebaju vam oba, a ne moraju biti kod iste firme. Važno je samo da domen glasi na vas."
+      },
+      {
+        "q": "Da li dobijam poslovnu mejl adresu?",
+        "a": "Da, na svom domenu. Možete da je koristite u telefonu, Outlook-u ili Gmail-u, a podešavanje uradim sa vama."
+      },
+      {
+        "q": "Da li je zajednički hosting dovoljan za moj sajt?",
+        "a": "Za prezentacioni sajt, blog ili manju prodavnicu jeste. Ako očekujete mnogo poseta odjednom ili imate zahtevnu aplikaciju, reći ću vam i predložiti jače rešenje."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "Želite hosting o kome ne morate da mislite?",
+    "text": "Pošaljite mi adresu sajta, ili napišite da tek krećete. Ponudu dobijate u roku od 24 sata.",
+    "button": "Zatražite ponudu"
   }
 }

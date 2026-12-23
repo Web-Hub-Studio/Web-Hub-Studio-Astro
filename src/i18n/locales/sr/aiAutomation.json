@@ -3,6 +3,113 @@
     "badge": "AI AUTOMATIZACIJA",
     "title": "AI automatizacija poslovanja",
     "titleHighlight": "bez rutinskih poslova",
-    "slogan": "Povezujemo vaš mejl, sajt, tabele i kalendar tako da se poslovi koji se ponavljaju obavljaju sami. Vama ostaje više vremena, a ništa se ne zaboravlja."
+    "slogan": "Povezujem vaš mejl, sajt, tabele i kalendar tako da se poslovi koji se ponavljaju obavljaju sami. Vama ostaje više vremena, a ništa se ne zaboravlja."
+  },
+  "intro": {
+    "title": "Automatizacija za male firme, jedan po jedan posao",
+    "text": "Ne morate da menjate način rada. Uzmemo posao koji vam svake nedelje pojede najviše vremena i povežem alate koje već imate. Radim u n8n-u, platformi za automatizaciju, a kada gotova veza ne postoji, pišem kod. Radim za firme iz Čačka, Kraljeva, Kragujevca i cele Srbije.",
+    "link": "Želite sami da radite uz AI? Pogledajte obuku"
+  },
+  "panel": {
+    "title": "Primer: stigao je upit sa sajta",
+    "items": {
+      "inquiry": {
+        "title": "Klijent popuni formu",
+        "text": "U nedelju uveče, dok ne radite."
+      },
+      "reply": {
+        "title": "Odmah dobije odgovor",
+        "text": "Da je poruka stigla i kada ćete se javiti."
+      },
+      "table": {
+        "title": "Upit je u tabeli",
+        "text": "Ime, telefon, usluga i datum, bez prepisivanja."
+      },
+      "notify": {
+        "title": "Vama stigne obaveštenje",
+        "text": "A ako ponuda ostane bez odgovora, i podsetnik."
+      }
+    }
+  },
+  "topics": {
+    "title": "Šta može da se automatizuje",
+    "intro": "Četiri posla od kojih firme najčešće kreću.",
+    "developmentLink": "Pogledajte izradu sajtova",
+    "productsLink": "Pogledajte moje proizvode",
+    "items": {
+      "emailDocs": {
+        "title": "Mejlovi i dokumenta",
+        "text": "Iz porudžbina i računa koji stižu mejlom izvlače se podaci i upisuju u Google Sheets ili Excel. Prilozi idu u pravi folder."
+      },
+      "leads": {
+        "title": "Upiti i ponude",
+        "text": "Svaki upit sa sajta dobija odgovor i mesto u tabeli. Na ponudu bez odgovora ide ljubazan podsetnik."
+      },
+      "bookings": {
+        "title": "Zakazivanje i podsetnici",
+        "text": "Klijent bira slobodan termin, upisuje se u vaš kalendar, a pred dolazak dobija podsetnik."
+      },
+      "assistants": {
+        "title": "AI asistent i chatbot",
+        "text": "Odgovara na česta pitanja samo iz podataka koje mu date. Kada ne zna, prosleđuje razgovor vama."
+      }
+    }
+  },
+  "steps": {
+    "title": "Kako uvodim automatizaciju",
+    "intro": "Počinjemo od jednog posla, a ne od cele firme.",
+    "items": [
+      {
+        "title": "Opišete posao",
+        "text": "Korak po korak, kako ga danas radite."
+      },
+      {
+        "title": "Dogovorimo pravila",
+        "text": "Šta ide samo, a šta čeka vašu potvrdu."
+      },
+      {
+        "title": "Napravim i testiram",
+        "text": "Na pravim primerima iz vašeg posla."
+      },
+      {
+        "title": "Uključim i pratim",
+        "text": "Kada nešto zapne, stiže mi obaveštenje o grešci."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pitanja o AI automatizaciji",
+    "intro": "Šta može, šta ne može i ko drži kontrolu.",
+    "items": [
+      {
+        "q": "Šta sve može da se automatizuje u maloj firmi?",
+        "a": "Skoro svaki posao koji se ponavlja i ima jasna pravila: upis podataka iz mejla u tabelu, odgovori na upite, zakazivanje, podsetnici, slanje ponuda. Ako možete da objasnite korake, verovatno može da se automatizuje."
+      },
+      {
+        "q": "Da li moram da menjam alate koje već koristim?",
+        "a": "Ne. Povezujem ono što imate: Gmail, Outlook, Google Sheets, Excel na Microsoft 365, kalendar i sajt. Nov alat predlažem samo kada postojeći ne može da se poveže."
+      },
+      {
+        "q": "Da li će AI odgovarati mojim klijentima bez moje kontrole?",
+        "a": "Samo ako to želite. AI može da pripremi odgovor koji vi odobravate, ili da sam šalje jednostavne poruke, na primer potvrdu da je upit stigao."
+      },
+      {
+        "q": "Može li AI da pogreši?",
+        "a": "Može. Zato mu ne prepuštam odluke koje nešto koštaju: cene, plaćanja i važne poruke čekaju vašu potvrdu. Gde je dovoljno obično pravilo, AI i ne koristim."
+      },
+      {
+        "q": "Šta ako automatizacija prestane da radi?",
+        "a": "Svaka ima obaveštenje o grešci, pa saznam kada nešto stane. Alati se vremenom menjaju, zato nudim i održavanje."
+      },
+      {
+        "q": "Od čega zavisi cena automatizacije?",
+        "a": "Od broja koraka i alata koje treba povezati. Neki alati imaju i svoju pretplatu. Sve to vidite u proceni, pre početka rada."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "Koji posao vam svake nedelje pojede najviše vremena?",
+    "text": "Opišite ga u nekoliko rečenica. U roku od 24 sata iskreno ću vam reći da li se isplati automatizovati ga.",
+    "button": "Zatražite besplatnu procenu"
   }
 }

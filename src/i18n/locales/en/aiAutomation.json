@@ -3,6 +3,113 @@
     "badge": "AI AUTOMATION",
     "title": "AI business automation",
     "titleHighlight": "that handles the busywork",
-    "slogan": "We connect your email, website, spreadsheets and calendar so repetitive tasks run on their own. You get your hours back, and nothing slips through the cracks."
+    "slogan": "I connect your email, website, spreadsheets and calendar so repetitive tasks run on their own. You get your hours back, and nothing slips through the cracks."
+  },
+  "intro": {
+    "title": "AI automation for small businesses, one task at a time",
+    "text": "You don't have to change the way you work. We take the task that eats up most of your week, and I connect the tools you already have. I build in n8n, an automation platform, and write code when there is no ready-made connection. I work with businesses in Burlington, Oakville, Hamilton and across Ontario.",
+    "link": "Want to work with AI yourself? See coaching"
+  },
+  "panel": {
+    "title": "Example: a new website inquiry",
+    "items": {
+      "inquiry": {
+        "title": "A customer fills in the form",
+        "text": "On Sunday evening, while you're off."
+      },
+      "reply": {
+        "title": "They get a reply right away",
+        "text": "Your message arrived, and here is when we'll be in touch."
+      },
+      "table": {
+        "title": "The inquiry is in your sheet",
+        "text": "Name, phone, service and date, with no retyping."
+      },
+      "notify": {
+        "title": "You get a notification",
+        "text": "And a reminder if the quote goes unanswered."
+      }
+    }
+  },
+  "topics": {
+    "title": "What can be automated",
+    "intro": "Four tasks businesses most often start with.",
+    "developmentLink": "See website development",
+    "productsLink": "See my products",
+    "items": {
+      "emailDocs": {
+        "title": "Email and documents",
+        "text": "Details from emailed orders and invoices are pulled out and saved to Google Sheets or Excel. Attachments go to the right folder."
+      },
+      "leads": {
+        "title": "Inquiries and quotes",
+        "text": "Every website inquiry gets a reply and a row in your sheet. A quote with no answer gets a polite reminder."
+      },
+      "bookings": {
+        "title": "Bookings and reminders",
+        "text": "The client picks a free time, it lands in your calendar, and a reminder goes out before the visit."
+      },
+      "assistants": {
+        "title": "AI assistant and chatbot",
+        "text": "It answers common questions using only the information you give it. When it doesn't know, it passes the conversation to you."
+      }
+    }
+  },
+  "steps": {
+    "title": "How I set up an automation",
+    "intro": "We start with one task, not the whole business.",
+    "items": [
+      {
+        "title": "You describe the task",
+        "text": "Step by step, the way you do it today."
+      },
+      {
+        "title": "We agree on the rules",
+        "text": "What runs on its own and what waits for your approval."
+      },
+      {
+        "title": "I build and test it",
+        "text": "On real examples from your work."
+      },
+      {
+        "title": "I switch it on and watch it",
+        "text": "When something fails, I get an error notification."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions about AI automation",
+    "intro": "What it can do, what it can't and who stays in control.",
+    "items": [
+      {
+        "q": "What can be automated in a small business?",
+        "a": "Almost any task that repeats and follows clear rules: saving data from email to a spreadsheet, replying to inquiries, bookings, reminders, sending quotes. If you can explain the steps, it can probably be automated."
+      },
+      {
+        "q": "Do I need to replace the tools I already use?",
+        "a": "No. I connect what you have: Gmail, Outlook, Google Sheets, Excel on Microsoft 365, your calendar and your website. I suggest a new tool only when the current one can't be connected."
+      },
+      {
+        "q": "Will AI reply to my customers without my control?",
+        "a": "Only if you want it to. AI can prepare a reply for you to approve, or send simple messages on its own, such as a confirmation that the inquiry arrived."
+      },
+      {
+        "q": "Can AI make mistakes?",
+        "a": "Yes. That is why I don't leave costly decisions to it: prices, payments and important messages wait for your approval. Where a simple rule is enough, I don't use AI at all."
+      },
+      {
+        "q": "What if an automation stops working?",
+        "a": "Each one has an error notification, so I find out when something stops. Tools change over time, which is why I also offer maintenance."
+      },
+      {
+        "q": "What does the price of an automation depend on?",
+        "a": "On the number of steps and tools to connect. Some tools also have their own subscription. You see all of it in the estimate, before work starts."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "Which task eats up most of your week?",
+    "text": "Describe it in a few sentences. Within 24 hours I'll tell you honestly whether it is worth automating.",
+    "button": "Get a free estimate"
   }
 }

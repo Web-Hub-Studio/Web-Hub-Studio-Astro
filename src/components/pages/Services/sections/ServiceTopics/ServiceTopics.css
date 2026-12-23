@@ -15,6 +15,22 @@
         /* lg */
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
+
+      /* Icon cards: two in a row from md, and never sideways */
+      &[data-cards="icon"] {
+        @media (min-width: 768px) {
+          /* md */
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .service-topic {
+          display: block;
+        }
+
+        .icon-tile {
+          margin-block-end: var(--space-4);
+        }
+      }
     }
 
     .service-topics-links {

@@ -3,6 +3,116 @@
     "badge": "WEB HOSTING",
     "title": "Fast & secure",
     "titleHighlight": "web hosting",
-    "slogan": "More than hosting: we design, build and host your website on fast servers with strong security, so it stays online, loads quickly and you never have to think about it."
+    "slogan": "I keep your website on a fast server, make backups and look after the certificate, so you never have to think about it."
+  },
+  "intro": {
+    "title": "Small business web hosting, with a person you can call",
+    "text": "Your hosting, website and email are in one place, with one person. When something breaks, you don't explain the problem again to every support agent. I host websites for businesses in Burlington, Oakville, Mississauga, Hamilton and across Ontario.",
+    "link": "Need a website too? See website development"
+  },
+  "panel": {
+    "title": "What I look after for you",
+    "items": {
+      "server": {
+        "title": "Server",
+        "text": "Fast SSD storage, set up for your website."
+      },
+      "ssl": {
+        "title": "SSL certificate",
+        "text": "The padlock in the browser, included."
+      },
+      "backup": {
+        "title": "Backups",
+        "text": "Every week, so there is a copy to go back to."
+      },
+      "email": {
+        "title": "Email on your domain",
+        "text": "For example info@yourbusiness.ca."
+      }
+    }
+  },
+  "topics": {
+    "title": "What you get with hosting",
+    "seoLink": "See SEO optimization",
+    "designLink": "See web design",
+    "items": {
+      "whatIsWebHosting": {
+        "title": "What is web hosting?",
+        "text": "Space on a computer that is always on and connected to the internet. Your website files live there. The domain is the address, and hosting is the place that address leads to."
+      },
+      "ourWebHosting": {
+        "title": "Hosting and website together",
+        "text": "When I build and host your website, the server is set up for it. The build then costs less, and you call one number for everything."
+      },
+      "securePlatform": {
+        "title": "Security and backups",
+        "text": "Every website runs on HTTPS. If something goes wrong, I restore it from the weekly backup."
+      },
+      "cPanelHosting": {
+        "title": "cPanel hosting",
+        "text": "You get your own access: email addresses, files and domains in one place. If you'd rather not touch it, I do it for you."
+      }
+    }
+  },
+  "steps": {
+    "title": "How I move your website to new hosting",
+    "intro": "The old website keeps running until the new one is checked.",
+    "items": [
+      {
+        "title": "I look at what you have",
+        "text": "The website, the email addresses and where the domain is registered."
+      },
+      {
+        "title": "I copy the website",
+        "text": "Files, database and email go to the new server."
+      },
+      {
+        "title": "I test it",
+        "text": "I open the pages and send a test message from the form."
+      },
+      {
+        "title": "I switch the domain",
+        "text": "Only when everything works. You cancel the old hosting after that."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions about web hosting",
+    "intro": "Domains, email and moving a website.",
+    "items": [
+      {
+        "q": "What is included in the hosting?",
+        "a": "SSD storage in a size we agree on, an SSL certificate, weekly backups, cPanel, FTP access and email addresses on your domain. We choose the size based on how many websites, photos and emails you have, so you don't pay for space you don't need."
+      },
+      {
+        "q": "Can I keep several websites on one hosting plan?",
+        "a": "Yes. One hosting plan can hold several websites, each on its own domain and with its own email addresses. Tell me how many you have, and we agree on the size from there."
+      },
+      {
+        "q": "Can I move my existing website to you?",
+        "a": "Yes. I move both the website and the email, and check that everything works before the domain is switched."
+      },
+      {
+        "q": "Will my website go down during the move?",
+        "a": "The move is done so that the old website stays on until the domain is switched. That change takes from a few minutes to a day or two to spread, and visitors see either the old or the new copy in the meantime."
+      },
+      {
+        "q": "What is the difference between a domain and hosting?",
+        "a": "A domain is the address, like yourbusiness.ca, and you renew it regularly. Hosting is the space where the website lives. You need both, but they don't have to be with the same company. What matters is that the domain is registered in your name."
+      },
+      {
+        "q": "Do I get a business email address?",
+        "a": "Yes, on your own domain. You can use it on your phone, in Outlook or in Gmail, and I set it up with you."
+      },
+      {
+        "q": "Is shared hosting enough for my website?",
+        "a": "For a business website, a blog or a smaller store, yes. If you expect a lot of visitors at once or have a demanding app, I'll tell you and suggest something stronger."
+      }
+    ]
+  },
+  "contactCta": {
+    "title": "Want hosting you don't have to think about?",
+    "text": "Send me your website address, or tell me you're just starting out. You get a quote within 24 hours.",
+    "button": "Get a quote"
   }
 }

@@ -1,9 +1,23 @@
 ---
 // AI website coaching service page, shared by /en/services/ai-website-coaching and /sr/usluge/ai-obuka-za-izradu-sajta.
 // The sections are listed only here; the locale files in src/pages just render <AiWebsiteCoaching />.
+// Order: intro + panel → topics → steps → FAQ → CTA.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
+import FaqSection from "@/components/shared/FaqSection/FaqSection.astro";
+import ContactCtaSection from "@/components/shared/ContactCtaSection/ContactCtaSection.astro";
+import ServiceIntro from "../sections/ServiceIntro/ServiceIntro.astro";
+import ServicePanel from "../sections/ServicePanel/ServicePanel.astro";
+import ServiceTopics from "../sections/ServiceTopics/ServiceTopics.astro";
+import ServiceSteps from "../sections/ServiceSteps/ServiceSteps.astro";
+import GraduationCapIcon from "@/assets/icons/graduation-cap.svg";
+import LayoutTemplateIcon from "@/assets/icons/layout-template.svg";
+import SearchIcon from "@/assets/icons/search.svg";
+import ShieldCheckIcon from "@/assets/icons/shield-check.svg";
+import SmartphoneIcon from "@/assets/icons/smartphone.svg";
+import ZapIcon from "@/assets/icons/zap.svg";
 import { getTranslations } from "@/i18n/utils";
+import { getPath } from "@/i18n/slugs";
 import type { Lang } from "@/i18n/ui";
 
 interface Props {
@@ -12,13 +26,46 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang).aiWebsiteCoaching;
+const items = t.topics.items;
+const rows = t.panel.items;
+
+// The ids are the same as on the old site, so old links still land on the right card.
+const topics = [
+  { id: "fundamentals", icon: GraduationCapIcon, ...items.fundamentals },
+  { id: "wordpress", icon: LayoutTemplateIcon, ...items.wordpress },
+  { id: "security", icon: ShieldCheckIcon, ...items.security },
+  { id: "launchReview", icon: SearchIcon, ...items.launchReview },
+];
+
+const panel = [
+  { icon: SmartphoneIcon, ...rows.phone },
+  { icon: ZapIcon, ...rows.speed },
+  { icon: SearchIcon, ...rows.google },
+  { icon: ShieldCheckIcon, ...rows.security },
+];
 ---
 
 <BaseLayout pageId="aiWebsiteCoaching">
-  <PageHeader
-    badge={t.header.badge}
-    title={t.header.title}
-    titleHighlight={t.header.titleHighlight}
-    slogan={t.header.slogan}
+  <PageHeader {...t.header} />
+  <ServiceIntro
+    lang={lang}
+    title={t.intro.title}
+    text={t.intro.text}
+    link={{ href: getPath("webDevelopment", lang), text: t.intro.link }}
+  >
+    <ServicePanel title={t.panel.title} items={panel} />
+  </ServiceIntro>
+  <ServiceTopics
+    lang={lang}
+    title={t.topics.title}
+    intro={t.topics.intro}
+    topics={topics}
+    links={[
+      { href: getPath("webDesign", lang), text: t.topics.designLink },
+      { href: getPath("seoOptimization", lang), text: t.topics.seoLink },
+    ]}
   />
+  <ServiceSteps {...t.steps} />
+  <FaqSection {...t.faq} />
+  <ContactCtaSection lang={lang} {...t.contactCta} />
 </BaseLayout>

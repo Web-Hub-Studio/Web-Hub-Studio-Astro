@@ -2,6 +2,8 @@
 // First section of a service page: what the service is, a link to a related
 // service, and one real project next to it (desktop picture + phone).
 // Each service page should show a different project where possible.
+// Pages without a website to show leave out projectId and put their own
+// content (ServicePanel) in the slot.
 import "./ServiceIntro.css";
 import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
@@ -14,15 +16,15 @@ interface Props {
   title: string;
   text: string;
   link: { href: string; text: string };
-  projectId: string; // file name in src/content/projects
-  caption: string; // text of the link to the live project
+  projectId?: string; // file name in src/content/projects
+  caption?: string; // text of the link to the live project
 }
 
 const { lang, title, text, link, projectId, caption } = Astro.props;
 
-const project = await getEntry("projects", projectId);
-if (!project) throw new Error(`ServiceIntro: no project "${projectId}"`);
-const { url, alt, image, screenshot, screenshotPhone } = project.data;
+const project = projectId ? await getEntry("projects", projectId) : undefined;
+if (projectId && !project) throw new Error(`ServiceIntro: no project "${projectId}"`);
+const { url, alt, image, screenshot, screenshotPhone } = project?.data ?? {};
 ---
 
 <section class="service-intro" aria-labelledby="serviceIntroTitle">
@@ -36,28 +38,32 @@ const { url, alt, image, screenshot, screenshotPhone } = project.data;
       </a>
     </div>
 
-    <figure class="service-intro-project">
-      <div class="service-intro-media">
-        <Image
-          class="service-intro-desktop"
-          src={screenshot ?? image}
-          alt={alt[lang]}
-          widths={[480, 800, 1280]}
-          sizes="(min-width: 1024px) 42vw, 92vw"
-        />
-        {/* alt="": the desktop picture's alt already mentions the phone */}
-        {screenshot && screenshotPhone && (
-          <div class="service-intro-phone">
-            <PhoneFrame src={screenshotPhone[lang]} alt="" sizes="(min-width: 1024px) 9vw, 21vw" />
-          </div>
-        )}
-      </div>
-      <figcaption>
-        <a class="arrow-link" href={url} target="_blank" rel="noopener">
-          {caption}
-          <ArrowRightIcon aria-hidden="true" />
-        </a>
-      </figcaption>
-    </figure>
+    {url && image && alt ? (
+      <figure class="service-intro-project">
+        <div class="service-intro-media">
+          <Image
+            class="service-intro-desktop"
+            src={screenshot ?? image}
+            alt={alt[lang]}
+            widths={[480, 800, 1280]}
+            sizes="(min-width: 1024px) 42vw, 92vw"
+          />
+          {/* alt="": the desktop picture's alt already mentions the phone */}
+          {screenshot && screenshotPhone && (
+            <div class="service-intro-phone">
+              <PhoneFrame src={screenshotPhone[lang]} alt="" sizes="(min-width: 1024px) 9vw, 21vw" />
+            </div>
+          )}
+        </div>
+        <figcaption>
+          <a class="arrow-link" href={url} target="_blank" rel="noopener">
+            {caption}
+            <ArrowRightIcon aria-hidden="true" />
+          </a>
+        </figcaption>
+      </figure>
+    ) : (
+      <slot />
+    )}
   </div>
 </section>

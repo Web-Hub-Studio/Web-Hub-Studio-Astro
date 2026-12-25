@@ -5,10 +5,10 @@ import { getPath, type PageId } from "@/i18n/slugs";
 import type { Lang } from "@/i18n/ui";
 import { getTranslations } from "@/i18n/utils";
 
-interface Props {
-  pageId?: PageId;
-  lang: Lang;
-}
+type Props =
+  | { pageId : PageId; noindex?: never; lang: Lang }
+  | { pageId?: never; noindex: true; lang: Lang }
+
 
 const { pageId, lang } = Astro.props;
 const t = getTranslations(lang);

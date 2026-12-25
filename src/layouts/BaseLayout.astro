@@ -7,9 +7,9 @@ import type { PageId } from "@/i18n/slugs";
 import Footer from "@/components/layout/Footer/Footer.astro";
 import SeoHead from "@/components/layout/SeoHead/SeoHead.astro";
 
-interface Props {
-  pageId?: PageId;
-}
+type Props =
+  | { pageId : PageId; noindex?: never}
+  | { pageId?: never; noindex: true }
 
 const locale = getLang(Astro.currentLocale);
 const htmlLang = locale === "sr" ? "sr-RS" : "en";
@@ -21,7 +21,7 @@ const { pageId } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <SeoHead pageId={pageId} lang={locale} />
+    <SeoHead {...Astro.props} lang={locale} />
     <slot name="head" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

@@ -85,6 +85,44 @@
     }
   }
 
+  /* List with a check mark in front of each item (Services hub, Products) */
+  .check-list {
+    display: grid;
+    gap: var(--space-2);
+
+    li {
+      position: relative;
+      padding-inline-start: var(--space-8);
+    }
+
+    /* Check mark drawn with CSS: a circle, and inside it an "L" made of two
+       borders, turned 45deg */
+    li::before,
+    li::after {
+      content: "";
+      position: absolute;
+    }
+
+    li::before {
+      inset-block-start: 0.2em;
+      inset-inline-start: 0;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      border-radius: var(--radius-full);
+      background-color: var(--color-svc-check-bg);
+    }
+
+    li::after {
+      inset-block-start: 0.45em;
+      inset-inline-start: 0.47rem;
+      inline-size: 0.32rem;
+      block-size: 0.6rem;
+      border: solid var(--color-svc-label);
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+    }
+  }
+
   /* Text link with an arrow that moves on hover (Services hub, service pages) */
   .arrow-link {
     display: inline-flex;

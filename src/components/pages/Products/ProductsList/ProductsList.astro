@@ -1,0 +1,61 @@
+---
+// Products page: one block per product (picture + text). The article ids are
+// the anchors the MegaMenu links to (/products#planora-hub).
+import "./ProductsList.css";
+import { Image } from "astro:assets";
+import ArrowRightIcon from "@/assets/icons/arrow-right.svg";
+import LinkBtn from "@/components/shared/LinkBtn/LinkBtn.astro";
+import { products } from "@/data/products";
+import { getTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { products: t, common } = getTranslations(lang);
+---
+
+<div class="products-list">
+  <div class="container products-list-items">
+    {products.map(({ key, anchor, icon: Icon, badge, image, href, demoUrl }) => {
+      const item = t.items[key];
+      const titleId = `productTitle-${key}`;
+      return (
+        <article id={anchor} class="product" aria-labelledby={titleId}>
+          <div class="product-text">
+            <header class="product-heading">
+              <span class="icon-tile"><Icon aria-hidden="true" /></span>
+              <h2 id={titleId} class="product-title">{common.megaMenu.products[key].name}</h2>
+              <span class="product-badge">{badge}</span>
+            </header>
+            <p class="product-description">{item.description}</p>
+            <ul class="check-list" role="list">
+              {item.features.map((feature) => <li>{feature}</li>)}
+            </ul>
+            <div class="product-actions">
+              <LinkBtn href={href}>{item.cta}</LinkBtn>
+              {demoUrl && (
+                <a class="arrow-link" href={demoUrl} target="_blank" rel="noopener">
+                  {t.demo}
+                  <ArrowRightIcon aria-hidden="true" />
+                </a>
+              )}
+            </div>
+            <p class="product-note">{item.note}</p>
+          </div>
+
+          <Image
+            class="product-image"
+            src={image[lang]}
+            alt={item.alt}
+            widths={[480, 960, 1600]}
+            quality={90}
+            sizes="(min-width: 1024px) 40vw, 92vw"
+          />
+        </article>
+      );
+    })}
+  </div>
+</div>

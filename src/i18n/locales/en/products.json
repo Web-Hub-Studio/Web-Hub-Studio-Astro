@@ -4,5 +4,48 @@
     "title": "Products we",
     "titleHighlight": "build",
     "slogan": "Besides client websites, we build and maintain our own software, with the same care we put into your site."
+  },
+  "demo": "See it live",
+  "items": {
+    "planoraHub": {
+      "description": "A simple app for small businesses that keeps every important deadline in one place, emails you a reminder before anything expires, and builds a client-ready PDF quote in a minute.",
+      "features": [
+        "Email reminders 30, 14, 7, 3 and 1 day before a deadline, and on the day",
+        "Color-coded dashboard: see what expires in the next 7 and 30 days",
+        "PDF quotes with automatic tax, in any currency, in English or Serbian",
+        "Free plan: up to 5 items, no card required"
+      ],
+      "cta": "Start for free",
+      "note": "Available in English and Serbian",
+      "alt": "Planora Hub dashboard: a list of deadlines colored by how soon they expire"
+    },
+    "whsFrame": {
+      "description": "A lightweight WordPress theme built from scratch, compatible with Elementor, Bricks and Gutenberg.",
+      "features": [
+        "Lightweight and fast: 90+ on Google PageSpeed, mobile and desktop",
+        "Works with Elementor, Bricks and Gutenberg",
+        "React admin panel with settings over the REST API",
+        "Action hooks for developers"
+      ],
+      "cta": "Interested? Email me",
+      "note": "Coming soon to WordPress.org",
+      "alt": "Demo home page made with the WHS Frame WordPress theme"
+    },
+    "whsPostsGrid": {
+      "description": "A WordPress plugin for displaying posts in flexible grids.",
+      "features": [
+        "Custom Cards: add your own title, image description and link for each card",
+        "Category mode: pick a category and every post in it is added automatically",
+        "Flexible grid layout that adapts to any number of cards"
+      ],
+      "cta": "Interested? Email me",
+      "note": "Coming soon to WordPress.org",
+      "alt": "WHS Posts Grid plugin preview: six post cards in a grid"
+    }
+  },
+  "contactCta": {
+    "title": "Need a custom tool for your business?",
+    "text": "Describe what you do by hand today and what the tool should do for you. You get a suggestion and an estimate within 24 hours.",
+    "button": "Let’s talk"
   }
 }

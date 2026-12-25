@@ -1,0 +1,95 @@
+@layer components {
+  .products-list {
+    padding-block: var(--space-12) var(--space-16);
+    background-color: var(--color-surface-dark);
+    color: var(--color-text-light);
+
+    .products-list-items {
+      display: grid;
+      gap: clamp(var(--space-16), 9vw, 8rem);
+    }
+
+    /* Phone: text, then the picture. lg: side by side, and every second
+       product swaps sides (zig-zag) */
+    .product {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-8);
+      /* A jump from the menu stops below the fixed nav */
+      scroll-margin-block-start: calc(var(--nav-height-compact) + var(--space-8));
+
+      @media (min-width: 1024px) {
+        /* lg */
+        grid-template-columns: 5fr 6fr;
+        gap: var(--space-16);
+
+        &:nth-child(even) {
+          grid-template-columns: 6fr 5fr;
+
+          .product-image {
+            order: -1; /* visual only: the text stays first in the HTML */
+          }
+        }
+      }
+    }
+
+    .product-text {
+      display: grid;
+      justify-items: start;
+      gap: var(--space-5);
+    }
+
+    .product-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-4);
+    }
+
+    .product-title {
+      font-size: clamp(var(--fs-2xl), 1.1rem + 1.6vw, var(--fs-4xl));
+      font-weight: var(--fw-bold);
+      line-height: 1.15;
+    }
+
+    .product-badge {
+      padding: var(--space-0-5) var(--space-3);
+      border: 1px solid var(--color-product-badge-border);
+      border-radius: var(--radius-full);
+      font-size: var(--fs-xs);
+      font-weight: var(--fw-bold);
+      letter-spacing: 0.05em;
+      color: var(--color-product-badge);
+    }
+
+    .product-description {
+      max-inline-size: 62ch;
+      font-size: clamp(var(--fs-base), 0.95rem + 0.2vw, var(--fs-lg));
+      color: var(--color-text-muted);
+    }
+
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4) var(--space-6);
+      margin-block-start: var(--space-2);
+    }
+
+    .product-note {
+      font-size: var(--fs-sm);
+      color: var(--color-text-muted);
+    }
+
+    /* The screenshots are white, so a thin border and a soft light around
+       them tie them to the dark page */
+    .product-image {
+      inline-size: 100%;
+      block-size: auto;
+      border: 1px solid var(--color-product-image-border);
+      border-radius: var(--radius-card);
+      box-shadow: 0 0 5rem var(--color-product-image-glow);
+    }
+  }
+}

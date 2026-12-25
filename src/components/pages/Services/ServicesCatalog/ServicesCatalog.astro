@@ -32,7 +32,7 @@ const allServices = [...webServices, ...aiServices];
             </p>
             <h2 id={titleId} class="services-catalog-title">{item.title}</h2>
             <p class="services-catalog-text">{item.text}</p>
-            <ul class="services-catalog-points" role="list">
+            <ul class="check-list" role="list">
               {item.points.map((point) => <li>{point}</li>)}
             </ul>
             <a class="arrow-link services-catalog-more" href={getPath(pageId, lang)}>

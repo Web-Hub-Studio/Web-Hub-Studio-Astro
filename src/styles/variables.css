@@ -136,6 +136,12 @@
   --color-svc-link: var(--color-highlight);
   --color-svc-city-border: color-mix(in srgb, var(--color-accent) 30%, transparent);
 
+  /* Products page: badge (SAAS, THEME...) and the light around the screenshots */
+  --color-product-badge: var(--color-accent);
+  --color-product-badge-border: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --color-product-image-border: color-mix(in srgb, var(--color-secondary) 30%, transparent);
+  --color-product-image-glow: color-mix(in srgb, var(--color-primary) 20%, transparent);
+
   /* Phone with a project site on the screen (PhoneFrame) */
   --color-phone-body: var(--color-surface-darkest-solid);
   --color-phone-edge: var(--color-text-subtle);

@@ -3,6 +3,8 @@
 // listed only here. The locale files in src/pages just render <Products />.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/shared/PageHeader/PageHeader.astro";
+import ContactCtaSection from "@/components/shared/ContactCtaSection/ContactCtaSection.astro";
+import ProductsList from "./ProductsList/ProductsList.astro";
 import { getTranslations } from "@/i18n/utils";
 import type { Lang } from "@/i18n/ui";
 
@@ -21,4 +23,6 @@ const t = getTranslations(lang).products;
     titleHighlight={t.header.titleHighlight}
     slogan={t.header.slogan}
   />
+  <ProductsList lang={lang} />
+  <ContactCtaSection lang={lang} {...t.contactCta} />
 </BaseLayout>

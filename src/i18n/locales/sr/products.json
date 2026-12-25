@@ -4,5 +4,48 @@
     "title": "Proizvodi koje",
     "titleHighlight": "pravimo",
     "slogan": "Pored sajtova za klijente, pravimo i održavamo sopstveni softver, sa istom pažnjom kao i vaš sajt."
+  },
+  "demo": "Pogledajte uživo",
+  "items": {
+    "planoraHub": {
+      "description": "Jednostavna aplikacija za male firme koja čuva sve važne rokove na jednom mestu, šalje podsetnik na mejl pre nego što nešto istekne i za minut pravi ponudu u PDF-u, spremnu za klijenta.",
+      "features": [
+        "Podsetnici na mejl 30, 14, 7, 3 i 1 dan pre roka, i na dan isteka",
+        "Početni ekran sa bojama: šta ističe u narednih 7 i 30 dana",
+        "PDF ponude sa automatskim PDV-om, u bilo kojoj valuti, na srpskom ili engleskom",
+        "Besplatno do 5 stavki, bez unosa kartice"
+      ],
+      "cta": "Počnite besplatno",
+      "note": "Dostupno na srpskom i engleskom",
+      "alt": "Početni ekran aplikacije Planora Hub: lista rokova obojenih prema tome koliko brzo ističu"
+    },
+    "whsFrame": {
+      "description": "Lagana WordPress tema napravljena od nule, radi sa Elementor-om, Bricks-om i Gutenberg-om.",
+      "features": [
+        "Lagana i brza: preko 90 na Google PageSpeed testu, na mobilnom i desktopu",
+        "Radi sa Elementor-om, Bricks-om i Gutenberg-om",
+        "React admin panel sa podešavanjima preko REST API-ja",
+        "Action hook-ovi za programere"
+      ],
+      "cta": "Zainteresovani? Pišite mi",
+      "note": "Uskoro na WordPress.org",
+      "alt": "Demo početna strana napravljena u WordPress temi WHS Frame"
+    },
+    "whsPostsGrid": {
+      "description": "WordPress plugin za prikaz objava u fleksibilnoj mreži.",
+      "features": [
+        "Custom kartice: sami unosite naslov, opis slike i link za svaku karticu",
+        "Mod po kategoriji: izaberete kategoriju, a svi postovi iz nje se dodaju automatski",
+        "Fleksibilan raspored mreže koji se prilagođava bilo kom broju kartica"
+      ],
+      "cta": "Zainteresovani? Pišite mi",
+      "note": "Uskoro na WordPress.org",
+      "alt": "Prikaz plugina WHS Posts Grid: šest kartica sa objavama u mreži"
+    }
+  },
+  "contactCta": {
+    "title": "Treba vam alat po meri za vašu firmu?",
+    "text": "Opišite šta danas radite ručno i šta bi alat trebalo da uradi umesto vas. Predlog i procenu dobijate u roku od 24 sata.",
+    "button": "Javite se"
   }
 }
